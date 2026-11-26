@@ -151,6 +151,13 @@ result of a join this way without saving it anywhere first.
 
 ## Choosing a backend
 
+The right backend depends on where the data already is and how big it is. For data that fits in
+memory, Polars is fast, and Pandas makes sense if your workflow already uses it. For data larger than
+memory that you do not want to put on a server, DuckDB can query files and database files directly.
+When the data lives in PostgreSQL, MySQL, or a cloud warehouse, validate it there, where query
+pushdown handles large tables and nothing has to be moved. Since the validation methods are the same
+everywhere, you can start with whatever you already have and switch later without rewriting your
+checks.
 
 ## Backend differences to watch
 
