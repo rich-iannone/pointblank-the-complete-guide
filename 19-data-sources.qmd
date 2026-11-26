@@ -75,6 +75,19 @@ and for large datasets that still fit in memory.
 Pandas works the same way. Converting the frame to Pandas and running the same checks gives the same
 result.
 
+```{python}
+import pandas as pd
+
+sales_pd = sales.to_pandas()
+
+(
+    pb.Validate(data=sales_pd)
+    .col_vals_gt(columns="amount", value=0)
+    .col_vals_not_null(columns="customer_id")
+    .interrogate()
+)
+```
+
 
 ## Databases and query pushdown
 
