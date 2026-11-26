@@ -47,6 +47,10 @@ it.
 
 ## In-memory DataFrames
 
+For data that fits in memory, a DataFrame is the simplest source. You pass it to `Validate` and add
+your checks, and Pointblank works out whether it is a Polars or Pandas DataFrame. Here is a small
+Polars frame with a negative amount and a missing customer ID.
+
 
 ## Databases and query pushdown
 
