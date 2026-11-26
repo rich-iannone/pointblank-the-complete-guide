@@ -236,3 +236,11 @@ ordinary pass or fail test unit. The prompt needs to describe a standard that ca
 no, and the more specific it is, the more consistent the results. The `attachments=` argument sends
 reference images or PDFs along with each batch.
 
+Because every check makes real API calls, semantic validation costs money, takes time, and is not
+perfectly repeatable, so it is best kept for rules that a regular check cannot express. The
+`batch_size=` and `max_concurrent=` arguments control throughput. Sending data to a hosted provider
+is also a privacy concern, which you can reduce by listing only the needed columns in
+`columns_subset=` or by using a local model through `"ollama"`. A `pre=` filter that removes rows a
+cheaper check can handle keeps costs down. The results work like any other step's, with thresholds,
+dimension scores, and extracts. The next chapter, @sec-ai-authoring, uses language models in a
+different way, to help write the validation plan itself.
