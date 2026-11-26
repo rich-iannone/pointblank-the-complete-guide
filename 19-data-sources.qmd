@@ -136,6 +136,15 @@ filter, join, or add columns first and then validate the result, and Pointblank 
 thing to the database as one query. To validate only the in-app purchases in `game_revenue`, filter
 before checking.
 
+```{python}
+iap_only = gr_duckdb.filter(gr_duckdb.item_type == "iap")
+
+pb.Validate(data=iap_only).col_vals_gt("item_revenue", 0).interrogate()
+```
+
+The check runs on the 447 in-app purchase rows rather than the whole table, because the filter is
+part of the query the database runs. You can validate a filtered subset, a recent slice, or the
+result of a join this way without saving it anywhere first.
 
 ## Validating files
 
