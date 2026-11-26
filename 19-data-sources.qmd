@@ -112,6 +112,15 @@ The second quirk is that a Pandas column can hold a mix of types, such as intege
 together. Polars does not allow this. A numeric comparison on a mixed column can raise an error
 instead of giving pass and fail results.
 
+```{python}
+mixed_types = pd.DataFrame({"x": [1, 2, "oops", 4]})
+
+try:
+    pb.Validate(data=mixed_types).col_vals_gt(columns="x", value=0).interrogate()
+except Exception as e:
+    print(f"{type(e).__name__}: comparison failed on a mixed-type column")
+```
+
 
 ## Databases and query pushdown
 
