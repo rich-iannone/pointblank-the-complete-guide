@@ -209,3 +209,11 @@ on custom Python logic need that logic added back by hand after an edit.
 
 ## Summary
 
+AI-assisted authoring helps you write validation plans without starting from nothing, while leaving
+the final decision to you. `DraftValidation` proposes a complete plan from a table's profile,
+`EditValidation` revises a plan from a plain-language instruction, `from_prompt()` builds a plan from
+a description, and `suggest_improvements()` proposes additions to an existing plan. The edit-based
+tools return a proposal that you inspect with `diff()`, `changed_steps()`, or `review()` and apply
+with `accept()`, so nothing changes without your approval. The `assistant()` function offers a
+conversational way to explore what a table needs.
+
