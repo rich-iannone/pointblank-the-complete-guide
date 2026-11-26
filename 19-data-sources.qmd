@@ -121,6 +121,10 @@ except Exception as e:
     print(f"{type(e).__name__}: comparison failed on a mixed-type column")
 ```
 
+The comparison raises a NumPy `UFuncTypeError`, because you cannot compare the string `"oops"` with
+a number. This is different from a validation failure, since the check could not run at all. If
+validation behaves strangely on a Pandas DataFrame, check the column's dtype first. Converting the
+column to a single type, or reading the source file with stricter type settings, fixes the problem.
 
 ## Databases and query pushdown
 
