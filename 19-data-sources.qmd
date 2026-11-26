@@ -40,6 +40,10 @@ print("polars:", pb.Validate(gr_polars).col_vals_lt("session_duration", 40).inte
 print("duckdb:", pb.Validate(gr_duckdb).col_vals_lt("session_duration", 40).interrogate().n_failed())
 ```
 
+Both report the same 74 failing rows. Polars computed the first result in memory, and DuckDB
+computed the second by running SQL that Pointblank generated. This means you can develop a plan
+locally against a sample and then run the same plan against a production database without changing
+it.
 
 ## In-memory DataFrames
 
