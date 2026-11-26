@@ -51,6 +51,23 @@ For data that fits in memory, a DataFrame is the simplest source. You pass it to
 your checks, and Pointblank works out whether it is a Polars or Pandas DataFrame. Here is a small
 Polars frame with a negative amount and a missing customer ID.
 
+```{python}
+import polars as pl
+
+sales = pl.DataFrame({
+    "transaction_id": [1, 2, 3, 4, 5],
+    "amount": [100.00, 250.50, -10.00, 75.00, 300.00],
+    "customer_id": ["C001", "C002", None, "C004", "C005"],
+})
+
+(
+    pb.Validate(data=sales)
+    .col_vals_gt(columns="amount", value=0)
+    .col_vals_not_null(columns="customer_id")
+    .interrogate()
+)
+```
+
 
 ## Databases and query pushdown
 
