@@ -108,6 +108,10 @@ mixed_nulls = pd.DataFrame({"v": [1.0, None, np.nan, pd.NA]})
 Three of the four rows fail, the ones holding `None`, `nan`, and `NA`, so all three forms are
 recognized as null.
 
+The second quirk is that a Pandas column can hold a mix of types, such as integers and strings
+together. Polars does not allow this. A numeric comparison on a mixed column can raise an error
+instead of giving pass and fail results.
+
 
 ## Databases and query pushdown
 
