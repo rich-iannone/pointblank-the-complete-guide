@@ -161,6 +161,16 @@ checks.
 
 ## Backend differences to watch
 
+The validation methods are the same across backends, but the backends themselves are not, and a few
+differences can catch you out. Type systems vary, so an integer in Polars, a NumPy integer in Pandas,
+and an integer column in a database may behave slightly differently in edge cases involving
+precision or type conversion. Null handling also differs. In SQL, comparing anything with `NULL`
+gives `NULL` rather than true or false, while DataFrame libraries have their own rules. Pointblank
+smooths over these differences where it can, but complex expressions can still expose them. Regular
+expressions vary the most. Polars uses Rust's regex engine, Pandas uses Python's, and each database
+has its own dialect, so a `col_vals_regex()` pattern that works on one backend may need changes for
+another. In every case, the safeguard is the same: test your plan against a sample from the backend
+you will actually use.
 
 ## Summary
 
