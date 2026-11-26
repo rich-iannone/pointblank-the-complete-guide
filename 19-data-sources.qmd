@@ -88,6 +88,11 @@ sales_pd = sales.to_pandas()
 )
 ```
 
+Pandas has two quirks worth knowing about. The first is that it can represent missing data in
+several ways: Python's `None`, NumPy's `nan`, and Pandas' own `NA`. Pointblank treats all of them as
+null, so a completeness check catches every form. Here is a column with all three plus one real
+value.
+
 
 ## Databases and query pushdown
 
