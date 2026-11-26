@@ -28,6 +28,18 @@ can talk to DuckDB, PostgreSQL, MySQL, SQLite, and cloud warehouses like Snowfla
 without pulling the data out of the database. In general, if Ibis can connect to a backend,
 Pointblank can validate it.
 
+The validation methods are the same for all of them, which is what makes plans portable. To see
+this, we can run the same check on the same data loaded two ways, as a Polars DataFrame and as a
+DuckDB table.
+
+```{python}
+gr_polars = pb.load_dataset(dataset="game_revenue", tbl_type="polars")
+gr_duckdb = pb.load_dataset(dataset="game_revenue", tbl_type="duckdb")
+
+print("polars:", pb.Validate(gr_polars).col_vals_lt("session_duration", 40).interrogate().n_failed())
+print("duckdb:", pb.Validate(gr_duckdb).col_vals_lt("session_duration", 40).interrogate().n_failed())
+```
+
 
 ## In-memory DataFrames
 
