@@ -93,6 +93,18 @@ several ways: Python's `None`, NumPy's `nan`, and Pandas' own `NA`. Pointblank t
 null, so a completeness check catches every form. Here is a column with all three plus one real
 value.
 
+```{python}
+import numpy as np
+
+mixed_nulls = pd.DataFrame({"v": [1.0, None, np.nan, pd.NA]})
+
+(
+    pb.Validate(data=mixed_nulls)
+    .col_vals_not_null(columns="v")
+    .interrogate()
+)
+```
+
 
 ## Databases and query pushdown
 
