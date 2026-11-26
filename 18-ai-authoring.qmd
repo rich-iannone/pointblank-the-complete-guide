@@ -217,3 +217,8 @@ tools return a proposal that you inspect with `diff()`, `changed_steps()`, or `r
 with `accept()`, so nothing changes without your approval. The `assistant()` function offers a
 conversational way to explore what a table needs.
 
+In all cases, the model works from a `DataScan` profile with summary statistics and a small sample
+of values from each column, not the full table. The edit tools share the export limits described in
+@sec-advanced-validation, so custom Python logic has to be added back after an edit. The next part
+covers the practical setup around validation, starting with @sec-data-sources and the kinds of data
+Pointblank can validate.
