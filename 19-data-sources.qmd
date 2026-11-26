@@ -68,6 +68,10 @@ sales = pl.DataFrame({
 )
 ```
 
+Each check fails on one row: the negative amount in the first step and the missing customer ID in
+the second. Polars is fast and uses all your CPU cores, which makes it a good default for local work
+and for large datasets that still fit in memory.
+
 
 ## Databases and query pushdown
 
