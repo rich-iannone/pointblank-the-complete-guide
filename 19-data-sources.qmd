@@ -131,6 +131,11 @@ column to a single type, or reading the source file with stricter type settings,
 
 ## Ibis table expressions
 
+You do not have to validate a table exactly as it is stored. With an Ibis table expression, you can
+filter, join, or add columns first and then validate the result, and Pointblank sends the whole
+thing to the database as one query. To validate only the in-app purchases in `game_revenue`, filter
+before checking.
+
 
 ## Validating files
 
