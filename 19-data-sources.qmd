@@ -132,6 +132,15 @@ Validating a database table works the same way. The built-in dataset loaded with
 `tbl_type="duckdb"` is a real database table (an Ibis table backed by DuckDB) that you can validate
 directly.
 
+```{python}
+(
+    pb.Validate(data=gr_duckdb, tbl_name="game_revenue")
+    .col_vals_gt(columns="item_revenue", value=0)
+    .col_vals_lt(columns="session_duration", value=40)
+    .interrogate()
+)
+```
+
 
 ## Ibis table expressions
 
