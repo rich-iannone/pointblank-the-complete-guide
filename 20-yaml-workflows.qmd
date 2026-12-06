@@ -86,6 +86,12 @@ The printed YAML is exactly the document shown above. Notice that we call `to_ya
 `yaml_interrogate()` takes a YAML string or a file path, builds the plan, runs it, and returns the
 interrogated object.
 
+```{python}
+yaml_text = plan.to_yaml()
+
+pb.yaml_interrogate(yaml_text).n_failed()
+```
+
 
 ## Running a plan against data
 
