@@ -107,6 +107,11 @@ print(python_code)
 
 ## Running a plan against data
 
+A YAML plan always names a default table in its `tbl` field, but the `set_tbl=` argument of
+`yaml_interrogate()` replaces that table when you run it. This is what lets one plan check many
+tables. The rules stay the same while the data changes, so you can run the same plan against
+development, staging, and production data by passing a different table each time.
+
 
 ## Writing steps in YAML
 
