@@ -141,6 +141,13 @@ directly.
 )
 ```
 
+The results match the Polars version: the revenue check passes on all 2,000 rows and the duration
+check fails on 74. What matters is how this happens. Pointblank does not copy the table into memory
+and check it there. It turns each check into SQL, sends it to the database, and the database returns
+only the counts. This is called query pushdown, and it is what makes database validation practical
+for large tables. A billion-row table can be checked by returning a few numbers, and the database's
+own query engine does the work.
+
 
 ## Ibis table expressions
 
