@@ -183,6 +183,10 @@ set of thresholds shared by its first two steps.
 
 ## Checking and organizing YAML files
 
+Before running a plan, you can use `validate_yaml()` to check that a YAML document has the
+structure Pointblank expects. It returns `None` if the document is fine and raises an error if it is
+not.
+
 
 ## Automating YAML validation
 
