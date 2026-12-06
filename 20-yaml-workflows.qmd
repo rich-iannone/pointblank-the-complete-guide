@@ -62,6 +62,25 @@ As we will see, you can also supply the data when you run the plan.
 
 ## From Python to YAML and back
 
+Instead of writing that document by hand, you can build the plan in Python and have `to_yaml()`
+produce it. This is the most reliable way to get the syntax right, and it is how most YAML plans get
+started.
+
+```{python}
+small_table = pb.load_dataset(dataset="small_table", tbl_type="polars")
+
+plan = (
+    pb.Validate(data=small_table, tbl_name="small_table", label="Demo",
+                thresholds=pb.Thresholds(warning=0.1, error=0.25))
+    .col_vals_gt(columns="d", value=100)
+    .col_vals_not_null(columns="a")
+    .col_vals_in_set(columns="f", set=["low", "mid", "high"])
+    .rows_distinct()
+)
+
+print(plan.to_yaml())
+```
+
 
 ## Running a plan against data
 
