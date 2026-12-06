@@ -20,6 +20,12 @@ means the YAML in this chapter is exactly what the library produces and expects.
 
 ## Why express a plan as YAML
 
+Writing a plan as configuration has a few practical benefits. The rules can live in files owned by
+the people who understand the data, while the code that runs them stays with the engineers. Changes
+are easy to review in version control, since a threshold change from `0.05` to `0.10` shows up as a
+one-line diff. People who do not write Python can read and edit the plan. And because the YAML file
+is what actually runs, it also serves as documentation of your quality rules that cannot fall out of
+date. None of this changes what validation does, only how the plan is managed.
 
 ## The structure of a YAML plan
 
