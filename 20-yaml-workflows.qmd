@@ -81,6 +81,11 @@ plan = (
 print(plan.to_yaml())
 ```
 
+The printed YAML is exactly the document shown above. Notice that we call `to_yaml()` before
+`interrogate()`, because it saves the plan itself, not any results. To go the other way,
+`yaml_interrogate()` takes a YAML string or a file path, builds the plan, runs it, and returns the
+interrogated object.
+
 
 ## Running a plan against data
 
