@@ -149,6 +149,11 @@ for large tables. A billion-row table can be checked by returning a few numbers,
 own query engine does the work.
 
 
+When the data is in a database file or server, you can connect to it with `connect_to_table()`,
+which takes a connection string and returns a table you can validate. The built-in dataset is also
+available as a DuckDB file, so we can try this here.
+
+
 ## Ibis table expressions
 
 You do not have to validate a table exactly as it is stored. With an Ibis table expression, you can
