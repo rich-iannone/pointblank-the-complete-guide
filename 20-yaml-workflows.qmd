@@ -190,6 +190,24 @@ not.
 
 ## Automating YAML validation
 
+Because the rules are separate from the code that runs them, YAML plans work well in automation. A
+short script handles loading the data, running the plan, and responding to the result, while the
+YAML file holds the rules. The two can change independently and be reviewed by different people.
+
+```{python}
+#| eval: false
+import pointblank as pb
+
+sales_data = load_daily_sales()
+
+validation = pb.yaml_interrogate("validations/sales_daily.yaml", set_tbl=sales_data)
+
+validation.get_tabular_report().write_raw_html("reports/sales.html")
+
+if any(validation.critical().values()):
+    send_alert("Critical data quality failure in daily sales")
+```
+
 
 ## Summary
 
