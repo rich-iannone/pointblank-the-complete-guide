@@ -153,6 +153,14 @@ When the data is in a database file or server, you can connect to it with `conne
 which takes a connection string and returns a table you can validate. The built-in dataset is also
 available as a DuckDB file, so we can try this here.
 
+```{python}
+ddb_path = pb.get_data_path(dataset="game_revenue", file_type="duckdb")
+
+sales_tbl = pb.connect_to_table(f"duckdb:///{ddb_path}::game_revenue")
+
+pb.Validate(data=sales_tbl).col_vals_gt("item_revenue", 0).interrogate().n_failed()
+```
+
 
 ## Ibis table expressions
 
