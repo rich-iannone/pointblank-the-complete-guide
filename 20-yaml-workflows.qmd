@@ -147,6 +147,12 @@ steps:
     columns_subset: [session_id, time]
 ```
 
+Inside double quotes, YAML treats a backslash as the start of an escape sequence, so a regular
+expression's backslashes have to be doubled, as in the `email` pattern above. If you put the pattern
+in single quotes instead (`'^\d-[a-z]{3}-\d{3}$'`), you can write the backslashes normally. Steps
+also accept the same `brief`, `active`, and `thresholds` arguments as in Python, indented under the
+method name like any other argument.
+
 
 ## Reducing repetition with anchors
 
