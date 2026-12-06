@@ -97,6 +97,13 @@ the duplicated row). What comes back is an ordinary interrogated `Validate` obje
 reports and methods from earlier chapters work on it. To save a plan to a file, use
 `to_yaml(path=...)`, and pass that path to `yaml_interrogate()` to run it.
 
+You can also turn a YAML plan into Python code with `yaml_to_python()`.
+
+```{python}
+python_code = pb.yaml_to_python(yaml_text)
+print(python_code)
+```
+
 
 ## Running a plan against data
 
