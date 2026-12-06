@@ -128,6 +128,10 @@ column to a single type, or reading the source file with stricter type settings,
 
 ## Databases and query pushdown
 
+Validating a database table works the same way. The built-in dataset loaded with
+`tbl_type="duckdb"` is a real database table (an Ibis table backed by DuckDB) that you can validate
+directly.
+
 
 ## Ibis table expressions
 
