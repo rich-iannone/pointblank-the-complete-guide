@@ -119,6 +119,20 @@ Every method follows the same pattern in YAML: the method name, with its argumen
 underneath. A comparison gives a column and a value, a set check lists the allowed values under
 `set`, and a range check gives `left` and `right`.
 
+```yaml
+steps:
+- col_vals_gt:
+    columns: amount
+    value: 0
+- col_vals_in_set:
+    columns: country_code
+    set: [US, CA, MX, UK]
+- col_vals_between:
+    columns: score
+    left: 0
+    right: 100
+```
+
 
 ## Reducing repetition with anchors
 
