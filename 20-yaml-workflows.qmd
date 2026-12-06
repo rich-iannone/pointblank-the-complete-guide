@@ -167,6 +167,10 @@ steps:
     active: false
 ```
 
+Setting `active: false` keeps a step in the file but skips it when the plan runs, which is a way to
+keep a planned or suspended check without deleting it. Note that `label` is only available at the
+top level of the plan. Steps do not accept it, just as step methods in Python do not have a
+`label=` argument, and a step with `label:` raises a `TypeError`.
 
 ## Reducing repetition with anchors
 
