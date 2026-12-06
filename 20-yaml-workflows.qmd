@@ -6,6 +6,17 @@ import pointblank as pb
 pb.config(report_incl_footer=False)
 ```
 
+Python works well for writing a validation plan, but it is not the right choice for everyone. An
+operations team may need to change a threshold without a code review, an auditor may want to read
+the rules without reading Python, and a data steward who knows what a column means may not know
+Python at all. For cases like these, Pointblank lets you write a plan in YAML, a plain-text
+configuration format, so the rules are stored as configuration rather than code. A YAML plan runs
+exactly the same checks as the equivalent Python plan. Only the way it is written differs.
+
+This chapter covers the YAML format, how to convert a plan between Python and YAML in both
+directions, and how to run a YAML plan against data. The easiest way to learn the format is to have
+Pointblank write it for you, so we start by converting a Python plan to YAML and back. That also
+means the YAML in this chapter is exactly what the library produces and expects.
 
 ## Why express a plan as YAML
 
