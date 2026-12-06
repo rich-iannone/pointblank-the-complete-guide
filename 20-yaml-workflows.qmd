@@ -133,6 +133,9 @@ steps:
     right: 100
 ```
 
+Null checks take only a column. A step that targets several columns takes a list, and Pointblank
+expands it into one step per column.
+
 
 ## Reducing repetition with anchors
 
