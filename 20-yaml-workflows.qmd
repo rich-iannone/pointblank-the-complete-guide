@@ -115,6 +115,10 @@ development, staging, and production data by passing a different table each time
 
 ## Writing steps in YAML
 
+Every method follows the same pattern in YAML: the method name, with its arguments indented
+underneath. A comparison gives a column and a value, a set check lists the allowed values under
+`set`, and a range check gives `left` and `right`.
+
 
 ## Reducing repetition with anchors
 
