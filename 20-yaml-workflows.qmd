@@ -136,6 +136,17 @@ steps:
 Null checks take only a column. A step that targets several columns takes a list, and Pointblank
 expands it into one step per column.
 
+```yaml
+steps:
+- col_vals_not_null:
+    columns: [player_id, session_id]
+- col_vals_regex:
+    columns: email
+    pattern: "^[\\w.+-]+@[\\w.-]+\\.[a-z]{2,}$"
+- rows_distinct:
+    columns_subset: [session_id, time]
+```
+
 
 ## Reducing repetition with anchors
 
