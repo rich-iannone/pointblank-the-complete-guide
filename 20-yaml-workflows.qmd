@@ -92,6 +92,11 @@ yaml_text = plan.to_yaml()
 pb.yaml_interrogate(yaml_text).n_failed()
 ```
 
+The same four checks run, and only step 4, the distinctness check, has failures (the two copies of
+the duplicated row). What comes back is an ordinary interrogated `Validate` object, so all the
+reports and methods from earlier chapters work on it. To save a plan to a file, use
+`to_yaml(path=...)`, and pass that path to `yaml_interrogate()` to run it.
+
 
 ## Running a plan against data
 
