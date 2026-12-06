@@ -153,6 +153,20 @@ in single quotes instead (`'^\d-[a-z]{3}-\d{3}$'`), you can write the backslashe
 also accept the same `brief`, `active`, and `thresholds` arguments as in Python, indented under the
 method name like any other argument.
 
+```yaml
+steps:
+- col_vals_gt:
+    columns: amount
+    value: 0
+    brief: Transaction amounts must be positive
+    thresholds:
+      critical: 0.01
+- col_vals_regex:
+    columns: legacy_code
+    pattern: "^[A-Z]{3}$"
+    active: false
+```
+
 
 ## Reducing repetition with anchors
 
