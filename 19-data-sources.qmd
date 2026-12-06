@@ -161,6 +161,29 @@ sales_tbl = pb.connect_to_table(f"duckdb:///{ddb_path}::game_revenue")
 pb.Validate(data=sales_tbl).col_vals_gt("item_revenue", 0).interrogate().n_failed()
 ```
 
+No rows fail, since every revenue value is positive. The connection string names the database type,
+the database file, and the table (after the `::`). If you are not sure of the table name,
+`pb.print_database_tables()` lists the tables in a database. For a database server, the pattern is
+the same apart from the connection details, which you can supply through Ibis. Here is how you would
+connect to a PostgreSQL table.
+
+```{python}
+#| eval: false
+import ibis
+
+conn = ibis.postgres.connect(
+    host="localhost", port=5432, database="production",
+    user="analyst", password="secret",
+)
+
+(
+    pb.Validate(data=conn.table("orders"), tbl_name="orders")
+    .col_vals_gt(columns="total", value=0)
+    .col_vals_in_set(columns="status", set=["pending", "shipped", "delivered"])
+    .interrogate()
+)
+```
+
 
 ## Ibis table expressions
 
