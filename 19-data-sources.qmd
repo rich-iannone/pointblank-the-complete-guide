@@ -204,6 +204,22 @@ result of a join this way without saving it anywhere first.
 
 ## Validating files
 
+Pointblank validates tables rather than files, but you can validate a file by reading it into a
+table first. For a CSV, read it into a DataFrame and validate that. Here we use the CSV version of
+the built-in dataset.
+
+```{python}
+csv_path = pb.get_data_path(dataset="game_revenue", file_type="csv")
+from_csv = pl.read_csv(csv_path)
+
+pb.Validate(data=from_csv).col_vals_lt("session_duration", 40).interrogate().n_failed()
+```
+
+The result is the same 74 failures, since it is the same data. Parquet works the same way with
+`pl.read_parquet()`. For files too large to fit in memory, DuckDB can read them directly, so you can
+validate a Parquet file, or a set of files matched by a pattern like `'data/sales_*.parquet'`,
+without loading everything into memory. This is a good approach for a data lake made up of many
+exported files, since DuckDB reads through them and returns only the validation counts.
 
 ## Choosing a backend
 
