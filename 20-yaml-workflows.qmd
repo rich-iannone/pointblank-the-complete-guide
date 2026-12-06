@@ -208,6 +208,12 @@ if any(validation.critical().values()):
     send_alert("Critical data quality failure in daily sales")
 ```
 
+The script saves the report as an HTML file and sends an alert if any step reaches the critical
+level, while the plan itself lives entirely in the YAML file. (`load_daily_sales()` and
+`send_alert()` stand in for your own functions.) You can schedule a script like this in a data
+pipeline or run it as a CI step, without putting any validation rules in the pipeline code. You can
+also run a YAML plan directly from the command line, with no Python script at all, which is covered
+in @sec-command-line.
 
 ## Summary
 
