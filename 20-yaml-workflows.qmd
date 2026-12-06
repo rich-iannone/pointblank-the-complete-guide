@@ -29,6 +29,36 @@ date. None of this changes what validation does, only how the plan is managed.
 
 ## The structure of a YAML plan
 
+A YAML plan is a short document with a few top-level keys and a list of steps. The `tbl` key names
+the data, `tbl_name` and `label` provide names for the report, `thresholds` sets global threshold
+levels, and `steps` lists the checks. Each step is written as the method name followed by its
+arguments, indented underneath. A step with no arguments is written as just the method name.
+
+```yaml
+tbl: small_table
+tbl_name: small_table
+label: Demo
+thresholds:
+  warning: 0.1
+  error: 0.25
+steps:
+- col_vals_gt:
+    columns: d
+    value: 100
+- col_vals_not_null:
+    columns: a
+- col_vals_in_set:
+    columns: f
+    set:
+    - low
+    - mid
+    - high
+- rows_distinct
+```
+
+The method names and argument names are the same as in Python, so there is nothing new to learn.
+The line `tbl: small_table` refers to a built-in dataset by name, so the plan can load its own data.
+As we will see, you can also supply the data when you run the plan.
 
 ## From Python to YAML and back
 
