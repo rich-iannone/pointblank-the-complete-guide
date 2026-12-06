@@ -251,3 +251,16 @@ you will actually use.
 
 ## Summary
 
+Pointblank validates data where it lives, so you do not need to move data before checking it.
+Polars and Pandas DataFrames work well for local work, and both use the same `Validate` interface.
+Through Ibis, you can validate tables in DuckDB, PostgreSQL, MySQL, SQLite, Snowflake, BigQuery, and
+other databases, with query pushdown so the checks run in the database and only counts come back.
+You can connect with `connect_to_table()` and a connection string, or load a table directly, and an
+Ibis expression lets you validate a filtered or joined view as easily as a stored table. Failing-row
+extracts are not currently available for database tables.
+
+You can validate files by reading them into a DataFrame or, for large collections, by letting DuckDB
+read them directly. Because the validation methods do not change with the backend, a plan developed
+against a local sample runs unchanged against production. Differences in types, nulls, and regular
+expressions are the reason to test against a sample from the real backend. The next chapter,
+@sec-yaml-workflows, moves validation plans out of Python code and into YAML configuration files.
