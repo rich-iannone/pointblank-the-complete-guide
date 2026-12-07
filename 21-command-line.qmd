@@ -79,6 +79,12 @@ The command prints a result table for each check in turn. Here the first check p
 and the second finds the 2 duplicate rows. If you do not give any `--check` at all, `pb validate`
 runs `rows-distinct` by default.
 
+Running `pb validate --list-checks` prints the full list, which has nine check types. The
+`rows-distinct` and `rows-complete` checks need no column. The `col-exists` and `col-vals-not-null`
+checks need a `--column`. The comparison checks (`col-vals-gt`, `col-vals-ge`, `col-vals-lt`, and
+`col-vals-le`) need a `--column` and a `--value`. And `col-vals-in-set` needs a `--column` and a
+`--set`, given as a comma-separated list of allowed values.
+
 
 ## Running a plan with `pb run`
 
