@@ -65,6 +65,10 @@ check, a `--value` or a `--set`.
 pb validate small_table --check col-vals-lt --column a --value 5
 ```
 
+This prints a result table showing 13 rows tested, 10 passing, and 3 failing, followed by a message
+that 3 values greater than or equal to 5 were found in column `a`. You can run several checks at
+once by repeating `--check`.
+
 
 ## Running a plan with `pb run`
 
