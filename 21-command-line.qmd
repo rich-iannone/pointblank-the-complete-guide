@@ -89,6 +89,14 @@ checks need a `--column`. The comparison checks (`col-vals-gt`, `col-vals-ge`, `
 pb validate small_table --check col-vals-in-set --column f --set low,mid,high
 ```
 
+This passes on all 13 rows, because every value in `f` is one of the three listed. For anything
+beyond these nine checks, write a plan and use `pb run`, covered in the next section. When a check
+fails, adding `--show-extract` prints the failing rows below the result.
+
+```bash
+pb validate small_table --check col-vals-lt --column a --value 5 --show-extract
+```
+
 
 ## Running a plan with `pb run`
 
