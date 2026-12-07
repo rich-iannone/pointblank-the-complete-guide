@@ -69,6 +69,12 @@ This prints a result table showing 13 rows tested, 10 passing, and 3 failing, fo
 that 3 values greater than or equal to 5 were found in column `a`. You can run several checks at
 once by repeating `--check`.
 
+```bash
+pb validate small_table \
+  --check col-vals-gt --column d --value 100 \
+  --check rows-distinct
+```
+
 
 ## Running a plan with `pb run`
 
