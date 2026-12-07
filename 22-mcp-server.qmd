@@ -1,5 +1,13 @@
 # The MCP Server {#sec-mcp-server}
 
+The chapters so far have assumed a person is using Pointblank, whether in a notebook, a YAML file, or
+the terminal. This chapter covers one more way to use it: through an AI assistant. The Model Context
+Protocol, or MCP, is a standard way for an assistant or an editor to call external tools, and
+Pointblank includes an MCP server that makes its features available this way. With the server
+running, you can ask an assistant in plain language to check a file, and it can load the table,
+profile it, build a validation, run it, and show you the failing rows. It does this by calling real
+Pointblank functions rather than guessing at code.
+
 
 ## What MCP provides
 
