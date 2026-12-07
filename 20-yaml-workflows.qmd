@@ -146,6 +146,17 @@ To confirm that `set_tbl=` really replaces the data, we can run one plan two way
 names the 13-row `small_table` in its `tbl` field. Run as is, it has 13 test units. Run with a
 five-row frame passed through `set_tbl=`, it has five.
 
+```{python}
+import polars as pl
+
+one_rule = """
+tbl: small_table
+tbl_name: feed
+steps:
+- col_vals_not_null:
+    columns: a
+"""
+
 
 ## Writing steps in YAML
 
