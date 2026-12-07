@@ -108,6 +108,23 @@ Inline checks are fine for one or two rules, but a real validation plan belongs 
 `pb run` runs one. The file can be a YAML plan like those in @sec-yaml-workflows, or a Python script
 that builds a validation. Here is a small YAML plan saved as `revenue_checks.yaml`.
 
+```yaml
+tbl: small_table
+tbl_name: revenue_checks
+thresholds:
+  warning: 0.02
+  error: 0.05
+steps:
+- col_vals_not_null:
+    columns: [player_id, session_id]
+- col_vals_gt:
+    columns: item_revenue
+    value: 0
+- col_vals_lt:
+    columns: session_duration
+    value: 40
+```
+
 
 ## Exit codes for automation
 
