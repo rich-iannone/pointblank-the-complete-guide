@@ -11,6 +11,12 @@ Pointblank functions rather than guessing at code.
 
 ## What MCP provides
 
+MCP has two roles. A server offers a set of tools, each with a name, a description, and defined
+inputs and outputs. A client, meaning an assistant or an editor, finds those tools and calls them for
+you. The benefit is that the assistant can do things rather than just suggest code. Instead of
+writing out a validation plan for you to copy and run, an assistant connected to the Pointblank
+server can run the plan itself and tell you what it found.
+
 
 ## Connecting a client
 
