@@ -328,3 +328,8 @@ in @sec-command-line.
 
 ## Summary
 
+A YAML plan holds the same rules as a Python plan, in a format that people who do not write Python
+can read and edit, that is easy to review in version control, and that keeps the rules separate from
+the code that runs them. The format has top-level `tbl`, `tbl_name`, `label`, and `thresholds` keys
+and a `steps` list, where each step is a method name with its arguments indented underneath.
+
