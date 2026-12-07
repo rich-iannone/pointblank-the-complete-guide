@@ -281,6 +281,11 @@ Before running a plan, you can use `validate_yaml()` to check that a YAML docume
 structure Pointblank expects. It returns `None` if the document is fine and raises an error if it is
 not.
 
+```{python}
+pb.validate_yaml(yaml_text)
+print("configuration is well formed")
+```
+
 
 ## Automating YAML validation
 
