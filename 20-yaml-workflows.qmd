@@ -286,6 +286,18 @@ pb.validate_yaml(yaml_text)
 print("configuration is well formed")
 ```
 
+The call returns `None` because the document is valid, so the message prints. If a document has a
+problem, the same call raises a `YAMLValidationError` that describes it.
+
+```{python}
+broken = "tbl: [unclosed"
+
+try:
+    pb.validate_yaml(broken)
+except Exception as e:
+    print(f"{type(e).__name__}: {str(e).splitlines()[0]}")
+```
+
 
 ## Automating YAML validation
 
