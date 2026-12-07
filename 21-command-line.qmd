@@ -48,6 +48,11 @@ pb scan game_revenue
 pb missing small_table
 ```
 
+Each command prints a table in the terminal. Each also accepts `--output-html` to save the output to
+an HTML file, which is how you keep a profile from an automated run. The `preview` command has extra
+options for choosing what to show: `--columns` picks columns by name, `--col-range` picks a range of
+columns by position (such as `1:5`), and `--head` and `--tail` set how many rows appear at each end
+(5 by default).
 
 ## Inline checks with `pb validate`
 
