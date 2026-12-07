@@ -22,6 +22,15 @@ a Polars expression, `datasets`, which lists the built-in data, `requirements`, 
 optional dependencies are installed, and `edit`, which revises a plan from an instruction (the CLI
 version of @sec-ai-authoring's `EditValidation`). Every subcommand has its own `--help`.
 
+All the commands accept a data source in the same forms. A source can be a CSV or Parquet file path,
+a glob pattern matching several Parquet files, a GitHub URL to such a file, a database connection
+string like `duckdb:///path/to/db.ddb::table`, or the name of a built-in dataset. A dataset name is
+the quickest way to try a command.
+
+```bash
+pb datasets
+```
+
 
 ## Exploring data from the terminal
 
