@@ -56,6 +56,11 @@ columns by position (such as `1:5`), and `--head` and `--tail` set how many rows
 
 ## Inline checks with `pb validate`
 
+The `pb validate` command runs checks given directly on the command line, which is handy when you
+want a quick check without writing a plan. Each check is given with `--check` and a check name
+written with dashes instead of underscores. Most checks also need a `--column`, and depending on the
+check, a `--value` or a `--set`.
+
 
 ## Running a plan with `pb run`
 
