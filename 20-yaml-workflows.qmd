@@ -246,6 +246,29 @@ need the same strict thresholds, you can write the thresholds once on the first 
 refer to them from the others. The plan below has a global warning threshold of 0.1 and a stricter
 set of thresholds shared by its first two steps.
 
+```{python}
+anchored = """
+tbl: small_table
+thresholds:
+  warning: 0.1
+steps:
+- col_vals_gt:
+    columns: d
+    value: 0
+    thresholds: &strict
+      warning: 0.01
+      critical: 0.05
+- col_vals_not_null:
+    columns: c
+    thresholds: *strict
+- col_vals_in_set:
+    columns: f
+    set: [low, mid, high]
+"""
+
+pb.yaml_interrogate(anchored)
+```
+
 
 ## Checking and organizing YAML files
 
