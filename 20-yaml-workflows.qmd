@@ -138,6 +138,14 @@ game_revenue = pb.load_dataset(dataset="game_revenue", tbl_type="polars")
 pb.yaml_interrogate(rules, set_tbl=game_revenue).n_failed()
 ```
 
+Here `set_tbl=game_revenue` provides the table the plan runs against. Both checks pass, since every
+revenue value is positive and every player ID is present. To run the same `rules` against a staging
+or production table, you would pass that table as `set_tbl=` instead.
+
+To confirm that `set_tbl=` really replaces the data, we can run one plan two ways. The plan below
+names the 13-row `small_table` in its `tbl` field. Run as is, it has 13 test units. Run with a
+five-row frame passed through `set_tbl=`, it has five.
+
 
 ## Writing steps in YAML
 
