@@ -31,6 +31,9 @@ the quickest way to try a command.
 pb datasets
 ```
 
+This lists the four built-in datasets (`small_table`, `game_revenue`, `nycflights`, and
+`global_sales`) with their sizes. You can use any of these names as the source in the commands that
+follow.
 
 ## Exploring data from the terminal
 
