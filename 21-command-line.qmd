@@ -5,6 +5,12 @@
 import pointblank as pb
 ```
 
+Validation does not always run where someone is watching. A scheduled job might check data at three
+in the morning, or a continuous integration pipeline might block a deployment when data quality
+drops. There is no Python prompt in either case, so validation has to work as a terminal command.
+Pointblank's command-line interface, run as `pb`, provides this. It lets you explore data, run quick
+checks, and run full validation plans from the shell.
+
 
 ## The command set
 
