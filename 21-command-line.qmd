@@ -61,6 +61,10 @@ want a quick check without writing a plan. Each check is given with `--check` an
 written with dashes instead of underscores. Most checks also need a `--column`, and depending on the
 check, a `--value` or a `--set`.
 
+```bash
+pb validate small_table --check col-vals-lt --column a --value 5
+```
+
 
 ## Running a plan with `pb run`
 
