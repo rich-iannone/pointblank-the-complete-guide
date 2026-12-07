@@ -125,6 +125,14 @@ steps:
     value: 40
 ```
 
+The plan names `small_table` in its `tbl` field, because that field is required (see
+@sec-yaml-workflows), but its checks are written for `game_revenue`. The `--data` option replaces
+the plan's data source when you run it.
+
+```bash
+pb run revenue_checks.yaml --data game_revenue
+```
+
 
 ## Exit codes for automation
 
