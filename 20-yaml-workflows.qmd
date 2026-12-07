@@ -157,6 +157,27 @@ steps:
     columns: a
 """
 
+override_frame = pl.DataFrame({"a": [1, 2, 3, 4, 5]})
+
+default_run = pb.yaml_interrogate(one_rule)
+override_run = pb.yaml_interrogate(one_rule, set_tbl=override_frame)
+
+print("default test units:", default_run.n(i=1, scalar=True))
+print("override test units:", override_run.n(i=1, scalar=True))
+```
+
+The number of test units goes from 13 to 5, so the check ran on the table passed through
+`set_tbl=`, not on the default.
+
+::: {.callout-warning}
+## `tbl` is required even when you override it
+A YAML plan must have a `tbl` field that names a source Pointblank can load, even if you always plan
+to supply the data through `set_tbl=`. If the field is missing, `yaml_interrogate()` raises a
+`YAMLValidationError` saying that the YAML must contain a `tbl` field. If it names something that
+cannot be loaded, you get a `YAMLValidationError` saying the data source failed to load, even when
+`set_tbl=` is given. Point `tbl` at a small default, such as a built-in dataset or a sample file,
+and use `set_tbl=` to supply the real table at run time.
+:::
 
 ## Writing steps in YAML
 
