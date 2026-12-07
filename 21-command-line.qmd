@@ -37,6 +37,11 @@ follow.
 
 ## Exploring data from the terminal
 
+Before writing any checks, the exploration commands help you get to know a source. The `pb preview`
+command shows a few rows from the top and bottom, `pb scan` produces a profile of each column,
+`pb missing` shows where values are missing, and `pb info` shows the table type and its number of
+rows and columns. These are the terminal versions of the functions in @sec-inspecting-data.
+
 
 ## Inline checks with `pb validate`
 
