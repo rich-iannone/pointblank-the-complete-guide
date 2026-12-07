@@ -139,6 +139,13 @@ pb run revenue_checks.yaml --data game_revenue
 
 ## Polars expressions with `pb pl`
 
+The `pb pl` command runs a Polars expression and shows the result as a table, formatted the same way
+as the other commands' output. It is handy for a quick look at some data without opening a Python
+session. The `pl` module is available inside the expression.
+
+```bash
+pb pl "pl.read_parquet('data/sales.parquet').filter(pl.col('amount') > 0)"
+```
 
 ## In pipelines and on a schedule
 
