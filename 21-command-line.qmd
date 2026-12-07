@@ -104,6 +104,10 @@ exits with status 0 even when a check fails, so it will not stop a script on its
 
 ## Running a plan with `pb run`
 
+Inline checks are fine for one or two rules, but a real validation plan belongs in a file, and
+`pb run` runs one. The file can be a YAML plan like those in @sec-yaml-workflows, or a Python script
+that builds a validation. Here is a small YAML plan saved as `revenue_checks.yaml`.
+
 
 ## Exit codes for automation
 
