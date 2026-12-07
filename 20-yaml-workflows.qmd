@@ -119,6 +119,25 @@ A YAML plan always names a default table in its `tbl` field, but the `set_tbl=` 
 tables. The rules stay the same while the data changes, so you can run the same plan against
 development, staging, and production data by passing a different table each time.
 
+```{python}
+rules = """
+tbl: game_revenue
+tbl_name: sales_feed
+thresholds:
+  warning: 0.1
+steps:
+- col_vals_gt:
+    columns: item_revenue
+    value: 0
+- col_vals_not_null:
+    columns: player_id
+"""
+
+game_revenue = pb.load_dataset(dataset="game_revenue", tbl_type="polars")
+
+pb.yaml_interrogate(rules, set_tbl=game_revenue).n_failed()
+```
+
 
 ## Writing steps in YAML
 
