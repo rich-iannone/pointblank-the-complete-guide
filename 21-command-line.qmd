@@ -75,6 +75,10 @@ pb validate small_table \
   --check rows-distinct
 ```
 
+The command prints a result table for each check in turn. Here the first check passes on all 13 rows
+and the second finds the 2 duplicate rows. If you do not give any `--check` at all, `pb validate`
+runs `rows-distinct` by default.
+
 
 ## Running a plan with `pb run`
 
