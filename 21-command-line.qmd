@@ -85,6 +85,10 @@ checks need a `--column`. The comparison checks (`col-vals-gt`, `col-vals-ge`, `
 `col-vals-le`) need a `--column` and a `--value`. And `col-vals-in-set` needs a `--column` and a
 `--set`, given as a comma-separated list of allowed values.
 
+```bash
+pb validate small_table --check col-vals-in-set --column f --set low,mid,high
+```
+
 
 ## Running a plan with `pb run`
 
