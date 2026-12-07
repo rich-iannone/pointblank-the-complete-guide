@@ -104,6 +104,13 @@ python_code = pb.yaml_to_python(yaml_text)
 print(python_code)
 ```
 
+The generated code loads `small_table` with `pb.load_dataset()`, since that is what the `tbl` field
+names, and ends with `.interrogate()`. This is useful for understanding a YAML file someone else
+wrote, or for moving a plan back into Python so you can extend it. One limit from
+@sec-advanced-validation applies here. YAML is text, so it cannot hold custom Python logic. The
+expressions in `col_vals_expr()`, `conjointly()`, and `specially()`, along with `pre=` functions and
+step `actions=`, do not survive the conversion to YAML. Plans built from the other built-in checks
+convert cleanly in both directions.
 
 ## Running a plan against data
 
