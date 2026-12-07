@@ -142,6 +142,10 @@ pb run revenue_checks.yaml --data game_revenue
 
 ## In pipelines and on a schedule
 
+The commands fit into the automation tools teams already use. In continuous integration, a job can
+install Pointblank and run a plan with `--fail-on`, so the build fails when data quality drops below
+the level you chose, and save the report as an artifact.
+
 
 ## Summary
 
