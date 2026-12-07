@@ -97,6 +97,10 @@ fails, adding `--show-extract` prints the failing rows below the result.
 pb validate small_table --check col-vals-lt --column a --value 5 --show-extract
 ```
 
+This shows the three failing rows, which are rows 3, 5, and 7, where `a` is 6, 8, and 7. The
+`--write-extract` option saves the failing rows to CSV files instead. By default, `pb validate`
+exits with status 0 even when a check fails, so it will not stop a script on its own. Adding
+`--exit-code` makes it exit with status 1 when any check fails.
 
 ## Running a plan with `pb run`
 
