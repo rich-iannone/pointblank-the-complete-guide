@@ -42,6 +42,12 @@ command shows a few rows from the top and bottom, `pb scan` produces a profile o
 `pb missing` shows where values are missing, and `pb info` shows the table type and its number of
 rows and columns. These are the terminal versions of the functions in @sec-inspecting-data.
 
+```bash
+pb preview small_table
+pb scan game_revenue
+pb missing small_table
+```
+
 
 ## Inline checks with `pb validate`
 
