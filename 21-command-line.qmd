@@ -14,6 +14,14 @@ checks, and run full validation plans from the shell.
 
 ## The command set
 
+The `pb` command is organized into subcommands, which `pb --help` lists. The exploration commands
+(`info`, `preview`, `scan`, and `missing`) look at a data source without any rules. The validation
+commands (`validate` and `run`) check data, either with checks given on the command line or with a
+full plan. The remaining commands are `make-template`, which creates a starter plan, `pl`, which runs
+a Polars expression, `datasets`, which lists the built-in data, `requirements`, which checks which
+optional dependencies are installed, and `edit`, which revises a plan from an instruction (the CLI
+version of @sec-ai-authoring's `EditValidation`). Every subcommand has its own `--help`.
+
 
 ## Exploring data from the terminal
 
