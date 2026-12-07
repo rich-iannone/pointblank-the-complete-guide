@@ -7,6 +7,14 @@ import polars as pl
 pb.config(report_incl_header=False, report_incl_footer=False)
 ```
 
+The validation plans in earlier chapters are written as code: a chain of method calls that runs the
+checks. A data contract describes the same checks as data instead. It bundles a schema, a list of
+steps, and information such as an owner and a version number into a single object. Because a
+contract is data, it can be saved to a file, kept in version control, shared between the team that
+produces a dataset and the teams that use it, and checked wherever the dataset is handed from one
+system to another. A contract turns a validation from one team's script into an agreement between
+teams.
+
 
 ## Building a contract
 
