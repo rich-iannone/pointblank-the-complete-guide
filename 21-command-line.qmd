@@ -157,6 +157,19 @@ exits with status 1 only if a step reaches that threshold level, using the sever
 no thresholds at all, `--fail-on any` exits with 1, but every other level exits with 0, since no step
 can reach a threshold that was never set.
 
+This makes it easy to write a check in a shell script that only continues if the data is good
+enough.
+
+```bash
+if pb run plan.yaml --data data/raw.parquet --fail-on error; then
+    echo "data is clean enough to proceed"
+    python transform.py
+else
+    echo "data quality check failed"
+    exit 1
+fi
+```
+
 
 ## Polars expressions with `pb pl`
 
