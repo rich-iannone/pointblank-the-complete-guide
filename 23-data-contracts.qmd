@@ -40,6 +40,15 @@ contract will run later.
 
 ## Running a contract
 
+Applying a contract to data turns it into an ordinary validation. The `validate()` method builds the
+validation and interrogates it in one step. The `to_validate()` method builds it without
+interrogating, in case you want to add more steps or interrogate later.
+
+```{python}
+result = contract.validate(orders)
+result
+```
+
 
 ## Serializing a contract
 
