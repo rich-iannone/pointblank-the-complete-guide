@@ -188,6 +188,31 @@ The commands fit into the automation tools teams already use. In continuous inte
 install Pointblank and run a plan with `--fail-on`, so the build fails when data quality drops below
 the level you chose, and save the report as an artifact.
 
+```yaml
+# .github/workflows/data-quality.yml
+name: Data Quality
+on: [push]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pointblank polars
+      - run: pb run validations/sales.yaml --data data/sales.parquet --fail-on error --output-html report.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validation-report
+          path: report.html
+```
+
+With `--fail-on error`, the step fails (and so does the job) when any check reaches the error level.
+The `if: always()` line makes sure the report is uploaded even when the job fails, which is when you
+most need it. To run on a schedule instead, a cron entry can run the same kind of command at a set
+time and write a report with the date in its file name, so you build up a history of runs.
 
 ## Summary
 
