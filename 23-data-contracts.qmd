@@ -15,6 +15,11 @@ produces a dataset and the teams that use it, and checked wherever the dataset i
 system to another. A contract turns a validation from one team's script into an agreement between
 teams.
 
+This chapter covers building a contract, running it, saving it, and converting between Pointblank
+contracts and other contract formats. A contract still runs as the `Validate` object from
+@sec-validation-workflow, so it adds structure and ownership information on top of validation rather
+than replacing it. Our example is a small orders table with one deliberate duplicate.
+
 
 ## Building a contract
 
