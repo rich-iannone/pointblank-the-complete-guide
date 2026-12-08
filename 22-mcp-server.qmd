@@ -60,6 +60,12 @@ of the `python` in the environment where Pointblank is installed, so the client 
 
 ## The tools it exposes
 
+The server provides 19 tools. The most important thing to understand about them is that they keep
+state, unlike the Python API. In Python, you chain methods on a single object. With the MCP server,
+tables and validators are stored in the server's memory under IDs, and the assistant builds up a
+validation over several separate calls that refer to those IDs. This suits a conversation, where
+each turn is one action.
+
 
 ## A worked session
 
