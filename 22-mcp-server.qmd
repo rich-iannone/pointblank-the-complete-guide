@@ -69,6 +69,15 @@ each turn is one action.
 
 ## A worked session
 
+Here is how these tools fit together. Suppose you ask an assistant to "check that the sales file has
+no missing IDs and no negative prices". The assistant loads the file with `load_dataframe`, giving it
+an ID such as `sales`, and might call `profile_dataframe` to learn about the columns first. It then
+creates a validator for `sales` with `create_validator` and adds two steps with
+`add_validation_step`: a `col_vals_not_null` check on the ID column and a `col_vals_ge` check on the
+price with a value of 0. Calling `interrogate_validator` runs them and returns the summary, report,
+and Python code. If anything failed, `get_validation_step_output` saves those rows so you can look at
+them.
+
 
 ## Prompts and templates
 
