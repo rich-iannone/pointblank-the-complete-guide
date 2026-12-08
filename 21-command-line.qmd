@@ -170,6 +170,7 @@ else
 fi
 ```
 
+The script runs `transform.py` if no step reaches the error level, and stops otherwise.
 
 ## Polars expressions with `pb pl`
 
