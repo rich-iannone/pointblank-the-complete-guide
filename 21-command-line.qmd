@@ -148,6 +148,15 @@ status 0, so a failing check does not stop a pipeline on its own. You have to as
 exit status explicitly. This keeps the commands usable for reporting without every failure halting a
 script.
 
+For `pb validate`, the `--exit-code` flag gives a non-zero status when any check fails. For `pb run`,
+the `--fail-on` option takes a level. With `--fail-on any`, the command exits with status 1 if any
+step has failing test units. With `--fail-on warning`, `--fail-on error`, or `--fail-on critical`, it
+exits with status 1 only if a step reaches that threshold level, using the severity levels from
+@sec-thresholds-actions. The `revenue_checks.yaml` plan above reaches the warning level, so
+`--fail-on warning` exits with 1 and `--fail-on error` exits with 0. If a plan has failing checks but
+no thresholds at all, `--fail-on any` exits with 1, but every other level exits with 0, since no step
+can reach a threshold that was never set.
+
 
 ## Polars expressions with `pb pl`
 
