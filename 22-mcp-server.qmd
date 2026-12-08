@@ -96,3 +96,11 @@ such as previews and summaries, goes back to the assistant, and from there to it
 
 ## Summary
 
+The MCP server makes Pointblank available to AI assistants and editors through a standard protocol,
+so an assistant can run validations rather than only suggest them. You install it with the
+`pointblank[mcp]` extra and start it with `python -m pointblank.mcp`, and a client connects by
+running that command from a short configuration entry. The server provides 19 tools that keep state:
+tables and validators are stored in the server's memory under IDs and built up over several calls.
+The tools cover loading data, profiling, creating validators and adding and running steps, displaying
+tables, AI-assisted suggestions, and documentation.
+
