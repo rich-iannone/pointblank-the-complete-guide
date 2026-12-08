@@ -38,6 +38,25 @@ you, but running the command yourself is a quick way to check that the installat
 
 ## Connecting a client
 
+An MCP client starts the server itself, based on a short configuration entry that names the command
+to run. Where this configuration lives depends on the client, but the entry looks the same in all of
+them.
+
+```json
+{
+  "mcpServers": {
+    "pointblank": {
+      "command": "python",
+      "args": ["-m", "pointblank.mcp"]
+    }
+  }
+}
+```
+
+This tells the client to start the Pointblank server with `python -m pointblank.mcp`. After you save
+the entry and restart the client, the Pointblank tools become available, and the assistant can call
+them during a conversation. If you have several Python environments, set `command` to the full path
+of the `python` in the environment where Pointblank is installed, so the client uses the right one.
 
 ## The tools it exposes
 
