@@ -133,6 +133,12 @@ the plan's data source when you run it.
 pb run revenue_checks.yaml --data game_revenue
 ```
 
+The command runs the plan and prints a validation report in the terminal. The `columns` list expands
+into two null checks, so the report has four steps. The first three pass on all 2,000 rows, and the
+session duration check fails on 74 rows, a rate of about 0.04. That is above the 0.02 warning level
+but below the 0.05 error level, so the report ends by saying the validation failed with warning
+severity.
+
 
 ## Exit codes for automation
 
