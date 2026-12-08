@@ -84,6 +84,15 @@ them.
 
 ## Security and data handling
 
+The server reads and writes real files for its clients, so it has several safeguards. Input file
+paths cannot contain `..`, which prevents path traversal. Only files with the extensions `.csv`,
+`.xls`, `.xlsx`, `.parquet`, `.json`, and `.jsonl` can be loaded, and a file cannot be larger than
+500 MB. Output files cannot be written to system directories such as `/etc`, `/usr`, and `/var`. The
+IDs for tables and validators must contain only letters, digits, hyphens, and underscores (up to 128
+characters), so a client cannot slip arbitrary text in where an ID is expected. Loaded data stays in
+the server process's memory on your machine. Keep in mind, though, that whatever the tools return,
+such as previews and summaries, goes back to the assistant, and from there to its model provider.
+
 
 ## Summary
 
