@@ -142,6 +142,12 @@ severity.
 
 ## Exit codes for automation
 
+For automation, the most important thing to know is how the commands signal success and failure.
+Both `pb validate` and `pb run` report validation failures in their output but still exit with
+status 0, so a failing check does not stop a pipeline on its own. You have to ask for a non-zero
+exit status explicitly. This keeps the commands usable for reporting without every failure halting a
+script.
+
 
 ## Polars expressions with `pb pl`
 
