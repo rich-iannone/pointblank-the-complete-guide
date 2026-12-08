@@ -37,6 +37,24 @@ and information about the contract such as its version and owner. Each step is a
 names a validation method and its arguments without calling it. So a step describes a check that the
 contract will run later.
 
+```{python}
+contract = pb.Contract(
+    name="raw_orders",
+    schema=pb.Schema(columns=[("order_id", "String"), ("amount_cents", "Int64"), ("currency", "String")]),
+    steps=[
+        pb.Step("col_vals_not_null", columns=["order_id", "amount_cents"]),
+        pb.Step("rows_distinct", columns_subset=["order_id"]),
+    ],
+    version="1.0.0",
+    owner="data-platform",
+    consumers=["Analytics", "Finance"],
+)
+```
+
+This contract says that the orders data has three columns with the given types, that the order ID
+and amount must always be present, and that order IDs must be unique. It also records who owns the
+data and who uses it. Nothing has run yet, because a `Step` only describes a check. The contract is
+waiting to be applied to data.
 
 ## Running a contract
 
