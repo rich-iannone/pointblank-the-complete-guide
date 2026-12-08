@@ -17,6 +17,24 @@ you. The benefit is that the assistant can do things rather than just suggest co
 writing out a validation plan for you to copy and run, an assistant connected to the Pointblank
 server can run the plan itself and tell you what it found.
 
+## Installing and launching the server
+
+The server is built on the FastMCP framework, which is an optional dependency, so you install it
+with an extra.
+
+```bash
+pip install "pointblank[mcp]"
+```
+
+Once it is installed, you start the server as a Python module. It communicates over standard input
+and output (stdio), which is how MCP clients talk to a server they launch on your machine.
+
+```bash
+python -m pointblank.mcp
+```
+
+This starts the server and waits for a client to connect. Normally a client starts the server for
+you, but running the command yourself is a quick way to check that the installation worked.
 
 ## Connecting a client
 
