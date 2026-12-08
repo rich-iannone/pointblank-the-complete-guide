@@ -32,6 +32,11 @@ Order `A3` appears twice, which gives the contract something to catch.
 
 ## Building a contract
 
+You create a contract with `pb.Contract`, which takes a name, an optional schema, a list of steps,
+and information about the contract such as its version and owner. Each step is a `pb.Step`, which
+names a validation method and its arguments without calling it. So a step describes a check that the
+contract will run later.
+
 
 ## Running a contract
 
