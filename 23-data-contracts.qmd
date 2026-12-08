@@ -67,6 +67,14 @@ result = contract.validate(orders)
 result
 ```
 
+The report shows the contract's checks as validation steps. Because the contract has a schema, the
+first step is a `col_schema_match` built from it, followed by the contract's own steps in order. The
+list of two columns in the not-null step expands into two steps, so there are four in total. The
+schema matches and both not-null checks pass, but the distinctness check fails on the two `A3` rows,
+so the contract as a whole does not pass. The schema step uses a strict match, meaning the schema has
+to list every column in the table with the right type. A schema listing only `order_id` would fail
+here, even though that column exists and has the right type.
+
 
 ## Serializing a contract
 
