@@ -692,10 +692,12 @@ usernames = pl.DataFrame({"username": ["ann", "robert", "maximilian_alexander", 
 
 Two rows pass and two fail. `"xy"` has two characters, which is below the minimum, and
 `"maximilian_alexander"` has 20, which is above the maximum. You can use either bound on its own.
-Passing only `min_val=` sets a minimum with no maximum, which is handy for catching empty or
-truncated entries. Passing only `max_val=` sets a maximum with no minimum, for values that must fit
-a length limit. As with the other methods, `na_pass=` decides whether a null passes, and by default
-it does not.
+Passing only `min_val=` sets a minimum with no maximum, which is handy for catching truncated
+entries. Passing only `max_val=` sets a maximum with no minimum, for values that must fit a length
+limit. As with the other methods, `na_pass=` decides whether a null passes, and by default it does
+not. Keep in mind that whitespace counts toward the length, so `"   "` is three characters long and
+passes `min_val=1`. To catch strings that look empty, `col_vals_not_blank()` from earlier in the
+chapter is the right check.
 
 ## Sequence validations
 
