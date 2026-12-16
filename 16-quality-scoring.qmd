@@ -186,9 +186,10 @@ validation.get_tabular_report(
 ```
 
 The badges show the dimension each step counts toward, which is a quick way to confirm that the
-inferred dimensions are the ones you meant, and the footer repeats the scores computed above. To
-show dimensions in every report, set `report_incl_dimensions=True` in `pb.config()`. They are off by
-default, since a reader who does not use the scores has no need for the badges.
+inferred dimensions are the ones you meant. The footer repeats the scores computed above, with the
+health score rounded to 99 percent. To show dimensions in every report, set
+`report_incl_dimensions=True` in `pb.config()`. They are off by default, since a reader who does not
+use the scores has no need for the badges.
 
 ## Requiring minimum scores
 
