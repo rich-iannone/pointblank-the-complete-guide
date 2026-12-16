@@ -126,6 +126,12 @@ inferred = pb.schema_from_tbl(pb.load_dataset("small_table", tbl_type="polars"))
 print(inferred)
 ```
 
+The inferred schema is detailed. Column `c` is marked as about 15 percent null (a
+`null_probability` of 0.1538), `d` ranges from 108.34 to 9,999.99, `e` is true about 62 percent of
+the time, and `f` can only be `"high"`, `"low"`, or `"mid"`. Notice that for columns with few
+distinct values, such as `a`, `b`, and `c`, the schema records the actual values as an `allowed` set
+rather than a range. Passing this schema to `generate_dataset()` produces a lookalike table with
+values in the same ranges and sets.
 
 ```{python}
 pb.preview(pb.generate_dataset(inferred, n=5, seed=23), n_head=5, n_tail=0)
