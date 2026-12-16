@@ -208,6 +208,8 @@ In fact, `game_revenue` has no nulls in any column, so the whole-row form would 
 the required columns is still worthwhile, since it keeps the check meaningful if optional columns
 with nulls are added to the table later.
 
+### Treating blank strings as missing
+
 ## Combining distinctness and completeness
 
 The two checks work well together. With both in one plan, you can say that every record has its
