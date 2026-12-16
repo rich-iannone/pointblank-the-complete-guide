@@ -349,9 +349,12 @@ stale_check
 ```
 
 The check fails because the most recent timestamp is three days old, well past the 24-hour limit.
-If you have an agreement about how current a dataset should be, a freshness check lets you enforce
-it and get alerted when it is not met. This comes up often in the pipeline scenarios of
-@sec-playbook-data-engineering.
+The step report puts those figures side by side.
+
+```{python}
+stale_check.get_step_report(i=1)
+```
+
 
 ## Table comparison
 
