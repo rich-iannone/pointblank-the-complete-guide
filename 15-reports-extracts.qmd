@@ -50,15 +50,23 @@ step column numbers each check in the order it was added, and that is the number
 a step in methods like `get_step_report()`. The columns and values columns show what was checked and
 what it was compared against. The test units column gives the total number evaluated, the pass and
 fail columns give the split, and the three status columns (warning, error, and critical) show a
-filled marker when that threshold was reached. Here all three steps fail on 2 of the 13 rows, which
-is a rate of about 0.15, so each one reaches the 0.1 warning level but not the 0.25 error level.
+filled marker when that threshold was reached. The last column, EXT, has a CSV button for each step
+with failing rows, which downloads those rows when the report is open in a browser. Here all three
+steps fail on 2 of the 13 rows, which is a rate of about 0.15, so each one reaches the 0.1 warning
+level but not the 0.25 error level.
 
 ![Anatomy of the validation report table. The left side describes what was validated, and the right
 side shows the results.](assets/validation-table-diagram.png){#fig-report-anatomy}
 
-The `get_tabular_report()` method takes arguments that change what appears, such as a custom
-`title=` and the `incl_header=` and `incl_footer=` flags. These are the same settings that earlier
-chapters turned off globally with `pb.config()` to keep reports compact.
+The `get_tabular_report()` method takes arguments that change what appears. The `title=` argument
+sets a custom title, and `title=":tbl_name:"` uses the table name. The `incl_header=` and
+`incl_footer=` flags show or hide the header and footer, and `incl_footer_timings=` and
+`incl_footer_notes=` control the two parts of the footer separately. The `incl_extracts=` flag
+removes the EXT column, which is worth doing for a report rendered to PDF or another static format,
+where the download buttons cannot work. The `incl_dimensions=` flag adds the quality dimension of
+each step and a health score summary, which @sec-quality-scoring explains. Each flag has a global
+counterpart in `pb.config()`, such as `report_incl_header=` and `report_incl_extracts=`, which is
+how earlier chapters turned off headers and footers to keep reports compact.
 
 ::: {.callout-note}
 ## Reports are Great Tables objects
@@ -132,11 +140,39 @@ The step report shows the step's settings along with the rows that failed it, so
 it shows the two rows where column `a` is not less than 7. You see each failing value in the context
 of its full row.
 
-![A step report showing detailed information about a validation failure, including the actual rows that failed.](assets/step_report.png){#fig-step-report}
+![A step report showing detailed information about a validation failure, including the actual
+rows that failed.](assets/step_report.png){#fig-step-report}
 
 The method handles one step at a time, so to look at several failing steps you call it once for each
 step number, for example in a loop. The `limit=` argument sets the maximum number of failing rows to
-show. It defaults to 10, which keeps the report manageable when a step fails on many rows.
+show. It defaults to 10, which keeps the report manageable when a step fails on many rows, and
+`limit=None` shows them all. The `columns_subset=` argument narrows the rows to the columns you
+name, which helps with a wide table.
+
+### Step reports for whole-table checks
+
+The step report adapts to the kind of check. A `rows_distinct()` step shows the duplicated rows
+grouped together, a `col_schema_match()` step compares the expected and actual schemas column by
+column, and the table comparisons of @sec-comparing-tables show samples of the rows that differ. A
+check on a whole table or a whole column, such as a row count or an aggregate, has no failing rows
+to show, so its report puts the measured value beside the expected one instead.
+
+```{python}
+table_checks = (
+    pb.Validate(data=small_table)
+    .row_count_match(count=12)
+    .col_avg_le(columns="d", value=2000)
+    .interrogate()
+)
+
+table_checks.get_step_report(i=2)
+```
+
+The report for the aggregate step gives the actual average of `d`, about 2,304.7, beside the
+expected maximum of 2,000, with no tolerance and a difference of about 304.7. The row count step
+has a report with the same layout, showing 13 rows against the expected 12. A step that was
+inactive or could not be evaluated has nothing to report, so for such a step `get_step_report()`
+returns a short message as a string, and for an evaluation error the message gives the reason.
 
 ## Data extracts
 
@@ -165,12 +201,19 @@ Each of the three steps has two failing rows. For step 3, those are the two copi
 row. If a step had no failures, it would still appear in the dictionary, with an empty frame, so a
 loop over the dictionary always sees every step.
 
+Extracts are collected during interrogation, and each one holds at most 500 rows, so a check that
+fails on millions of rows does not fill your memory with them. The `extract_limit=` argument of
+`interrogate()` changes that number, and `collect_extracts=False` skips extracts altogether, which
+saves time on a large table when you only need the counts. Extracts work for database tables too.
+Only the failing rows, up to the limit, are pulled out of the database, and they arrive as a local
+data frame, as @sec-data-sources describes.
+
 ## Sundered data
 
 An extract gives you the failing rows of one step. Sundering splits the whole table into the rows
 that passed and the rows that failed, which is useful when a pipeline should carry on with the clean
-data and set the rest aside. The `get_sundered_data()` method returns one part at a time, chosen with
-the `type=` argument, and each part is the same kind of table as the input.
+data and set the rest aside. The `get_sundered_data()` method returns one part at a time, chosen
+with the `type=` argument, and each part is the same kind of table as the input.
 
 ```{python}
 failing_rows = validation.get_sundered_data(type="fail")
@@ -181,10 +224,44 @@ print("passing rows:", passing_rows.shape[0])
 ```
 
 The table splits into 4 failing rows and 9 passing rows. As explained in @sec-validation-workflow,
-sundering only considers the column value checks. So the four failing rows are the ones that failed
-the first two steps, and the duplicate rows from `rows_distinct()` are not part of the split. The
-passing rows are the clean data you can send downstream, and the failing rows can go to a quarantine
-table to be reviewed, fixed, and validated again.
+sundering considers the checks whose test units are rows or cells down a column, such as the column
+value checks and `rows_complete()`. So the four failing rows are the ones that failed the first two
+steps. The duplicate rows from `rows_distinct()` are left out by default, because the step counts
+both copies as failing and cannot know which one is wrong. With `duplicates="keep_first"`, the
+first copy stays with the passing rows if it passes the other checks, and the second joins the
+failing rows, which gives 5 failing rows and 8 passing ones here. The passing rows are the clean
+data you can send downstream, and the failing rows can go to a quarantine table to be reviewed,
+fixed, and validated again.
+
+## Flagging rows instead of splitting them
+
+Removing every row that failed something is sometimes too blunt. You may want to keep all the rows
+and record which checks each one failed, so you can see which problems occur together, filter on
+only the checks you care about, or weight rows rather than drop them. The `get_row_flags()` method
+returns the whole table with columns added for this.
+
+```{python}
+flags = validation.get_row_flags()
+
+flags.select(["a", "c", "pb_failed_1_", "pb_failed_2_", "pb_failed_3_", "pb_n_failed_",
+              "pb_row_score_"])
+```
+
+There is one `pb_failed_<i>_` column for each row-level step, holding `True` where the row failed
+that step. The `pb_n_failed_` column counts the steps each row failed, and `pb_row_score_` gives the
+share of the row's checks that passed, so a row that failed one of three checks scores about 0.67.
+Unlike sundering, row flags include `rows_distinct()` steps by default, flagging every copy of a
+duplicated row except the first, which marks exactly the rows that removing duplicates would
+remove. The `duplicates=` argument chooses a different copy to keep, and `duplicates_order_by=`
+orders the copies by a column such as a timestamp, so that `duplicates="keep_last"` keeps the
+newest record.
+
+The same rules about `pre=` apply to both methods. A step with a `pre=` function is left out unless
+the function is a `pb.where()` filter or is marked with `pb.row_preserving()`, as described in
+@sec-advanced-validation, and `get_row_flags()` warns about any row-level step it had to leave out.
+A row that a step did not check, because it was outside the step's segment or was filtered out, is
+not flagged by that step and does not count toward its score. @sec-training-data uses the row
+scores to weight examples when training a model.
 
 ## JSON export and programmatic access
 
@@ -200,16 +277,28 @@ len(json.loads(report_json))
 ```
 
 The JSON is an array with one object per step, so there are three here. Each object holds that
-step's assertion type, columns, counts, fractions, threshold results, and timing (@sec-validation-workflow
-shows a full record). If you only need individual results in Python, such as to decide whether a
-pipeline continues, use the methods from @sec-validation-workflow like `all_passed()`,
-`n_failed()`, and `critical()` instead. There is no need to parse the JSON for that.
+step's assertion type, columns, counts, fractions, threshold results, and timing
+(@sec-validation-workflow shows a full record). A receiving system rarely needs all 26 fields, and
+`use_fields=` keeps only the ones you list, while `exclude_fields=` drops the ones you list.
+
+```{python}
+compact = validation.get_json_report(
+    use_fields=["i", "assertion_type", "column", "n_failed", "warning"]
+)
+json.loads(compact)[0]
+```
+
+The first record now has just the five fields we asked for: step 1, a `col_vals_lt` check on
+column `a`, with 2 failures and a warning. If you only need individual results in Python, such as
+to decide whether a pipeline continues, use the methods from @sec-validation-workflow like
+`all_passed()`, `n_failed()`, and `critical()` instead. There is no need to parse the JSON for that.
 
 ## Step notes
 
 Pointblank sometimes attaches a note to a step to record something that happened while it was
 evaluated. For example, a step that uses `pre=` gets a note describing how the preprocessing changed
-the table, and a schema check gets a note comparing the expected and actual columns. The
+the table, a schema check gets a note comparing the expected and actual columns, and a step that
+could not be evaluated often gets an `eval_error` note explaining why. The
 `get_notes()` method returns all the notes for a step, and `get_note()` returns a single note by its
 key. If a step has no notes, you get `None`.
 
@@ -252,10 +341,13 @@ Pointblank gives you a way to present results for each audience. The tabular rep
 same information as a data frame. You can share a report by writing it to an HTML file with
 `write_raw_html()`, and you can save the validation object itself with `pb.write_file()`.
 
-For looking into failures, `get_step_report()` shows one step with its failing rows, and
-`get_data_extracts()` returns those rows as data, with their original row numbers. The
-`get_sundered_data()` method splits the table into passing and failing parts. For other systems,
-`get_json_report()` returns everything as JSON. Step notes, retrieved with `get_notes()` and
+For looking into failures, `get_step_report()` shows one step with its failing rows, or with the
+measured and expected values for a check on the whole table. The `get_data_extracts()` method
+returns the failing rows as data, with their original row numbers, up to a limit set at
+interrogation. The `get_sundered_data()` method splits the table into passing and failing parts,
+and `get_row_flags()` keeps every row and adds columns saying which steps it failed, along with a
+row score. For other systems, `get_json_report()` returns everything as JSON, with as many or as
+few fields as you choose. Step notes, retrieved with `get_notes()` and
 `get_note()`, hold extra information some checks record, and briefs and labels make reports easier
 for other readers to follow. The next chapter, @sec-quality-scoring, uses these results to produce
 overall quality scores.
