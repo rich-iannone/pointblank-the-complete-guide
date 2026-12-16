@@ -243,6 +243,9 @@ drift_check = (
 drift_check
 ```
 
+The first two steps pass. The average session duration is 25.3 in the latest load against 26.4 in
+the earlier one, well within 10 percent, and the spread of revenue is within a quarter of where it
+was. The third step fails, and the step report shows why.
 
 ```{python}
 drift_check.get_step_report(i=3)
