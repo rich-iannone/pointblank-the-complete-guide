@@ -945,8 +945,8 @@ by default but can allow repeats with `allow_stationary=` and small reversals wi
 argument. The `order_by=` argument sorts the rows before the comparison, and database tables need
 it because they have no row order of their own.
 
-Column selectors let one step cover many columns, and `dimension=` ties each check to quality
-scoring.
+Column selectors let one step cover many columns, a dotted path such as `"address.city"` reaches a
+field inside a struct column, and `dimension=` ties each check to quality scoring.
 
 The next chapter, @sec-aggregate-validations, moves from checking individual values to checking
 column-level summaries such as sums and averages.
