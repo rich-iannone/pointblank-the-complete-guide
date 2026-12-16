@@ -72,6 +72,13 @@ or JSON file into the server under an ID, `list_loaded_dataframes` shows what is
 `delete_dataframe` removes a table. For analysis, `profile_dataframe` runs the same `DataScan`
 profile from @sec-inspecting-data on a loaded table, with optional sampling.
 
+The validation tools do most of the work. `create_validator` starts a validator for a loaded table
+under its own ID, `add_validation_step` adds one check to it by naming a validation method and its
+arguments, and `apply_validation_template` adds a whole set of checks from a built-in template.
+`interrogate_validator` runs the steps and returns a JSON summary, an HTML report, and the
+equivalent Python code. `get_validation_step_output` saves the passing or failing rows of a step to
+a CSV file. `list_active_validators` and `delete_validator` manage the validators in memory.
+
 
 ## A worked session
 
