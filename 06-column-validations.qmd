@@ -512,7 +512,9 @@ Both steps pass for all 2,000 rows, so no identifiers are missing. Running the s
 ```
 
 Eleven rows pass and two fail. This is probably the most common validation of all, since a missing
-value in a required column tends to cause trouble in everything downstream of it.
+value in a required column tends to cause trouble in everything downstream of it. In a float
+column, `col_vals_not_null()` counts a `NaN` as missing along with the nulls, for the reasons given
+earlier, so the same step works whether the data arrived as Polars, Pandas, or a database table.
 
 ### Requiring values to be absent
 
