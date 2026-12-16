@@ -156,6 +156,12 @@ imported = pb.import_contract(path, format="json_schema")
 print(imported.summary())
 ```
 
+The summary shows that three columns were found and five constraints were mapped to Pointblank
+checks, for a coverage of 100 percent. The five are the three required fields, the minimum on
+`amount_cents`, and the allowed values for `currency`. A `ContractImport` can then be converted in
+several ways: `to_validate()` builds a validation for some data, `to_contract()` turns it into a
+Pointblank `Contract`, and `to_python()` and `to_yaml()` produce the plan as code or configuration.
+Let's run the imported schema against the orders table.
 
 ```{python}
 pb.import_contract(path, format="json_schema").to_validate(data=orders).interrogate().all_passed()
