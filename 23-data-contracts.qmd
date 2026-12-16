@@ -96,6 +96,13 @@ mismatched.validate(orders).all_passed()
 
 ## Serializing a contract
 
+To share a contract, you need to save it. The `to_yaml()` method writes it as a YAML document under
+a top-level `contract` key.
+
+```{python}
+print(contract.to_yaml())
+```
+
 
 ## Importing and exporting other formats
 
