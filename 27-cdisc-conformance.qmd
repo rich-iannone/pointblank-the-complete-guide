@@ -14,3 +14,18 @@ every analysis dataset should trace back to the collected data it comes from. Th
 checking those relationships, and checking each dataset against the full set of conformance rules
 that regulators apply.
 
+
+## Running the built-in rule catalog
+
+
+## Reading the conformance report
+
+
+## Checking relationships across datasets
+
+
+## The external CORE engine
+
+
+## Summary
+
