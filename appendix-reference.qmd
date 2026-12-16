@@ -51,6 +51,18 @@ These checks look at each value in a column and produce one test unit per row.
 
 ## Checking a column as a whole
 
+These checks reduce a column to a single number and produce one test unit per step.
+
+| To check that... | Use | See |
+|---|---|---|
+| a column's total matches a figure (reconciliation) | `col_sum_eq()` with `tol=` | @sec-aggregate-validations |
+| a column's total, average, or standard deviation is above or below a value | `col_sum_*()`, `col_avg_*()`, `col_sd_*()` | @sec-aggregate-validations |
+| an aggregate compares correctly with the same aggregate of another column | an aggregate method with `value=pb.col("other")` | @sec-aggregate-validations |
+| an aggregate matches the same column in a reference table | `Validate(reference=)`, with `value=pb.ref("other")` for a renamed column | @sec-aggregate-validations |
+| an aggregate stays near its value in earlier runs | `value=pb.baseline()` or `value=pb.anomaly()`, with `history=` | @sec-quality-over-time |
+| a column's values still vary (a sensor is not stuck) | `col_sd_gt()` | @sec-playbook-iot-sensors |
+| the share of nulls is near an expected level | `col_pct_null()` | @sec-missing-data |
+| the share of missing values, including coded ones, is below a limit | `col_pct_missing()` | @sec-missing-data |
 
 ## Checking rows and tables
 
