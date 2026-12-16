@@ -7,6 +7,13 @@ import polars as pl
 pb.config(report_incl_footer=False)
 ```
 
+The previous chapter described a contract as an agreement about what a table should look like at one
+point in time. A pipeline uses two contracts together, one to check the data going into a
+transformation and one to check the data coming out. This is the same idea as a function that checks
+its inputs and its outputs. The source contract checks that the raw data is fit to process, the
+transformation runs, and the target contract checks that the result is fit to pass on. Bad data
+cannot get in, and if the transformation introduces a problem, bad data cannot get out.
+
 
 This chapter covers `pb.Pipeline`, which combines a source contract and a target contract around a
 transformation, and `PipelineResult`, the object a pipeline run returns. Everything here builds on
