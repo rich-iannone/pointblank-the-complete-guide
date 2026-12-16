@@ -210,6 +210,11 @@ with nulls are added to the table later.
 
 ### Treating blank strings as missing
 
+A null is not the only way a field can be empty. Data read from CSV files, spreadsheets, and web
+forms often holds an empty string, or a string of spaces, where a value is missing, and to
+`rows_complete()` those strings are values. Setting `blank_is_null=True` makes a blank string leave
+a row incomplete, just as a null does. Here is a small table of sign-ups in which two rows have a
+blank in a required field.
 
 ```{python}
 signups = pl.DataFrame({
