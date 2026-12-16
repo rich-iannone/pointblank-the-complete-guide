@@ -565,7 +565,12 @@ The `"{auto}"` token is one of several available for composing briefs. The full 
 These tokens work in both per-step `brief=` strings and in the global `brief=` setting on the
 `Validate` constructor. A global brief like `"Step {step}: {auto}"` applies to every step that does
 not override it with its own `brief=` argument, and setting `brief=False` on an individual step
-cancels the global brief for that step.
+cancels the global brief for that step. A global template has to make sense for every kind of step,
+and two of the tokens adapt to help with that. For a step that has no single column, such as
+`rows_distinct()`, `{col}` reads "all columns" (in the report's language) rather than coming out
+empty. And `{value}` gives whatever setting best describes the step, so it is the bound for a
+comparison, the pair of bounds for `col_vals_between()`, the pattern for `col_vals_regex()`, and the
+list of allowed values for `col_vals_in_set()`.
 
 In practice, `brief=True` is the easiest and lowest-friction option to take and really works well
 for exploratory plans or rapid iteration. A hand-written string is better when the automatic text is
