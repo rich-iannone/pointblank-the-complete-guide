@@ -237,6 +237,11 @@ drift_check = (
 drift_check
 ```
 
+
+```{python}
+drift_check.get_step_report(i=3)
+```
+
 ## How aggregate checks behave
 
 Aggregate checks behave differently from the per-row checks of the previous chapter in a couple of
