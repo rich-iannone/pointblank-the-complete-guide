@@ -69,6 +69,12 @@ fixture = pb.generate_dataset(catalog_schema, n=200, seed=1)
 ## Profiling a real table into a schema
 
 
+```{python}
+inferred = pb.schema_from_tbl(pb.load_dataset("small_table", tbl_type="polars"))
+print(inferred)
+```
+
+
 ## Locale, configuration, and reproducibility
 
 
