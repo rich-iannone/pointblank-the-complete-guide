@@ -195,6 +195,22 @@ format for decimals, so comparing computed decimals for exact equality is a mist
 just in Python or Pointblank.
 :::
 
+
+```{python}
+from decimal import Decimal
+
+prices = pl.DataFrame(
+    {"x": [Decimal("0.1") + Decimal("0.2")]},
+    schema={"x": pl.Decimal(10, 2)},
+)
+
+(
+    pb.Validate(data=prices)
+    .col_vals_eq(columns="x", value=Decimal("0.3"))
+    .interrogate()
+)
+```
+
 ### Comparing against another column
 
 The comparison value does not have to be a constant. If you wrap a column name in `pb.col()`, each
