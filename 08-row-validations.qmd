@@ -265,9 +265,19 @@ whole rows. When a rule involves several columns at once, such as a ship date th
 the order date unless the order was cancelled, `col_vals_sql()` can state it as the condition of a
 SQL `WHERE` clause, and the `conjointly()` method can combine several simpler checks into one. The
 `specially()` method and the expression-based `col_vals_expr()` handle anything that does not fit
-a built-in method. All three are covered in @sec-advanced-validation. When the judgment is about
-meaning, such as whether a free-text review expresses a clear sentiment, the `prompt()` method
-sends each row to a language model, as described in @sec-semantic-validation.
+a built-in method. All four are covered in @sec-advanced-validation. When two rows are not
+identical but close, such as the same product description with a word changed, `rows_distinct()`
+will not see it, and the near-duplicate check `rows_near_distinct()` in @sec-text-and-rag will.
+When the judgment is about meaning, such as whether a free-text review expresses a clear sentiment,
+the `prompt()` method sends each row to a language model, as described in @sec-semantic-validation.
+
+Finding duplicates is often a step toward removing them. The `get_sundered_data()` method of
+@sec-validation-workflow splits a table into passing and failing rows, and its `duplicates=`
+argument says which copy of a duplicated row to keep (the first or the last, optionally after
+sorting by an ordering column) or that every copy should fail. The `get_row_flags()` method of
+@sec-reports-extracts keeps the table whole instead, adding a column for each row-level step that
+marks the rows it failed. For a `rows_distinct()` step, that flag marks exactly the extra copies
+that removing duplicates would remove.
 
 Both methods in this chapter also accept the same `segments=` and `pre=` arguments as the column
 checks. The `segments=` argument gives a separate result for each group, as described in
