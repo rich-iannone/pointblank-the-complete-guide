@@ -483,7 +483,8 @@ two set methods arrive at the same place by different routes, since for an allow
 
 Missing values are one of the most common data quality problems, and whether a null is acceptable
 depends on the column. Pointblank has a method for each case: one that requires values to be
-present and one that requires them to be absent.
+present and one that requires them to be absent. Text columns add a complication, since a field can
+hold a string with nothing in it, and a second pair of methods deals with those blank strings.
 
 ### Requiring values to be present
 
