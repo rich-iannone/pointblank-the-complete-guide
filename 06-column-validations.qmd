@@ -766,6 +766,12 @@ in your measurements.
 
 ### Putting rows in order first
 
+A sequence check compares each value with the one before it, so it depends on the order of the
+rows. A Polars or Pandas DataFrame has an order of its own, which is used by default, but that order
+is not always the one the rule is about. Events written by several workers can land in a log out of
+order even though their sequence numbers were handed out correctly. The `order_by=` argument sorts
+the rows by one or more columns before the values are compared. Here the `event_id` values arrive
+jumbled, but sorted by the time they were logged they climb steadily.
 
 ```{python}
 import datetime as dt
