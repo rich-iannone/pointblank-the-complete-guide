@@ -17,6 +17,14 @@ format checks for that standard.
 
 ## A short orientation to CDISC
 
+Two CDISC standards matter here. SDTM, the Study Data Tabulation Model, holds the data collected
+during a trial. It is organized into domains with two-letter codes, such as `DM` for demographics,
+`AE` for adverse events, and `LB` for lab results, and each domain has a fixed set of variables.
+ADaM, the Analysis Data Model, holds datasets derived from SDTM that are ready for analysis, such as
+`ADSL`, which has one row per subject. ADaM datasets also include variables that trace values back
+to their source and flags that mark which subjects belong to each analysis population. A submission
+has to follow the relevant implementation guide and controlled terminology (the standard lists of
+allowed values), and validation is how you catch problems before the data goes to a regulator.
 
 ## Built-in domain templates
 
