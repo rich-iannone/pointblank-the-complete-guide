@@ -30,6 +30,11 @@ schema = pb.Schema(
 ## Generating a dataset
 
 
+```{python}
+pb.preview(pb.generate_dataset(schema, n=6, seed=23), n_head=6, n_tail=0)
+```
+
+
 ## Person profiles with profile_fields
 
 
