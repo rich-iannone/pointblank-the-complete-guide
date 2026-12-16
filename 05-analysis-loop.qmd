@@ -166,7 +166,9 @@ an unexpected status value would have stopped you here. The same idea covers a d
 should fall in a known range, an aggregation that should produce one row per group, or a type
 conversion that should not introduce nulls. Each is a quick check that pins down what a transform
 was supposed to do, and each is most useful written immediately after the transform while the
-expectation is fresh.
+expectation is fresh. When the question is broader than a row count (which rows changed, and in
+which columns, between the old and new version of a table), a row-by-row comparison answers it, and
+that is the subject of @sec-comparing-tables.
 
 ::: {.callout-tip}
 ## Checking row count within a range
