@@ -47,3 +47,10 @@ structure = pb.validate_sdtm_structure(dm, domain="DM")
 print("valid:", structure["valid"], "| missing required:", structure["missing_required"])
 ```
 
+
+```{python}
+structure_bad = pb.validate_sdtm_structure(dm.drop("SITEID"), domain="DM")
+print("valid:", structure_bad["valid"])
+print("missing required:", structure_bad["missing_required"])
+```
+
