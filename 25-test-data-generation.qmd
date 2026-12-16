@@ -83,5 +83,11 @@ pb.preview(pb.generate_dataset(inferred, n=5, seed=23), n_head=5, n_tail=0)
 ## Locale, configuration, and reproducibility
 
 
+```{python}
+place = pb.Schema(name=pb.string_field(preset="name"), city=pb.string_field(preset="city"))
+pb.preview(pb.generate_dataset(place, n=4, seed=1, country=["US", "DE", "JP"]), n_head=4, n_tail=0)
+```
+
+
 ## Summary
 
