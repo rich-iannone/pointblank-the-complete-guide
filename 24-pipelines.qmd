@@ -97,5 +97,10 @@ print("overall passed:", result.passed)
 ## Reading a pipeline result
 
 
+```{python}
+print(result.get_report())
+```
+
+
 ## Summary
 
