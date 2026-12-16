@@ -14,6 +14,13 @@ its inputs and its outputs. The source contract checks that the raw data is fit 
 transformation runs, and the target contract checks that the result is fit to pass on. Bad data
 cannot get in, and if the transformation introduces a problem, bad data cannot get out.
 
+::: {.callout-note}
+## A pipeline validates inputs and outputs
+The source contract works like a precondition. It rejects data that is not fit to process. The
+target contract works like a postcondition. It rejects results that are not fit to pass on. They
+catch different problems: bad data arriving, and good data being broken by the transformation. That
+is why it is worth checking both sides rather than only the input.
+:::
 
 This chapter covers `pb.Pipeline`, which combines a source contract and a target contract around a
 transformation, and `PipelineResult`, the object a pipeline run returns. Everything here builds on
