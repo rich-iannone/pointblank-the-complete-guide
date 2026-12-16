@@ -196,6 +196,17 @@ print(pb.import_contract(partial_path, format="json_schema").summary())
 os.remove(partial_path)
 ```
 
+Coverage is 83 percent, and the summary includes a warning explaining why: the `date-time` format on
+the `created` column has no Pointblank equivalent and was skipped. The pattern, the range, and the
+email format were all mapped. When you import a contract, always read the coverage and any
+warnings. Anything less than 100 percent means part of the original contract is not being checked,
+and you need to decide whether to add those checks yourself or accept the gap. To go the other way,
+`export_contract()` writes a Pointblank contract or validation in one of the supported formats, and
+you can add support for another format by registering your own adapter with `register_adapter()`.
+
+```{python}
+os.remove(path)
+```
 
 ## Governance metadata
 
