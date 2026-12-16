@@ -296,7 +296,8 @@ real duplicates. A key can be given with column selectors, and rows whose keys a
 as duplicates.
 
 The `rows_complete()` method checks that values are present, either in every column or in a
-`columns_subset=` that lists the required fields. Used together, the two checks state that records
-are both complete and unique. The next chapter, @sec-table-validations, moves from rows to the table
-as a whole, with checks on structure such as the schema, the table's dimensions, and how recent the
-data is.
+`columns_subset=` that lists the required fields. A `NaN` counts as missing, and
+`blank_is_null=True` makes a blank string count as missing too, which suits data that arrives as
+text files. Used together, the two checks state that records are both complete and unique. The
+next chapter, @sec-table-validations, moves from rows to the table as a whole, with checks on
+structure such as the schema, the table's dimensions, and how recent the data is.
