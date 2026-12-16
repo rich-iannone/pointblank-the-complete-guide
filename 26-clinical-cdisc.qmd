@@ -43,6 +43,12 @@ print("ADaM datasets:", pb.list_adam_datasets())
 print("DM required variables:", pb.get_sdtm_domain("DM").required_variables)
 ```
 
+There are templates for eight SDTM domains (`AE`, `CM`, `DM`, `DS`, `EX`, `LB`, `MH`, and `VS`) and
+four ADaM datasets (`ADAE`, `ADSL`, `ADTTE`, and `BDS`, the basic data structure used for most
+analysis datasets). The DM template lists nine required variables, including the study ID
+(`STUDYID`), the subject IDs (`USUBJID` and `SUBJID`), the site (`SITEID`), sex (`SEX`), the
+treatment arm (`ARMCD` and `ARM`), and the country. These templates are what let the validation
+functions build a plan without you writing every rule.
 
 ## Validating an SDTM domain
 
