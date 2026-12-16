@@ -54,3 +54,18 @@ print("valid:", structure_bad["valid"])
 print("missing required:", structure_bad["missing_required"])
 ```
 
+
+```{python}
+adsl = pl.DataFrame({
+    "STUDYID": ["S1"] * 3,
+    "USUBJID": ["S1-001", "S1-002", "S1-003"],
+    "SUBJID": ["001", "002", "003"],
+    "SITEID": ["01", "01", "02"],
+    "TRT01P": ["Placebo", "Active", "Active"],
+    "SAFFL": ["Y", "Y", "N"],
+    "ITTFL": ["Y", "Y", "Y"],
+})
+
+pb.validate_adam(adsl, dataset="ADSL").interrogate().all_passed()
+```
+
