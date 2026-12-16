@@ -15,8 +15,10 @@ Going from many test units to one changes how you read the result. A per-row che
 many values failed, while an aggregate check can only tell you whether the summary value passed or
 failed. That makes aggregate checks suited to a different kind of question, one about the column
 overall rather than about individual entries. This chapter covers the three families (sums,
-averages, and standard deviations), the `tol=` argument used for reconciliation, and what it means
-in practice for a step to have exactly one test unit.
+averages, and standard deviations), the `tol=` argument used for reconciliation, the step report
+that shows the number a step computed, and the targets an aggregate can be compared with: a fixed
+number, the same aggregate of another column, or the same column in a reference table such as last
+week's load. It closes with what it means in practice for a step to have exactly one test unit.
 
 We use the `game_revenue` dataset throughout, mainly its `item_revenue` and `session_duration`
 columns. For reference, the total of `item_revenue` is about 8,687, the mean of `session_duration`
