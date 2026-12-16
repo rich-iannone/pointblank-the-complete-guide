@@ -204,10 +204,12 @@ you make that call based on evidence rather than assumption.
 ### Coded missing values
 
 There is a subtler kind of absence that a null-based view cannot catch on its own, where a value is
-present but stands in for missingness, such as a `-99` that means "not asked". The `missing` argument
-accepts a specification of those coded values so they are counted as missing too, and that whole
-topic has its own treatment in @sec-missing-data. For plain nulls, though, this function is the
-fastest way to see where your data thins out.
+present but stands in for missingness, such as a `-99` that means "not asked". The `missing=`
+argument accepts a specification of those coded values so they are counted as missing too, and it
+switches the function to a different report that breaks missingness down by reason (with
+`as_heatmap=True` drawing that breakdown as a heatmap). The whole topic has its own treatment in
+@sec-missing-data. For plain nulls, though, this function is the fastest way to see where your data
+thins out.
 
 ## Inspecting data where it lives
 
