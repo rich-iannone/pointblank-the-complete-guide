@@ -195,6 +195,9 @@ format for decimals, so comparing computed decimals for exact equality is a mist
 just in Python or Pointblank.
 :::
 
+When exact decimal values are part of the rule, as they usually are for money, the better fix is to
+store them in a decimal column rather than a float one. The comparison methods accept a Python
+`Decimal` as the `value=`, and a decimal column holds `0.1 + 0.2` as exactly `0.30`.
 
 ```{python}
 from decimal import Decimal
