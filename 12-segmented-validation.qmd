@@ -13,12 +13,13 @@ differently. Segmented validation shows you which one you have by running a chec
 each group in the data and reporting a result for each group.
 
 To segment a check, add the `segments=` argument to it. Most checks that look at individual values
-or rows support it. With `segments=`, one step in your plan becomes one step per segment, each with its own counts and its own
-pass or fail result. This chapter covers the different ways to define segments: a column name, a
-column with a chosen set of values, and `seg_group()` for combining several values into one segment.
-It then covers segmenting on several columns at once, how thresholds work with segments, and which
-checks support segmentation. We use `game_revenue` throughout, since its `item_type` and
-`acquisition` columns give us natural groups.
+or rows support it. With `segments=`, one step in your plan becomes one step per segment, each with
+its own counts and its own pass or fail result. This chapter covers the different ways to define
+segments: a column name, a column with a chosen set of values, and `seg_group()` for combining
+several values into one segment. It then covers segmenting on several columns at once and on
+combinations of columns, how thresholds work with segments, and which checks support segmentation.
+We use `game_revenue` throughout, since its `item_type` and `acquisition` columns give us natural
+groups.
 
 ```{python}
 game_revenue = pb.load_dataset(dataset="game_revenue", tbl_type="polars")
@@ -52,15 +53,18 @@ revenue and once for in-app purchases.
 )
 ```
 
-The one step is now two, each labeled with its segment. The `ad` segment covers all 1,553 ad rows
-and passes. The `iap` segment covers the 447 in-app purchase rows and has all six failures. That
-makes sense once you know that ad revenue in this table never goes above 1.872, while in-app
-purchases go as high as 142.99. So instead of "six unusual rows somewhere", the report tells you
-that every large transaction is an in-app purchase.
+The one step is now two, each labeled with a SEGMENT badge that names the column and the value
+(`item_type / ad` and `item_type / iap`). The `ad` segment covers all 1,553 ad rows and passes.
+The `iap` segment covers the 447 in-app purchase rows and has all six failures. That makes sense
+once you know that ad revenue in this table never goes above 1.872, while in-app purchases go as
+high as 142.99. So instead of "six unusual rows somewhere", the report tells you that every large
+transaction is an in-app purchase.
 
 Reading a segmented report is the same as reading any other report, except that each step names the
 segment it covers. A failure tells you which group the failing rows belong to, and a segment that
-passes is useful too, since it tells you the problem is not there.
+passes is useful too, since it tells you the problem is not there. Rows with a null in the segment
+column are not dropped. They form a segment of their own, labeled with the value `None`, so a
+segmented plan still covers every row of the table.
 
 ## Choosing which segments to create
 
@@ -124,14 +128,46 @@ The one step becomes eight: two for the `item_type` values and six for the `acqu
 The `item_type` segments show the same result as before, with all six failures in `iap`. The
 `acquisition` segments show the same six failures spread over three channels: four in `organic`,
 one in `google`, and one in `other_campaign`. So the large purchases are not coming from one
-particular channel. If you want every combination of item type and channel, Pointblank does not
-create that for you. Instead, you can add a column that combines the two and segment on that.
+particular channel.
+
+### Every combination of two columns
+
+A list of columns does not give you every combination of item type and channel, and there is no
+separate argument for that. Instead, segments are taken from the table after `pre=` has run, so a
+`pre=` function can add a column that combines the two, and the step can segment on it.
+
+```{python}
+import polars as pl
+
+(
+    pb.Validate(data=game_revenue)
+    .col_vals_lt(
+        columns="item_revenue",
+        value=100,
+        pre=lambda df: df.with_columns(
+            type_channel=pl.concat_str(["item_type", "acquisition"], separator=" / ")
+        ),
+        segments="type_channel",
+    )
+    .interrogate()
+)
+```
+
+There are 12 segments, one for each pairing of the two item types and six channels, and the
+smallest has only four rows (in-app purchases from `apple`). All six failures are in the in-app
+segments, four of them among the 229 organic purchases. With a combined segment, you can see both
+facts in one report, where the two separate segmentations above showed them one at a time.
+
+### Keeping segments manageable
 
 Because one step can turn into many, be careful about which columns you segment on. Segmenting on a
 column with thousands of distinct values, like an ID column, produces thousands of steps and a
-report nobody can read, so stick to columns with a manageable number of groups. Also check that the
-values you name actually occur in the data. If you name a value that is not there, Pointblank still
-creates a step for it, and that step covers zero rows and shows an evaluation error in the report.
+report nobody can read, so stick to columns with a manageable number of groups. A combined column
+like the one above multiplies the number of segments, and some combinations may be too small for
+their failure rates to mean much. Also check that the values you name actually occur in the data.
+If you name a value that is not there, Pointblank still creates a step for it, and that step covers
+zero rows and is marked with an evaluation error. Such a step counts against `all_passed()`, so a
+misspelled segment value makes the plan fail rather than vanish from it.
 
 ## How segments interact with thresholds
 
@@ -160,8 +196,8 @@ warning. Now let's segment the same check by `item_type` with the same threshold
 ```
 
 The `ad` segment still passes. The `iap` segment has the same six failures, but now out of 447 rows
-instead of 2,000, which is a rate of about 0.013. That is above 0.01, so the segment is marked at the
-warning level. The same six rows that were an acceptable rate for the whole table now trigger a
+instead of 2,000, which is a rate of about 0.013. That is above 0.01, so the segment is marked at
+the warning level. The same six rows that were an acceptable rate for the whole table now trigger a
 warning, because they are measured against the group they belong to. This is how segmented
 thresholds catch a problem that is serious within one group but rare across the table.
 
@@ -170,14 +206,17 @@ thresholds catch a problem that is serious within one group but rare across the 
 Segmentation works with checks that evaluate the data row by row, which is most of them. Nearly
 all of the `col_vals_*` methods accept `segments=` (the exception is `col_vals_in_table()`). So do
 `rows_distinct()` and `rows_complete()` from @sec-row-validations, the three row-level
-missing-value methods from @sec-missing-data, and `prompt()` from @sec-semantic-validation. All of
-these produce a result for each row, which is what makes it possible to split the rows into groups.
+missing-value methods from @sec-missing-data, `prompt()` from @sec-semantic-validation, and the
+text checks of @sec-text-and-rag, such as `rows_near_distinct()`. All of these produce a result for
+each row, which is what makes it possible to split the rows into groups.
 
 The checks that do not accept `segments=` are mostly the ones that reduce a column or table to a
 single result. The aggregate methods of @sec-aggregate-validations compute one sum, average, or
 standard deviation for the whole column, and the table-level checks of @sec-table-validations look
 at the table as a whole, so there are no row results to divide up. The `col_pct_null()` and
-`col_pct_missing()` methods fall into this group too, as do `conjointly()` and `specially()`.
+`col_pct_missing()` methods fall into this group too, as do `conjointly()`, `specially()`, and the
+table comparisons of @sec-comparing-tables. A reconciliation by group with `tbl_reconcile()` does
+give a result for each group, but only against another table.
 
 ::: {.callout-warning}
 ## Aggregates and table checks do not segment
@@ -218,9 +257,11 @@ one part of the data shows up on its own line instead of being diluted across th
 turn it on with the `segments=` argument. It accepts a column name, which creates a segment for
 every distinct value, or a `(column, values)` tuple, which creates segments only for the values you
 list. Inside that tuple, `seg_group()` combines several values into one segment, and a list of lists
-gives you several combined segments. A list of column names segments on each column separately. To
-keep reports readable, segment on columns with a manageable number of groups and name only values
-that actually occur.
+gives you several combined segments. A list of column names segments on each column separately,
+and a column added by `pre=` gives every combination of two columns. Nulls in a segment column form
+a segment of their own. To keep reports readable, segment on columns with a manageable number of
+groups and name only values that actually occur, since a value that never occurs gives a step with
+an evaluation error.
 
 Because each segment is a complete step, thresholds apply to each group on its own. A failure rate
 that stays under a threshold across the whole table can cross it within the group where the failures
