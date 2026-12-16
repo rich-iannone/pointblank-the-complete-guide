@@ -324,9 +324,11 @@ Aggregate validations check a property of a whole column by reducing it to a sin
 becomes the step's only test unit. The `col_sum_*` methods compare a column's total against a value
 and are the natural choice for reconciliation, usually through `col_sum_eq()` with a `tol=`
 allowance. Keep in mind that a `tol=` below 1 is a proportion of the target, not a small absolute
-amount. The `col_avg_*` methods check the mean, most often as a range built from two checks, and the
-`col_sd_*` methods check the standard deviation, where an upper limit catches unusual spread and a
-lower limit catches a column that has become constant.
+amount, so a one-cent allowance is written as one cent divided by the target, and a `(lower, upper)`
+tuple sets the two sides separately. The `col_avg_*` methods check the mean, most often as a range
+built from two checks, and the `col_sd_*` methods check the standard deviation, where an upper limit
+catches unusual spread and a lower limit catches a column that has become constant.
+
 
 Because each aggregate step has one test unit, it passes or fails as a whole, and thresholds act as
 a simple switch. The aggregate methods do not take `na_pass=`, `pre=`, or `segments=`. The next
