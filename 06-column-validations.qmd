@@ -221,6 +221,11 @@ works on a decimal column without any tolerance.
 
 ### Dates, times, and other values
 
+Numbers are not the only things that can be compared. Dates and times have an order too, and every
+comparison method accepts them as the `value=`. You can pass a `datetime.date`, a `datetime.time`,
+or a `datetime.datetime` object, or an ISO 8601 string such as `"2016-01-10"`, which Pointblank
+reads as a date when the column holds dates. Column `date` of `small_table` runs through January
+2016, so asking for dates on or after the 10th splits it.
 
 ```{python}
 (
