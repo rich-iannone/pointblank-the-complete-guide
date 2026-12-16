@@ -312,6 +312,12 @@ gaps = pl.DataFrame({"x": [1.0, float("nan"), None, 4.0]})
 )
 ```
 
+The first step passes two rows and fails two, the `NaN` and the null, and the second step passes all
+four. Without this rule the answer would depend on the library holding the data. NumPy, which sits
+under Pandas, says a `NaN` is neither greater nor less than anything, while Polars treats it as
+larger than every number, so `NaN > 0` is false in one and true in the other. Counting `NaN` as
+missing gives the same answer everywhere.
+
 ## Range validations
 
 You could keep values within a range using two comparisons, one for the lower bound and one for the
