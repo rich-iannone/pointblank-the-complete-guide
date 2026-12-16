@@ -128,6 +128,14 @@ and a candidate for a set-membership check, while the numeric columns expose the
 use to set sensible boundaries. Reading a profile like this is usually the moment a validation plan
 starts to take shape in your mind.
 
+Two details of the summary are easy to misread. For string columns, the numeric statistics describe
+the lengths of the strings rather than their values, as the note under the table says. That is why
+`b` shows a minimum, mean, and maximum of 9: every code in that column is nine characters long,
+which is itself a fact worth checking later. The second detail is that a `NaN` in a floating-point
+column is counted as missing, the same as a null, so the missing count agrees with what the
+validation methods will report. A column whose type can't be profiled at all, such as a column of
+lists, still gets a row in the summary, just without statistics, so nothing disappears from view.
+
 ### Programmatic profiles with `DataScan`
 
 The summary table is ideal for a human, but sometimes you want the profile as data rather than as a
