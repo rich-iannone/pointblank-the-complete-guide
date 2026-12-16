@@ -82,6 +82,8 @@ that the date variable `RFSTDTC` uses the ISO 8601 date format. That last check 
 caught `"not-a-date"`. All of this knowledge, such as which variables are required and which columns
 are dates, comes from the template.
 
+If you only want to check the columns rather than run a full validation, `validate_sdtm_structure()`
+compares the dataset's columns against the template and returns a dictionary.
 
 ```{python}
 structure = pb.validate_sdtm_structure(dm, domain="DM")
