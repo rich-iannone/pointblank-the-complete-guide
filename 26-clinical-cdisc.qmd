@@ -15,6 +15,12 @@ You give it a table and a domain code, and it builds a plan with the right struc
 format checks for that standard.
 
 
+## A short orientation to CDISC
+
+
+## Built-in domain templates
+
+
 ```{python}
 print("SDTM domains:", pb.list_sdtm_domains())
 print("ADaM datasets:", pb.list_adam_datasets())
