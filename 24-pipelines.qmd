@@ -127,6 +127,11 @@ production, you usually want bad input to stop the pipeline.
 
 ## Catching a bad output
 
+Checking the input stops bad data from being processed. The target contract handles a different
+case, where the input is fine and the transformation itself introduces a problem. A bug in a
+transformation can turn good data into bad data, and without a check on the output, that data would
+go downstream without anyone noticing. Suppose a change to the cleaning step accidentally subtracts
+a fixed fee of 12 from every amount.
 
 ```{python}
 #| warning: false
