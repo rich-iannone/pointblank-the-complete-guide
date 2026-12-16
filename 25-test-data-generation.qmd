@@ -40,6 +40,9 @@ schema = pb.Schema(
 
 ## Generating a dataset
 
+The `generate_dataset()` function produces rows from a schema. It takes the number of rows, a seed
+so you get the same data each time, and options for the output format and locale. The generated data
+follows every constraint in the schema.
 
 ```{python}
 pb.preview(pb.generate_dataset(schema, n=6, seed=23), n_head=6, n_tail=0)
