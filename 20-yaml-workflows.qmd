@@ -298,6 +298,14 @@ except Exception as e:
     print(f"{type(e).__name__}: {str(e).splitlines()[0]}")
 ```
 
+The error says the YAML syntax is invalid (the list opened with `[` is never closed). This check is
+about the document's structure, meaning its required keys and valid YAML syntax. It does not check
+whether the rules make sense for a particular table, so a valid plan can still fail when it runs if
+it refers to a column the data does not have. Running `validate_yaml()` in a pre-commit hook or a
+continuous integration step keeps broken files out of the repository, and running the plan against
+a sample table catches mistakes in the rules. As your collection of YAML files grows, it helps to
+group them by subject in folders, name them consistently, and use YAML comments to note who owns
+each file and what it is for.
 
 ## Automating YAML validation
 
