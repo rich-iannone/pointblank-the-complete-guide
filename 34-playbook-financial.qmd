@@ -1,0 +1,251 @@
+# Playbook: Financial Services & Fintech {#sec-playbook-financial}
+
+```{python}
+#| include: false
+import pointblank as pb
+import polars as pl
+import numpy as np
+pb.config(report_incl_header=True, report_incl_footer=False)
+```
+
+This chapter is the first of the playbooks, which are complete examples that combine the
+techniques from the rest of the book for a particular kind of data. Each playbook follows the same
+outline. It starts with the data and what is at stake, builds a validation plan and reads its
+results, then shows a second run where something goes wrong, and ends with automation and the
+pitfalls specific to that kind of data. This one is about financial data. Here an error in a
+transactions feed can mean money posted to the wrong place, a reconciliation that does not balance,
+or a finding in an audit, so there is very little room for mistakes.
+
+## Building a realistic feed
+
+This playbook uses a synthetic transactions feed of about 250 records, with known problems planted
+in it so that every check has something to find. Each record has a transaction ID, an account, a
+card number, an amount, a currency, and a status. The planted problems are the kind a real feed
+picks up over time. There are four invalid card numbers, three negative amounts, five unrecognized
+currency codes, three references to an account that does not exist, and two duplicated transaction
+IDs.
+
+```{python}
+def luhn_card(rng):
+    body = [4] + [int(x) for x in rng.integers(0, 10, 14)]
+    s = sum((d * 2 - 9 if d * 2 > 9 else d * 2) if i % 2 == 0 else d
+            for i, d in enumerate(reversed(body)))
+    return "".join(map(str, body + [(10 - s % 10) % 10]))
+
+rng = np.random.default_rng(23)
+n = 250
+accounts_master = [f"AC{k:03d}" for k in range(1, 41)]
+
+transactions = pl.DataFrame({
+    "txn_id":   [f"T{k:05d}" for k in range(1, n + 1)],
+    "account":  [accounts_master[int(rng.integers(0, 40))] for _ in range(n)],
+    "card":     [luhn_card(rng) for _ in range(n)],
+    "amount":   np.round(rng.uniform(5, 2000, n), 2),
+    "currency": [["USD", "EUR", "GBP"][int(rng.integers(0, 3))] for _ in range(n)],
+    "status":   [["posted", "settled", "pending", "reversed"][int(rng.integers(0, 4))]
+                 for _ in range(n)],
+})
+
+def corrupt(col, idx, val):
+    return (pl.when(pl.arange(0, n).is_in(idx))
+              .then(pl.lit(val)).otherwise(pl.col(col)).alias(col))
+
+transactions = transactions.with_columns(corrupt("amount", [30, 90, 175], -1.0))
+transactions = transactions.with_columns(corrupt("currency", [45, 120, 160, 210, 240], "XYZ"))
+transactions = transactions.with_columns(corrupt("account", [5, 75, 199], "AC999"))
+
+bad_cards = transactions["card"].to_list()
+for i in [10, 60, 140, 200]:
+    c = list(bad_cards[i]); c[-1] = str((int(c[-1]) + 1) % 10); bad_cards[i] = "".join(c)
+transactions = transactions.with_columns(pl.Series("card", bad_cards))
+transactions = pl.concat([transactions, transactions.head(2)])
+
+control_total = round(transactions["amount"].sum(), 2)
+pb.preview(transactions)
+```
+
+The `luhn_card()` helper generates card numbers that pass the Luhn checksum, so the four we alter
+afterward are truly invalid rather than just random digits. The feed ends up with 252 rows, since
+the first two rows are appended again to create the duplicate IDs. The `control_total` variable,
+251,785.25, stands in for the day's total from the accounting system. We compute it from the feed
+here for convenience, but in practice it would come from the ledger.
+
+::: {.callout-note}
+## The Luhn algorithm
+
+The Luhn checksum is how credit card numbers are checked for typos. The last digit of a card number
+is a check digit, chosen so that a particular sum of all the digits is a multiple of 10. (Starting
+from the right, every second digit is doubled, and 9 is subtracted from any doubled digit above 9.)
+Changing any single digit almost always breaks this, so the `credit_card` specification catches a
+number that has the right length but cannot be a real card, which a length or pattern check would
+miss.
+:::
+
+## The data and the stakes
+
+In a transactions feed every row represents money, so the checks need to be strict, and an auditor
+may later look at any run. There are two main concerns. The first is that each record is correct:
+IDs are unique, amounts are positive, card numbers are valid, currencies are recognized, and every
+transaction refers to a real account. The second is reconciliation, meaning the feed's total
+matches the official figure from the accounting system. A plan for this feed covers both.
+
+## The validation plan
+
+The plan puts these checks into one interrogation, using the format specifications of
+@sec-column-validations, a check of values against another table from @sec-advanced-validation, and
+the sum reconciliation of @sec-aggregate-validations. Card numbers are checked with the
+`credit_card` specification. Amounts must be positive, currencies must be one of three accepted
+codes, and every account must be in the list of known accounts. Transaction IDs must be unique, and
+the total amount must be within 1 of the control total (with `tol=1`, an absolute tolerance). Each
+step is tagged with a quality dimension for the scoring shown later. To keep the example short, the
+reconciliation sums all currencies together. The pitfalls section at the end explains why a real
+plan should not do this.
+
+```{python}
+plan = (
+    pb.Validate(transactions, tbl_name="transactions", label="Daily transactions feed",
+                thresholds=pb.Thresholds(warning=0.02, error=0.05, critical=0.10))
+    .rows_distinct(columns_subset=["txn_id"], dimension="uniqueness")
+    .col_vals_gt(columns="amount", value=0, dimension="validity")
+    .col_vals_within_spec(columns="card", spec="credit_card", dimension="validity")
+    .col_vals_in_set(columns="currency", set=["USD", "EUR", "GBP"], dimension="validity")
+    .col_vals_in_set(columns="account", set=accounts_master, dimension="consistency")
+    .col_sum_eq(columns="amount", value=control_total, tol=1, dimension="consistency")
+    .interrogate()
+)
+
+plan
+```
+
+The report shows every planted problem. The uniqueness step flags four rows, since both copies of
+each duplicated ID fail. The amount check finds the three negative amounts, the card check finds the
+four invalid numbers, the currency check finds the five `XYZ` codes, and the account check finds the
+three references to `AC999`. The reconciliation passes, which is expected here, since the control
+total was computed from this same feed.
+
+Notice that none of the steps reaches a threshold. The highest failure rate is 5 out of 252 (about
+0.0198) for the currency check, just below the 0.02 warning level. With proportional thresholds, a
+handful of bad records in a large feed can go unflagged. In financial data, though, every one of
+these records is one that should not be posted. For checks like these, a count threshold such as
+`pb.Thresholds(warning=1)` (see @sec-thresholds-actions) is often a better fit, since it flags even a
+single bad record. Either way, the next step is to look at the failing rows.
+
+## Reading the findings
+
+A count tells you a problem exists, but an investigation needs the records themselves, and the
+extracts of @sec-reports-extracts provide them. Pulling the extract for the card step names exactly
+which transactions carry invalid numbers.
+
+```{python}
+plan.get_data_extracts(i=3, frame=True).select(["txn_id", "card", "amount"])
+```
+
+The extract shows the four transactions with invalid card numbers (`T00011`, `T00061`, `T00141`,
+and `T00201`), along with their amounts. These are the records a fraud or operations analyst would
+look at first. The same works for any step, so the currency extract would return the five `XYZ` rows
+and the account extract would return the three that refer to `AC999`.
+
+Beyond individual findings, a financial team usually wants a single measure of the feed's health
+that it can track over time, which the quality scoring of @sec-quality-scoring provides. Because the
+plan tagged each step with a dimension, a scorecard can summarize the run by validity, uniqueness,
+and consistency.
+
+```{python}
+plan.get_scorecard()
+```
+
+The overall health score is 98.49. Validity and uniqueness are tied as the lowest dimensions at
+98.41, and consistency, which includes the account check and the reconciliation, is 98.81. Produced
+on every run, a scorecard like this gives the team a daily figure to watch and gives an auditor
+something to review.
+
+## Stopping the run on low scores
+
+A scorecard only helps if someone looks at it. The `assert_dimension_scores()` method uses the same
+numbers to stop the run automatically when a dimension falls below a minimum the team has set.
+
+```{python}
+try:
+    plan.assert_dimension_scores(
+        thresholds={"validity": 99, "uniqueness": 99, "consistency": 99}
+    )
+    print("all dimensions cleared their minimums")
+except AssertionError as e:
+    print(str(e).splitlines()[0])
+```
+
+The assertion raises an error, and the message shows that all three dimensions are below the
+required 99 (validity and uniqueness at 98.41 percent and consistency at 98.81 percent). In a
+scheduled job, this is what stops a feed with too many problems from being posted.
+
+## Day two: a reconciliation breaks
+
+A validation plan that runs every day proves its worth on the day something changes. Suppose an
+upstream change overnight introduces a bug that drops the cents from the first 40 transactions,
+turning 644.50 into 644, for example. Every amount is still a plausible number, so the row-level
+checks see nothing new, but the feed no longer adds up to the ledger figure.
+
+```{python}
+day_two = transactions.with_columns(
+    pl.when(pl.arange(0, transactions.height) < 40)
+      .then(pl.col("amount").floor())
+      .otherwise(pl.col("amount")).alias("amount")
+)
+
+result = (
+    pb.Validate(day_two, tbl_name="transactions", label="Daily transactions feed",
+                thresholds=pb.Thresholds(warning=0.02, error=0.05, critical=0.10))
+    .col_vals_gt(columns="amount", value=0, dimension="validity")
+    .col_sum_eq(columns="amount", value=control_total, tol=1, dimension="consistency")
+    .interrogate()
+)
+
+print("negative amounts found:", result.n_failed(i=1, scalar=True))
+print("reconciliation failures:", result.n_failed(i=2, scalar=True))
+```
+
+The amount check finds the same 3 negative amounts as on day one, so the bug adds nothing new at the
+row level. The reconciliation, which passed yesterday, now has 1 failure (its single test unit). Dropping the cents from 40 amounts
+has lowered the total by 20.00, which is more than the tolerance of 1. This is what the sum check is
+for: catching a problem that is spread across many rows, where no single row looks wrong. A team
+watching only row-level checks would have posted the feed and found the shortfall days later in a
+downstream reconciliation.
+
+## Reporting, alerting, and automation
+
+In production the plan runs without anyone watching, using features from earlier chapters. The
+report and extracts identify the problem records, and the notifiers of
+@sec-notifications-observability send alerts, such as a Slack message when a step reaches the
+critical level or metrics sent to a monitoring system. The command-line interface of
+@sec-command-line runs the plan on each new feed with `pb run`, and `--fail-on error` stops the
+pipeline before bad data is posted. If the account list lives in its own table, the account check
+can use `col_vals_in_table()` from @sec-advanced-validation instead of a list of values.
+
+## What to watch for
+
+Financial data has a few pitfalls to watch for. Be careful with the reconciliation tolerance.
+`col_sum_eq()` treats a `tol` below 1 as a proportion of the target, not an absolute amount, so an
+allowance of one dollar is written `tol=1`, and there is no way to allow less than a whole unit on a
+large total (see @sec-aggregate-validations). Adding different currencies into one total, as our
+example does for simplicity, gives a meaningless number, so a real plan reconciles each currency
+separately, for example with one `col_sum_eq()` per currency using `pre=` to filter the rows.
+Timestamps need a consistent time zone, or a transaction can land on the wrong side of a reporting
+cutoff. And the failing-row extracts that make debugging easy also contain sensitive data such as
+card numbers, so control where they are saved and who can read them.
+
+## Summary
+
+Validating a financial feed combines format specifications, checks against reference lists, sum
+reconciliation, thresholds, and quality scoring. On a synthetic feed with planted problems, the plan
+catches invalid card numbers with the `credit_card` specification, negative amounts and unknown
+currencies with value and set checks, unknown accounts with a set drawn from the list of accounts,
+duplicate IDs with `rows_distinct()`, and a total that no longer matches the ledger with
+`col_sum_eq()`. Extracts show the specific records behind each failure, and a scorecard gives a daily
+health figure that `assert_dimension_scores()` can enforce. For financial data, count thresholds are
+often a better fit than proportions, since even one bad record matters.
+
+The day-two example shows why the sum check matters: a bug that makes no individual row look wrong
+still breaks the reconciliation, and the plan catches it on the first run after the bug appears.
+Watch the meaning of a small `tol`, reconcile each currency separately, keep time zones consistent,
+and protect the extracts. The next playbook, @sec-playbook-ecommerce, follows the same outline with
+e-commerce data at a larger scale.
