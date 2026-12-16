@@ -873,6 +873,13 @@ customers = pl.DataFrame({
 )
 ```
 
+Both steps fail the third customer, whose city is missing and whose country code is not on the
+list. The report names each step's column by its full path, and an extract of the failing rows
+adds the field as a column of its own next to the struct, so you can see the value that failed
+without unpacking the record. List columns, where each cell holds a variable number of values, need
+checks on their lengths and their elements rather than on a single value, and
+@sec-advanced-validation covers those with `pb.list_len()` and `pb.elements()`.
+
 ## Tagging checks with a quality dimension
 
 Every method in this chapter has a `dimension=` argument that labels the check with the aspect of
