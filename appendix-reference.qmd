@@ -10,6 +10,22 @@ of which stay current as the library changes.
 
 ## Arguments shared by most methods
 
+Many arguments work the same way across the validation methods, so they are described once here.
+Every validation step accepts `thresholds=`, which sets the warning, error, and critical levels for
+that step (@sec-thresholds-actions), and `actions=`, which sets what happens when a level is
+reached. Every step also accepts `brief=`, which adds a plain-language description to the report
+(`True` generates one automatically), `active=`, which turns the step on or off with a boolean or a
+function, and `dimension=`, which assigns the step to a quality dimension for scoring
+(@sec-quality-scoring).
+
+Most steps also accept `pre=`, a function that transforms or filters the table before the check runs
+(@sec-advanced-validation). The row-level checks accept `segments=`, which runs the check separately
+for each group (@sec-segmented-validation). Most `col_vals_*` methods accept `missing=`, which
+treats coded missing values as missing rather than as bad data (@sec-missing-data), and the
+comparison and pattern checks accept `na_pass=`, which decides whether a null passes
+(@sec-column-validations). Wherever a method takes `columns=`, you can pass a single name, a list
+of names, or a column selector such as `pb.starts_with("amt_")`. Note that the name-matching
+selectors ignore case by default.
 
 ## Checking individual values
 
