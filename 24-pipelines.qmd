@@ -39,6 +39,16 @@ pipeline = pb.Pipeline(source=source, target=target)
 ## Running the pipeline
 
 
+```{python}
+result = pipeline.run(data=raw_orders(with_duplicate=False), transform=to_clean)
+
+print("source passed:", result.source_passed)
+print("target passed:", result.target_passed)
+print("overall passed:", result.passed)
+print("output rows:", result.transform_output.height)
+```
+
+
 ## Stopping at a bad boundary
 
 
