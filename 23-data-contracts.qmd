@@ -75,6 +75,24 @@ so the contract as a whole does not pass. The schema step uses a strict match, m
 to list every column in the table with the right type. A schema listing only `order_id` would fail
 here, even though that column exists and has the right type.
 
+To see this strictness from the other side, here is a contract whose schema expects a fourth column,
+`region`, that the orders table does not have.
+
+```{python}
+mismatched = pb.Contract(
+    name="raw_orders",
+    schema=pb.Schema(columns=[
+        ("order_id", "String"), ("amount_cents", "Int64"),
+        ("currency", "String"), ("region", "String"),
+    ]),
+    steps=[pb.Step("col_vals_not_null", columns=["order_id"])],
+    version="1.0.0",
+    owner="data-platform",
+)
+
+mismatched.validate(orders).all_passed()
+```
+
 
 ## Serializing a contract
 
