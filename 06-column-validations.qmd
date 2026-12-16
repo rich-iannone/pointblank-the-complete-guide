@@ -796,6 +796,12 @@ data. For a database table, an Ibis table, or a PySpark DataFrame, `order_by=` i
 those tables have no inherent row order, and a sequence step without it reports an evaluation error
 that tells you to add one.
 
+Nulls also need a rule in a sequence. A null fails unless `na_pass=True`, as elsewhere, but it does
+not break the sequence. The next value is compared with the last value before the gap, so in the
+column `[1, 2, None, 5, 4]` the `5` is compared with the `2` and passes, and the `4` fails because
+it is lower than the `5`. These checks work on dates, datetimes, and decimals as well as on plain
+numbers, which covers most of the ordered columns you will meet.
+
 ## Selecting columns
 
 So far each step has checked a single named column, but often you want the same check on several
