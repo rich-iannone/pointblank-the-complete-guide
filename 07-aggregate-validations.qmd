@@ -214,6 +214,9 @@ exact = (
 exact.get_step_report(i=1)
 ```
 
+
+## Comparing with another column or a reference table
+
 ## How aggregate checks behave
 
 Aggregate checks behave differently from the per-row checks of the previous chapter in a couple of
