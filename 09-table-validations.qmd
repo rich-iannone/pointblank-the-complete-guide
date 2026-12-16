@@ -339,11 +339,13 @@ stale = pl.DataFrame({
     "updated_at": [reference - dt.timedelta(days=3), reference - dt.timedelta(days=5)],
 })
 
-(
+stale_check = (
     pb.Validate(data=stale)
     .data_freshness(column="updated_at", max_age="24 hours", reference_time=reference)
     .interrogate()
 )
+
+stale_check
 ```
 
 The check fails because the most recent timestamp is three days old, well past the 24-hour limit.
