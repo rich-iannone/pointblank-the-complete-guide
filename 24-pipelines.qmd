@@ -163,6 +163,15 @@ both contracts in one text report.
 print(result.get_report())
 ```
 
+The report shows each contract's result along with its step and test unit counts. The source
+contract ran three steps (the schema check, the not-null check, and the distinctness check) with 11
+passing test units and none failing. The target contract ran two steps (the schema check and the
+amount check), and the amount check failed on 3 of its 5 rows. For the full details of either side,
+use `result.source_validation` or `result.target_validation` and its tabular report. If you want to
+check just one contract against some data, the pipeline's `validate_source()` and
+`validate_target()` methods do that, which is useful for testing each contract on its own before
+combining them.
+
 
 ## Summary
 
