@@ -300,6 +300,18 @@ that should be there but is missing, keep the default, because then one step cat
 out-of-range values and unexpected gaps. If missingness is the thing you want
 to measure, the methods in @sec-missing-data are a better fit than toggling `na_pass=`.
 
+
+```{python}
+gaps = pl.DataFrame({"x": [1.0, float("nan"), None, 4.0]})
+
+(
+    pb.Validate(data=gaps)
+    .col_vals_gt(columns="x", value=0)
+    .col_vals_gt(columns="x", value=0, na_pass=True)
+    .interrogate()
+)
+```
+
 ## Range validations
 
 You could keep values within a range using two comparisons, one for the lower bound and one for the
