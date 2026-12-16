@@ -242,6 +242,15 @@ drift_check
 drift_check.get_step_report(i=3)
 ```
 
+The latest load's revenue total is about 6,151 against about 2,537 for the reference, and the
+DIFFERENCE of about 3,360 is measured from the top of the allowed range (the target plus 10
+percent). Nothing is wrong with the data. The latest load covers 1,420 rows and the
+reference only 580, and a sum grows with the number of rows. That makes the lesson of this example:
+compare averages and standard deviations against a reference of a different size, and compare
+sums only when both tables cover the same thing, such as the same day's transactions from two
+systems. When the reference column has a different name, `value=pb.ref("revenue_usd")` names it
+explicitly.
+
 ## How aggregate checks behave
 
 Aggregate checks behave differently from the per-row checks of the previous chapter in a couple of
