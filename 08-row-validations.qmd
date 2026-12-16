@@ -226,6 +226,14 @@ signups = pl.DataFrame({
 )
 ```
 
+The first step passes all four rows, because there is not a single null in `email` or `name`. The
+second step fails two of them: the second sign-up, whose name is two spaces, and the third, whose
+email is an empty string. The optional `referrer` column has nulls and blanks of its own, but it is
+not in the subset, so it does not affect either step. Only string columns can be blank, so in a
+table that mixes types the other columns are still checked for nulls alone. When data arrives as
+text files, `blank_is_null=True` is usually the setting you want, and the report marks the step
+with `blank = null` in its VALUES cell so a reader can tell which rule was applied.
+
 ## Combining distinctness and completeness
 
 The two checks work well together. With both in one plan, you can say that every record has its
