@@ -211,6 +211,15 @@ prices = pl.DataFrame(
 )
 ```
 
+
+```{python}
+(
+    pb.Validate(data=small_table)
+    .col_vals_ge(columns="date", value="2016-01-10")
+    .interrogate()
+)
+```
+
 ### Comparing against another column
 
 The comparison value does not have to be a constant. If you wrap a column name in `pb.col()`, each
