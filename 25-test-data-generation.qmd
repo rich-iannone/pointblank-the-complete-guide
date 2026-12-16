@@ -184,3 +184,9 @@ that follow every constraint, uses presets for realistic values that go together
 supports different countries through `country=`. A generated table makes a good test fixture, since
 you know it is valid, and a modified copy lets you test that a plan rejects bad data.
 
+To imitate existing data, `schema_from_tbl()` builds a field schema from a table's ranges, values,
+and null rates, and `generate_dataset()` then produces a lookalike. No rows are copied, but columns
+with few distinct values keep their real values, so review the schema before sharing data generated
+from something sensitive. A field schema is for generation only and cannot be used with
+`col_schema_match()`. The next chapter, @sec-clinical-cdisc, turns to a specialized area: validating
+clinical trial data against the CDISC standards.
