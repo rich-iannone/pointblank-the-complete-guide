@@ -6,6 +6,13 @@ import pointblank as pb
 pb.config(report_incl_header=False, report_incl_footer=False)
 ```
 
+Testing a validation plan requires data to test it with. You might want a table that exercises every
+check in a plan, input for a pipeline test that looks like production data without being production
+data, or a realistic-looking table for a demo. Writing that data by hand is tedious, and the result
+rarely looks real. Pointblank can generate it for you from a description of the columns you want.
+It can also work the other way, working out that description from an existing table so you can
+generate a similar-looking synthetic version.
+
 
 ## Describing data with fields
 
