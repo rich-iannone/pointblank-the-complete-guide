@@ -152,6 +152,9 @@ imported = pb.import_metadata(pb.load_metadata_example("define.xml"))
 validation = imported.to_validate(data=dm).interrogate()
 ```
 
+Coded missing values are very common in clinical data, and the `MissingSpec.from_cdisc()`
+constructor from @sec-missing-data builds a spec of the CDISC null flavors for use with the
+missing-value checks in that chapter.
 
 ## Summary
 
