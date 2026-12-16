@@ -108,6 +108,10 @@ cent = 0.01 / 8687.12
 )
 ```
 
+This passes too, and it is a much tighter test than `tol=1`: the allowance is a single cent either
+way, and the real difference of about 0.002 fits inside it. Beyond absorbing rounding, the
+tolerance also sets how much real difference you will accept before treating the two totals as
+different, so it is worth choosing on purpose rather than widening it until the step passes.
 
 ::: {.callout-warning}
 ## How `tol` is actually interpreted
