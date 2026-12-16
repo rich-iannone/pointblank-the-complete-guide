@@ -36,6 +36,9 @@ def to_clean(df):
     )
 ```
 
+The `raw_orders()` function returns five orders, with or without a duplicate `A3`. The `to_clean()`
+transformation removes duplicate orders, converts the amount from cents to a decimal amount, and
+keeps three columns. The two contracts describe the data before and after this transformation.
 
 ## Binding contracts into a pipeline
 
