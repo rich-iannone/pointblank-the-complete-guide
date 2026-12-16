@@ -271,8 +271,9 @@ status.
 
 As you make your way through this book, you will learn to build far more sophisticated validations:
 plans with dozens of steps, thresholds that trigger different responses at different severity
-levels, actions that notify stakeholders when problems are detected, validations that run against 
-databases and cloud data warehouses, configurations stored in version-controlled YAML files, and
+levels, actions that notify stakeholders when problems are detected, validations that run against
+databases and cloud data warehouses, results that are tracked across many runs, checks on the data
+used to train machine-learning models, configurations stored in version-controlled YAML files, and
 command-line interfaces that integrate with CI/CD pipelines.
 
 ## The road ahead
