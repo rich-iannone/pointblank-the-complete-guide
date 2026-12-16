@@ -174,6 +174,12 @@ This passes as well, since the standard deviation is about 13.2. If an upstream 
 the column with a constant, this check would fail, even though the total and the average might still
 look plausible.
 
+## Seeing the number behind the result
+
+The validation report says whether an aggregate step passed, but not what the aggregate came to.
+When a reconciliation fails, the first thing you want to know is by how much, and the step report
+answers that. We can ask for it on the exact comparison from earlier, the one that failed.
+
 ## How aggregate checks behave
 
 Aggregate checks behave differently from the per-row checks of the previous chapter in a couple of
