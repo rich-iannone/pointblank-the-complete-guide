@@ -66,6 +66,20 @@ These checks reduce a column to a single number and produce one test unit per st
 
 ## Checking rows and tables
 
+These checks look at whole rows, or at the structure, size, and age of the table.
+
+| To check that... | Use | See |
+|---|---|---|
+| no two rows are identical | `rows_distinct()` | @sec-row-validations |
+| no two rows share a key | `rows_distinct(columns_subset=[...])` | @sec-row-validations |
+| rows have no missing values (in all or some columns) | `rows_complete()` | @sec-row-validations |
+| no two rows hold nearly the same text | `rows_near_distinct()` | @sec-text-and-rag |
+| named columns exist | `col_exists()` | @sec-table-validations |
+| column names and types match what you expect | `col_schema_match()` with a `pb.Schema` | @sec-table-validations |
+| the table has the right number of rows or columns | `row_count_match()`, `col_count_match()` | @sec-table-validations |
+| the table is not empty | `row_count_match(count=0, inverse=True)` | @sec-table-validations |
+| the newest timestamp is recent enough | `data_freshness()` | @sec-table-validations |
+| a step runs only when its column exists, or when the table has enough rows | `active=pb.has_columns()`, `active=pb.has_rows()` | @sec-table-validations |
 
 ## Comparing tables
 
