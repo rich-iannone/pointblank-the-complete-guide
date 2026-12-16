@@ -48,6 +48,14 @@ follows every constraint in the schema.
 pb.preview(pb.generate_dataset(schema, n=6, seed=23), n_head=6, n_tail=0)
 ```
 
+Every row follows the schema. The emails look like real addresses (such as
+`dmartin73@yandex.com`), the ages are between 18 and 100, and each status is one of the allowed
+values. The user IDs are unique, but they are very large numbers (up to 19 digits), because the
+field has a minimum but no maximum. If you want readable IDs, give the field a `max_val` as well.
+The `preset="email"` setting is what makes the emails look real, and Pointblank has many other
+presets, for names, addresses, phone numbers, companies, financial identifiers, and more. When a
+table has several presets that describe a person, the values in each row go together, so a person's
+email is based on their name, as the next example shows.
 
 ## Person profiles with profile_fields
 
