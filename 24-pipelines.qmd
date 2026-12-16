@@ -77,6 +77,23 @@ print("transform ran:", result.transform_output is not None)
 ## Catching a bad output
 
 
+```{python}
+#| warning: false
+def to_clean_buggy(df):
+    return (
+        df.unique(subset=["order_id"], keep="first")
+          .with_columns((pl.col("amount_cents") / 100 - 12).alias("amount"))
+          .select("order_id", "amount", "currency")
+    )
+
+result = pipeline.run(data=raw_orders(with_duplicate=False), transform=to_clean_buggy)
+
+print("source passed:", result.source_passed)
+print("target passed:", result.target_passed)
+print("overall passed:", result.passed)
+```
+
+
 ## Reading a pipeline result
 
 
