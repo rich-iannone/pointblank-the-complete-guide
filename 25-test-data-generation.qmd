@@ -91,3 +91,13 @@ pb.preview(pb.generate_dataset(place, n=4, seed=1, country=["US", "DE", "JP"]), 
 
 ## Summary
 
+Pointblank can generate synthetic data from a schema of typed fields, and it can build such a schema
+from a real table. That covers both describing the data you want and imitating data you already
+have. A generation schema uses the field helpers (`int_field()`, `float_field()`, `string_field()`,
+`bool_field()`, and the date and time helpers), each with constraints such as ranges, allowed sets,
+presets, regular expression patterns, uniqueness, and nullability. The `profile_fields()` function
+adds a set of person columns in one step. The `generate_dataset()` function turns a schema into rows
+that follow every constraint, uses presets for realistic values that go together within a row, and
+supports different countries through `country=`. A generated table makes a good test fixture, since
+you know it is valid, and a modified copy lets you test that a plan rejects bad data.
+
