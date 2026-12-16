@@ -149,6 +149,10 @@ print("target passed:", result.target_passed)
 print("overall passed:", result.passed)
 ```
 
+The source passes, because the raw data is clean. The target fails, because the buggy transformation
+turns three of the five amounts into values that are not greater than 0: order `A1` becomes 0.0,
+and orders `A3` and `A4` become -3.0. The input check could not have caught this, because the
+problem did not exist until the transformation created it.
 
 ## Reading a pipeline result
 
