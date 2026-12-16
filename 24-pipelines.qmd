@@ -64,6 +64,9 @@ target = pb.Contract(
 pipeline = pb.Pipeline(source=source, target=target)
 ```
 
+The `direction` field marks each contract's role. The two schemas are different because the
+transformation changes the data's shape, replacing the integer `amount_cents` with a decimal
+`amount`.
 
 ## Running the pipeline
 
