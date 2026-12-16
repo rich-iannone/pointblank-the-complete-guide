@@ -336,6 +336,8 @@ given to `Validate(reference=)`, which is a natural way to compare a new load wi
 one, as long as sums are compared only between tables that cover the same thing.
 
 Because each aggregate step has one test unit, it passes or fails as a whole, and thresholds act as
-a simple switch. The aggregate methods do not take `na_pass=`, `pre=`, or `segments=`. The next
-chapter, @sec-row-validations, moves from column summaries to whole rows, with checks such as
-uniqueness and completeness that apply to an entire record.
+a simple switch. Nulls are left out of the computation, and an aggregate that cannot be computed is
+reported as an evaluation error rather than as a pass or a failure. The aggregate methods do not
+take `na_pass=`, `pre=`, or `segments=`. The next chapter, @sec-row-validations, moves from column
+summaries to whole rows, with checks such as uniqueness and completeness that apply to an entire
+record.
