@@ -214,6 +214,13 @@ exact = (
 exact.get_step_report(i=1)
 ```
 
+The step report has a single row with four figures and a status mark. ACTUAL is the sum Pointblank
+computed, EXPECTED is the target, TOL is the tolerance (a dash here, since there was none), and
+DIFFERENCE is how far the computed value sits from the boundary it had to meet, which is about
+-0.002. A difference that small says rounding, while a difference in the hundreds says rows are
+missing or duplicated, so looking at this figure before adjusting `tol=` keeps you from hiding a
+real problem behind a wide tolerance. The step report for a passing step shows a difference of 0,
+because the value met its boundary.
 
 ## Comparing with another column or a reference table
 
