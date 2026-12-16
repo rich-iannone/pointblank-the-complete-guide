@@ -1,0 +1,495 @@
+# Advanced and Custom Validation {#sec-advanced-validation}
+
+```{python}
+#| include: false
+import pointblank as pb
+import polars as pl
+pb.config(report_incl_header=False, report_incl_footer=False)
+```
+
+The built-in methods from the previous chapters cover the checks that come up most often, but many
+real rules are too specific for any of them. For example, revenue might need to equal quantity times
+unit price, or a cancelled order might need to have an amount of zero. This chapter covers the
+methods that let you write that logic yourself while still working inside a validation plan, so the
+results appear in the same report as everything else.
+
+There are four such methods. The `col_vals_expr()` method takes a single expression written for
+your table's library, and `col_vals_sql()` takes the same kind of rule written as a SQL condition.
+The `conjointly()` method combines several conditions into one rule, and `specially()` takes any
+function you write. After those, we cover the `pre=` argument, which changes the data before a
+check runs, and the `pb.where()` helper that limits a check to the rows meeting a condition. The
+chapter ends with checks on columns that hold lists, using `pb.list_len()` and `pb.elements()`, and
+with the `col_vals_in_table()` method for checking keys against another table. A small orders table
+gives most of the examples something to check, and one of its rows is deliberately wrong.
+
+```{python}
+orders = pl.DataFrame({
+    "order_id":   [1, 2, 3, 4, 5],
+    "quantity":   [2, 1, 3, 5, 4],
+    "unit_price": [10.0, 25.0, 5.0, 8.0, 12.0],
+    "amount":     [20.0, 25.0, 15.0, 45.0, 48.0],
+    "status":     ["shipped", "shipped", "cancelled", "shipped", "pending"],
+})
+```
+
+Order 4 is the planted error. Its `amount` is 45, but five units at 8 each should come to 40. Each
+method below catches this in its own way.
+
+## Native expressions with `col_vals_expr`
+
+The `col_vals_expr()` method checks rows against an expression written for your data's backend,
+which for a Polars table means a Polars expression. The expression should give `True` or `False` for
+each row, and rows where it is `True` pass. This is the most direct way to check a relationship
+between columns, like the arithmetic that connects `amount` to `quantity` and `unit_price`.
+
+```{python}
+(
+    pb.Validate(data=orders)
+    .col_vals_expr(expr=pl.col("amount") == pl.col("quantity") * pl.col("unit_price"))
+    .interrogate()
+)
+```
+
+Four of the five rows pass and one fails. The failure is order 4, where the amount is not quantity
+times price. Because the expression is evaluated for each row, this works like the column checks of
+@sec-column-validations, with one test unit per row. The expression is handed directly to the
+backend, so it runs efficiently. The method works with other backends too, as long as you write the
+expression in their terms: an Ibis expression for a database table, or a function such as
+`lambda df: df["amount"] > 0` for a Pandas DataFrame. (The exact `==` comparison is fine here
+because these prices multiply out exactly. For computed decimals, see the floating-point note in
+@sec-column-validations.)
+
+An expression can also apply a rule only to certain rows. Say a cancelled order must have an amount
+of zero, and orders with any other status can have any amount. As an expression, that becomes: a row
+passes if it is not cancelled, or if its amount is zero.
+
+```{python}
+(
+    pb.Validate(data=orders)
+    .col_vals_expr(expr=(pl.col("status") != "cancelled") | (pl.col("amount") == 0))
+    .interrogate()
+)
+```
+
+This time order 3 is the only failure. It is cancelled but still has an amount of 15. The other four
+orders pass automatically, since the rule does not apply to them. Writing a conditional rule as "the
+condition does not apply, or the requirement holds" is a common pattern, and it lets one expression
+handle a rule that none of the built-in methods could. If a single expression can capture your rule,
+`col_vals_expr()` is usually the simplest choice.
+
+## Rules written in SQL with `col_vals_sql`
+
+Many people who write data rules already know them as SQL, and a rule kept as a SQL string can be
+read by someone who has never used Polars. It can also be stored in a YAML file without any Python
+code. The `col_vals_sql()` method checks each row against a SQL condition, which is the part of a
+query that would come after `WHERE`, or the body of a `CHECK` constraint in a table definition.
+
+```{.python filename="Method signature"}
+Validate.col_vals_sql(
+    condition,
+    na_pass=False,
+    pre=None,
+    segments=None,
+    thresholds=None,
+    actions=None,
+    brief=None,
+    active=True,
+    dimension=None
+)
+```
+
+The `condition=` is a single expression on the columns of a row, not a query. Here are the two rules
+from the previous section, written as SQL in one plan.
+
+```{python}
+(
+    pb.Validate(data=orders)
+    .col_vals_sql(condition="amount = quantity * unit_price")
+    .col_vals_sql(condition="status <> 'cancelled' OR amount = 0")
+    .interrogate()
+)
+```
+
+The results match the expression versions: order 4 fails the first step and order 3 fails the
+second. The report shows each condition in its VALUES column and lists the columns the condition
+uses in its COLUMNS column, so a reader can see the rule itself rather than a generic label. Like
+`col_vals_expr()`, this method has one test unit per row and accepts `segments=`.
+
+### When the condition is null
+
+In SQL, a comparison involving a null gives neither true nor false but `NULL`. To see what that
+means for a check, we add a `discount` column to the orders, with no discount recorded for two of
+them, and test the rule that a discount must be smaller than the amount in three ways.
+
+```{python}
+discounted = orders.with_columns(discount=pl.Series([None, 5.0, 0.0, None, 2.0]))
+
+(
+    pb.Validate(data=discounted)
+    .col_vals_sql(condition="discount < amount")
+    .col_vals_sql(condition="discount < amount", na_pass=True)
+    .col_vals_sql(condition="discount < amount OR discount IS NULL")
+    .interrogate()
+)
+```
+
+The first step fails the two orders with no discount, because a `NULL` result counts as a failure,
+just as a null fails the other validation methods unless you allow it. The second step sets
+`na_pass=True`, so only a condition that is false makes a row fail, which is how a `CHECK`
+constraint behaves in a database. The third step allows for the nulls in the condition itself and
+gives the same result. Choose between the last two by where you want the decision to be visible:
+`na_pass=True` applies to the whole condition, while an `IS NULL` clause names the one column whose
+nulls are acceptable.
+
+### Which SQL is used
+
+The condition is evaluated by the table's own backend, so it is written in that backend's SQL.
+Polars DataFrames and LazyFrames use Polars SQL, and so do PyArrow tables, which Polars reads
+without copying. An Ibis table uses the SQL of its database (DuckDB, PostgreSQL, SQLite, and so on),
+and a PySpark DataFrame uses Spark SQL. Simple conditions with comparisons, `AND`, `OR`, `NOT`,
+`IS NULL`, `IN`, `BETWEEN`, `LIKE`, and arithmetic are written the same way in all of them. The
+differences are in the functions available (for regular expressions, for example) and in how column
+names are quoted, with double quotes in most dialects and backticks in Spark SQL.
+
+Aggregates are a special case. On a Polars table, a condition such as `amount <= 2 * AVG(amount)`
+compares each row against the average of the whole column. On a database table, the aggregate has
+to be written as a window, `AVG(amount) OVER ()`, and the plain form gives an evaluation error with
+a note that says so. A Pandas DataFrame is not supported at all, since it would have to be converted
+to another library first, which can change its types. On Pandas, the step is marked with an
+evaluation error whose note suggests `col_vals_expr()` instead. The same happens to a condition that
+does not parse, that refers to a column that is not in the table, or that tries to add a second
+statement after the first. Such a step has the evaluation error icon in the report, and the rest of the plan is
+still interrogated.
+
+The choice between `col_vals_sql()` and `col_vals_expr()` mostly depends on who will read and
+maintain the rule. A SQL condition is easier to share with analysts and to keep in configuration
+files, while an expression can use anything your table library offers, and it is the only option
+for Pandas.
+
+## Multi-condition rules with `conjointly`
+
+Some rules are really several conditions that must all be true at once. You could write each
+condition as its own step, but then you get a separate count for each condition and no count of the
+rows that break the rule as a whole. The `conjointly()` method combines the conditions, and a row
+passes only if every condition is true for it. Each condition is a function that returns an
+expression.
+
+```{python}
+(
+    pb.Validate(data=orders)
+    .conjointly(
+        lambda df: pl.col("amount") == pl.col("quantity") * pl.col("unit_price"),
+        lambda df: pl.col("amount") > 0,
+        lambda df: pl.col("quantity") > 0,
+    )
+    .interrogate()
+)
+```
+
+There is one test unit per row, and four pass while order 4 fails. Order 4 breaks the first
+condition, even though it meets the other two. This matches how you would read a business rule like
+"a valid order has a correct, positive amount and a positive quantity". To decide between
+`conjointly()` and separate steps, ask whether the conditions make up one rule or several
+independent ones. If they are parts of a single definition of a valid row, use `conjointly()`. If
+they are separate concerns and you want to know which one failed, use separate steps. Most plans
+use separate steps most of the time.
+
+## Arbitrary logic with `specially`
+
+When a rule cannot be written as an expression, the `specially()` method takes a function that
+receives the table and returns the result. What the function returns decides how the result is
+counted. If it returns a table with a single boolean column, each row is a test unit. This is the
+most common form. Here we check that amount divided by quantity gives the unit price.
+
+```{python}
+def per_unit_price_holds(data):
+    return data.select((pl.col("amount") / pl.col("quantity")) == pl.col("unit_price"))
+
+(
+    pb.Validate(data=orders)
+    .specially(expr=per_unit_price_holds)
+    .interrogate()
+)
+```
+
+Four rows pass and order 4 fails, since 45 divided by 5 is 9, not the stated unit price of 8. The
+function can also return a single `True` or `False`, in which case the whole table is one test
+unit. That suits a check about the table as a whole.
+
+```{python}
+def table_is_not_empty(data):
+    return data.height > 0
+
+(
+    pb.Validate(data=orders)
+    .specially(expr=table_is_not_empty)
+    .interrogate()
+)
+```
+
+This gives a single test unit, which passes because the table has rows. A third option is to return
+a plain Python list of booleans, in which case each item in the list is a test unit.
+
+Since `specially()` runs any function you give it, you can use a function factory: an outer
+function that takes a setting and returns a validation function that uses it. This turns a one-off
+check into a reusable rule. The factory below takes a tolerance and returns a function that checks
+the amount against quantity times price within that tolerance.
+
+```{python}
+def amount_matches_within(tol):
+    def check(data):
+        return data.select(
+            (pl.col("amount") - pl.col("quantity") * pl.col("unit_price")).abs() <= tol
+        )
+    return check
+
+(
+    pb.Validate(data=orders)
+    .specially(expr=amount_matches_within(tol=0))
+    .interrogate()
+)
+```
+
+With a tolerance of 0 the check is exact, and order 4 fails just as it did before. The difference is
+that the rule now takes a setting. Order 4 is off by 5, so `amount_matches_within(tol=5)` or any
+larger tolerance would let all five rows pass. One definition now covers a range of related checks,
+so you do not need several nearly identical functions that differ only in a number. The downside of
+`specially()` is that you have to write and maintain the code yourself, so it is best kept for
+rules the other methods cannot express.
+
+## Preprocessing with `pre`
+
+Sometimes the data needs to be transformed before a check makes sense. The `pre=` argument takes a
+function that receives the data and returns a modified version, and the check runs on that modified
+version. The original table is not changed. A common use is checking a derived value, such as
+confirming that a column falls between 0 and 1 after it has been normalized.
+
+```{python}
+small_table = pb.load_dataset(dataset="small_table", tbl_type="polars")
+
+def normalize_d(df):
+    return df.with_columns((pl.col("d") / pl.col("d").max()).alias("d"))
+
+(
+    pb.Validate(data=small_table)
+    .col_vals_between(columns="d", left=0, right=1, pre=normalize_d)
+    .interrogate()
+)
+```
+
+All 13 rows pass, because dividing by the maximum scales `d` into the range 0 to 1 before the check
+sees it. The change only applies to this step, so `small_table` itself still has its original `d`
+values, which run from 108.34 to 9,999.99. A `pre=` function can also filter rows. For example,
+`pre=lambda df: df.filter(pl.col("f") == "high")` would run the check on just the six rows where `f`
+is `"high"`, and the report would show six test units instead of 13. The `pre=` argument is
+available on most column, row, and custom checks, and it is a clean way to check transformed data
+without storing the transformation.
+
+### Filtering rows with `pb.where`
+
+Filtering is the most common use of `pre=`, and the `pb.where()` helper writes the filter as a SQL
+condition, in the same dialects as `col_vals_sql()`. Suppose shipped orders over 40 need a manager's
+approval, so we want to know about any shipped order above that amount. Orders with other statuses
+do not fall under the rule.
+
+```{python}
+shipped_check = (
+    pb.Validate(data=orders)
+    .col_vals_le(columns="amount", value=40, pre=pb.where("status = 'shipped'"))
+    .interrogate()
+)
+
+shipped_check
+```
+
+The step has three test units, one for each shipped order, and order 4 fails with its amount of 45.
+Order 5 has an even larger amount, 48, but it is pending, so the step never looked at it. As in a
+`WHERE` clause, a row is kept when the condition is true and left out when it is false or `NULL`.
+The helper works with every validation method, so any check in the earlier chapters can be limited
+to the rows it is meant for.
+
+### Keeping track of the rows
+
+Splitting a table into passing and failing rows with `get_sundered_data()`, as in
+@sec-validation-workflow, requires Pointblank to know which rows of the original table a step
+checked. A `pb.where()` filter only removes rows, so the rows it keeps can always be traced back.
+
+```{python}
+shipped_check.get_sundered_data(type="fail")
+```
+
+The failing part is the single row for order 4. Rows that a filtered step did not check do not
+count as failing it, so the passing part has the other four orders, including the pending order 5.
+
+A `pre=` function written in Python is a different matter. It could aggregate the table or join
+another table to it, so Pointblank cannot assume that its rows line up with the original ones.
+Steps with such a function are left out of `get_sundered_data()` and of `get_row_flags()`, the
+method from @sec-reports-extracts that marks each row with the steps it failed. If your function
+only filters, reorders, or changes the values of rows, wrap it in `pb.row_preserving()` to say so.
+
+```{python}
+shipped_only = pb.row_preserving(lambda df: df.filter(pl.col("status") == "shipped"))
+
+(
+    pb.Validate(data=orders)
+    .col_vals_le(columns="amount", value=40, pre=shipped_only)
+    .interrogate()
+    .get_sundered_data(type="fail")
+)
+```
+
+Again the failing part is order 4. Without the wrapper, the step would be left out and the failing
+part would be empty. A marked function receives the table with an extra `pb_index_` column holding
+the row number, and Pointblank uses that column to match the returned rows to the original ones. The
+function must keep `pb_index_` and must not change it, so if it selects columns, it has to include
+that one. A result without the column, or with repeated values in it, stops the interrogation with
+an error that names the step. When a filter can be written in SQL, `pb.where()` is the simpler
+choice, since it needs no marking and, as the callout at the end of this chapter explains, it can
+be written out with the rest of the plan.
+
+## Lists inside a column
+
+Data that comes from JSON or a document store often has columns in which each cell holds a list,
+such as the line items of an order or the tags on a product. A list cannot be compared with a single
+value, but its length can, and so can each of its elements. Two helpers go in the `columns=`
+argument of an ordinary validation method to make this possible. Here is a table of five orders,
+each with a list of items (every item is a struct with a SKU, a price, and a quantity) and a list of
+tags.
+
+```{python}
+baskets = pl.DataFrame({
+    "order_id": [1, 2, 3, 4, 5],
+    "items": [
+        [{"sku": "A1", "price": 12.5, "qty": 1}],
+        [{"sku": "B2", "price": 8.0, "qty": 2}, {"sku": "C3", "price": -3.0, "qty": 1}],
+        [],
+        [{"sku": "D4", "price": 4.0, "qty": 3}, {"sku": "a5", "price": 6.0, "qty": 1}],
+        None,
+    ],
+    "tags": [["gift"], ["sale", "new"], [], ["clearance"], ["new"]],
+})
+
+pb.preview(baskets)
+```
+
+The preview shows the two list columns with their types. Order 3 has empty lists, order 5 has no
+item list at all, and a few elements are wrong in ways the checks below will find.
+
+### Checking list lengths
+
+The `pb.list_len()` helper turns a list column into the lengths of its lists, which a step then
+checks as if they were a column of integers. Every order should have between 1 and 10 items.
+
+```{python}
+(
+    pb.Validate(data=baskets)
+    .col_vals_between(columns=pb.list_len("items"), left=1, right=10)
+    .interrogate()
+)
+```
+
+The report names the column `list_len(items)`. Three orders pass and two fail. Order 3 has an empty
+list, whose length is 0, and order 5 has a null list, whose length is null, so it fails just as a
+null value would without `na_pass=True`. The data extract for the step includes the lengths in a
+column of their own, so you can see why each row failed. The helper works with the comparison,
+range, set, and null checks, and with the aggregate methods, so `col_avg_ge()` can check the average
+number of items per order. It cannot be used in `col_exists()` or in `columns_subset=`.
+
+### Checking each element
+
+The `pb.elements()` helper checks every element of each list. Each row is still a single test unit,
+and by default it passes only when all of its elements pass. For a list of structs, a dotted path
+reaches into a field of each element, so `"items.price"` means the price of every item. The plan
+below checks the prices and SKUs of the items and the tags in two ways.
+
+```{python}
+(
+    pb.Validate(data=baskets)
+    .col_vals_gt(columns=pb.elements("items.price"), value=0, na_pass=True)
+    .col_vals_regex(columns=pb.elements("items.sku"), pattern=r"^[A-Z][0-9]$", na_pass=True)
+    .col_vals_in_set(columns=pb.elements("tags"), set=["gift", "sale", "new"])
+    .col_vals_in_set(columns=pb.elements("tags", how="any"), set=["gift", "sale", "new"])
+    .interrogate()
+)
+```
+
+Every step has five test units, one per order. The first step fails order 2, whose second item has a
+price of -3, and the second fails order 4, whose SKU `a5` starts with a lowercase letter. Both use
+`na_pass=True` so that order 5's missing list passes, since the length check already reported it.
+Order 3's empty list passes both steps, because none of its elements fail. The third step fails
+order 4, whose only tag, `clearance`, is not in the set. The last step uses `how="any"`, so a row
+passes when at least one of its elements passes. It still fails order 4, and it also fails order 3,
+since an empty list has no element that passes.
+
+Because the test units are rows, the failing rows in extracts and in `get_sundered_data()` are whole
+orders, with every item in them. The `pb.elements()` helper works with the comparison methods,
+`col_vals_between()` and `col_vals_outside()`, the set and null checks, the blank checks,
+`col_vals_regex()`, `col_vals_within_spec()`, and `col_vals_str_len()`, which together cover most
+checks of a single value.
+
+## Referential integrity
+
+A common requirement when tables are related is referential integrity: every value in one table's
+key column must exist in another table. For example, every `customer_id` on an order should match a
+real customer. The `col_vals_in_table()` method checks this. You give it the column to check, the
+reference table, and the column in the reference table to look in.
+
+```{python}
+customers = pl.DataFrame({"customer_id": [1, 2, 3]})
+customer_orders = pl.DataFrame({
+    "order_id": [10, 11, 12, 13],
+    "customer_id": [1, 2, 3, 99],
+})
+
+(
+    pb.Validate(data=customer_orders)
+    .col_vals_in_table(
+        columns="customer_id",
+        ref_table=customers,
+        ref_column="customer_id",
+    )
+    .interrogate()
+)
+```
+
+Three of the four orders pass and one fails. The failure is the order for customer 99, who is not
+in the customers table. An orphaned key like this would otherwise make an inner join drop the row
+without any warning. The method also handles composite keys (pass a list of columns to both
+`columns=` and `ref_column=`), and the reference table can come from a different backend than the
+table being checked, such as a Polars DataFrame checked against a DuckDB table. For a small
+reference table that is already in memory, `col_vals_in_set(set=customers["customer_id"].to_list())`
+gives the same result, and a few of the later playbooks use that simpler form.
+
+::: {.callout-warning}
+## Custom logic does not fully serialize
+
+Python functions and expressions cannot be written out as text, so exporting a plan with
+`to_code()` or `to_yaml()` gives a placeholder for a `col_vals_expr()`, `conjointly()`, or
+`specially()` expression and for the reference table of a `col_vals_in_table()` step. A `pre=`
+function and step-level `actions=` are dropped, a callable `active=` is replaced with `True`, and
+Pointblank warns about each change. The `col_vals_sql()` condition and the `pb.where()`,
+`pb.list_len()`, and `pb.elements()` helpers are written out exactly, so prefer them in plans that
+will be kept as YAML (@sec-yaml-workflows) or drafted with the AI tools of @sec-ai-authoring.
+:::
+
+## Summary
+
+When a rule does not fit the built-in methods, four methods let you write it yourself. The
+`col_vals_expr()` method checks rows against a single expression in your table library, and
+`col_vals_sql()` does the same with a SQL condition in the dialect of the table's backend, where a
+`NULL` result fails unless you set `na_pass=True`. The `conjointly()` method combines several
+conditions into one rule and passes a row only when all of them hold. The `specially()` method takes
+any function, and what the function returns decides the test units, from one per row to one for the
+whole table.
+
+The `pre=` argument transforms or filters the data for a single step without changing the original
+table. The `pb.where()` helper writes a filter as SQL and keeps track of the rows it kept, and
+`pb.row_preserving()` marks a Python function as one that does the same, so that both kinds of step
+can be used in sundering and row flags. For list columns, `pb.list_len()` checks the length of each
+list and `pb.elements()` checks the elements, with each row still counting as one test unit. The
+`col_vals_in_table()` method checks that every key in one table exists in another. Of these pieces,
+only the SQL conditions and the list helpers survive being exported to code or YAML intact.
+
+This chapter finishes the tour of validation methods in this part of the book. The next part moves
+from writing checks to acting on their results, starting with @sec-thresholds-actions, which covers
+classifying failures by severity and responding to them automatically.
