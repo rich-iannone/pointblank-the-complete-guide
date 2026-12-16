@@ -90,6 +90,9 @@ adsl = pl.DataFrame({
 pb.validate_adam(adsl, dataset="ADSL").interrogate().all_passed()
 ```
 
+The ADSL validation passes. The plan checks that the required variables are not null and that the
+safety (`SAFFL`) and intent-to-treat (`ITTFL`) population flags contain only `Y` or `N`. If one of
+the `SAFFL` values were `"X"`, the plan would fail. As with SDTM, the checks come from the template.
 
 ## Extending a generated plan
 
