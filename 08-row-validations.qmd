@@ -139,6 +139,12 @@ keys = pl.DataFrame({"id": [1, None, None, 2]})
 )
 ```
 
+Two rows pass and two fail, the failures being the pair of null keys. That is usually the result
+you want, since a table that is meant to have one row per key has no business holding two rows with
+no key at all. If null keys are expected and should be ignored, add a `col_vals_not_null()` step for
+the key and filter the nulls out of the distinctness check with `pre=`, so each problem is counted
+by the step that describes it.
+
 ::: {.callout-note}
 ## Choosing the right key comes up again and again
 
