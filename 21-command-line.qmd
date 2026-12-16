@@ -142,6 +142,12 @@ session duration check fails on 74 rows, a rate of about 0.04. That is above the
 but below the 0.05 error level, so the report ends by saying the validation failed with warning
 severity.
 
+The `--output-html` and `--output-json` options save the report and a JSON summary to files, which
+is how a scheduled run leaves a record behind. The `--show-extract` and `--write-extract` options
+work the same way as with `pb validate`. If you pass a Python script to `pb run` instead of a YAML
+file, the script loads its own data and builds the validation, and the CLI reports on it. That gives
+you the full flexibility of Python when a YAML plan is not enough.
+
 
 ## Exit codes for automation
 
