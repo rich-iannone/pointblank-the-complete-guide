@@ -341,3 +341,11 @@ can read and edit, that is easy to review in version control, and that keeps the
 the code that runs them. The format has top-level `tbl`, `tbl_name`, `label`, and `thresholds` keys
 and a `steps` list, where each step is a method name with its arguments indented underneath.
 
+To get the syntax right, build a plan in Python and call `to_yaml()`. The
+`yaml_interrogate()` function runs a YAML string or file, and its `set_tbl=` argument supplies the
+data at run time so one plan can check many tables. The `tbl` field is required even when you use
+`set_tbl=`, so point it at a small default. The `yaml_to_python()` function converts a YAML plan to
+Python code, though custom Python logic cannot be stored in YAML, and `validate_yaml()` checks a
+document's structure before you run it. Steps accept `brief`, `active`, and `thresholds` as in
+Python, and anchors let you reuse values such as thresholds. The next chapter, @sec-command-line,
+covers running these plans and other validation tasks from the terminal.
