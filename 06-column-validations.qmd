@@ -223,6 +223,13 @@ prices = pl.DataFrame(
 )
 ```
 
+Eight rows pass and five fail, the failures being the five rows dated before January 10. Writing the
+date as a string keeps the plan readable, and it is also the form the date takes when the plan is
+saved to YAML. A datetime string can carry a UTC offset (for example,
+`"2023-10-01T13:45:30+05:00"`) when the column holds time-zone-aware timestamps, and a
+`datetime.time` value covers columns that hold a time of day with no date, such as a store's opening
+hour.
+
 ### Comparing against another column
 
 The comparison value does not have to be a constant. If you wrap a column name in `pb.col()`, each
