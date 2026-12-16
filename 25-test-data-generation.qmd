@@ -38,6 +38,14 @@ pb.preview(pb.generate_dataset(schema, n=6, seed=23), n_head=6, n_tail=0)
 ## Person profiles with profile_fields
 
 
+```{python}
+pb.preview(
+    pb.generate_dataset(pb.Schema(user_id=pb.int_field(unique=True), **pb.profile_fields()), n=5, seed=23),
+    n_head=5, n_tail=0,
+)
+```
+
+
 ## Fixtures that exercise a plan
 
 
