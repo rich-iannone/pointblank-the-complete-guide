@@ -65,6 +65,13 @@ fixture = pb.generate_dataset(catalog_schema, n=200, seed=1)
 )
 ```
 
+Both checks pass on all 200 rows, because the generator produced values like `SZY-4177` that match
+the pattern, and quantities within the range. That is what makes a generated fixture useful: you
+know the data is valid, so you can use it to confirm that a plan accepts valid data. To check that a plan
+rejects bad data, add a row to the fixture with a malformed `sku` or an out-of-range `qty` and
+confirm that the matching check fails. With a clean fixture and a deliberately broken copy, you can
+test both sides of a plan without using any production data.
+
 
 ## Profiling a real table into a schema
 
