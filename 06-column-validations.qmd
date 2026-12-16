@@ -537,6 +537,14 @@ All three rows pass because every value is null, as expected. The two null metho
 opposites. A column that is partly filled in and partly empty fails both of them:
 `col_vals_not_null()` fails on the empty rows and `col_vals_null()` fails on the filled ones.
 
+### Blank strings
+
+Data that comes from CSV files, spreadsheets, web forms, and fixed-width exports often marks a
+missing value with an empty string, or with a string of spaces, rather than with a null. To
+`col_vals_not_null()` those values are present, so a required name field can pass the null check
+with nothing in it. The `col_vals_not_blank()` method catches them. It fails any string that is
+empty or made only of whitespace, and it fails nulls too, so one step confirms that a required text
+field has something in it. A small frame with each kind of gap shows the difference.
 
 ```{python}
 names = pl.DataFrame({"name": ["Ann", "", "   ", None, "Bo"]})
