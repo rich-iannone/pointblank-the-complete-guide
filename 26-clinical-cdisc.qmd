@@ -95,3 +95,10 @@ metadata = pb.sdtm_to_metadata("DM")
 print(type(metadata).__name__)
 ```
 
+
+```{python}
+#| eval: false
+imported = pb.import_metadata(pb.load_metadata_example("define.xml"))
+validation = imported.to_validate(data=dm).interrogate()
+```
+
