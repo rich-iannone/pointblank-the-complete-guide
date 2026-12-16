@@ -167,6 +167,10 @@ United States. The `output=` argument chooses the type of the result, which can 
 default), `"pandas"`, or `"dict"`. The `GeneratorConfig` class holds these same settings plus some
 finer controls for advanced use.
 
+Pointblank also includes a pytest fixture called `generate_dataset`. It works like the
+`generate_dataset()` function, but if you do not give it a seed, it creates one from the test's
+name. The same test always gets the same data, and different tests get different data.
+
 
 ## Summary
 
