@@ -251,6 +251,12 @@ sums only when both tables cover the same thing, such as the same day's transact
 systems. When the reference column has a different name, `value=pb.ref("revenue_usd")` names it
 explicitly.
 
+A single reference table compares a run with one earlier run. Comparing it with many earlier runs
+is the job of `pb.baseline()`, which makes the target the last or the typical value of the
+aggregate in earlier runs, and `pb.anomaly()`, which requires the value to stay within the normal
+range those runs have shown. Both take the place of `value=` in these same methods, both need a
+history of saved results, and @sec-quality-over-time covers them.
+
 ## How aggregate checks behave
 
 Aggregate checks behave differently from the per-row checks of the previous chapter in a couple of
