@@ -10,10 +10,11 @@ SHELL := /bin/bash
 VENV := .venv
 ACTIVATE := source $(VENV)/bin/activate
 
-# Pointblank is installed from git main to match the in-development library the
-# book documents. Override for a local editable checkout, for example:
+# Pointblank is pinned to the release the book documents, so that outputs match
+# what readers get from PyPI. Bump the pin when the book is updated for a new
+# release. Override for a local editable checkout, for example:
 #   make setup PB_SPEC="-e /path/to/pointblank"
-PB_SPEC ?= pointblank@git+https://github.com/posit-dev/pointblank.git@main
+PB_SPEC ?= pointblank==1.4.0
 
 .DEFAULT_GOAL := help
 .PHONY: help render preview chapter audit clean setup
@@ -42,3 +43,7 @@ setup: ## Create .venv and install the dependencies needed to render
 	python3 -m venv $(VENV)
 	$(ACTIVATE) && python -m pip install --upgrade pip
 	$(ACTIVATE) && pip install jupyter $(PB_SPEC) polars pandas numpy "ibis-framework[duckdb]" duckdb
+	# The machine learning chapters train models with scikit-learn (the `ml` extra), the
+	# YAML chapter composes configs with Hydra (the `hydra` extra), and the text chapter
+	# identifies languages with langid.
+	$(ACTIVATE) && pip install "scikit-learn>=1.4.2" "hydra-core>=1.3" "lerna>=2.0.4" langid
