@@ -40,9 +40,9 @@ another.
 It helps to think of each level in terms of the response it should trigger. A warning might write a
 log entry for later review, an error might alert the team that owns the data, and a critical result
 might stop the pipeline or page someone on call. The actions covered later in this chapter attach
-responses like these to each level, and the notifiers in @sec-notifications-observability can send
-them to Slack, email, or a monitoring system. Choosing the threshold value and the response together
-is what turns a severity label into a working rule.
+responses like these to each level, and @sec-notifications-observability shows how to send them to
+Slack, a monitoring system, or any other service you can call from Python. Choosing the threshold
+value and the response together is what turns a severity label into a working rule.
 :::
 
 A threshold can be a proportion or a count. A proportion like `0.05` means 5 percent of test units,
@@ -51,13 +51,14 @@ the same no matter how big the table is. Use a proportion when the rate of failu
 and a count when even a few bad records are a problem. Thresholds are usually created with
 `pb.Thresholds(warning=..., error=..., critical=...)`. You do not have to set all three, and any
 level you leave out is never checked. You can also pass a tuple, like `(0.02, 0.05, 0.10)`, for the
-three levels in order, or a dictionary like `{"warning": 0.02, "error": 0.05}` to set only the levels
-you name.
+three levels in order, or a dictionary like `{"warning": 0.02, "error": 0.05}` to set only the
+levels you name.
 
 ### Global thresholds
 
 Thresholds set on the `Validate` object apply to every step. The plan below uses a warning at 0.02,
-an error at 0.05, and a critical level at 0.10, with three checks chosen to land at different levels.
+an error at 0.05, and a critical level at 0.10, with three checks chosen to land at different
+levels.
 
 ```{python}
 (
@@ -83,8 +84,8 @@ case is worth noticing: a step can have failing test units and still be below ev
 ### Step-level thresholds
 
 Not every check needs the same tolerance, and a threshold set on an individual step overrides the
-global one for that step. To see this, we set a global warning of 0.05 and then give the long-session
-check its own, stricter warning of 0.02.
+global one for that step. To see this, we set a global warning of 0.05 and then give the
+long-session check its own, stricter warning of 0.02.
 
 ```{python}
 strict_step = (
@@ -140,6 +141,25 @@ are ignored under the proportion and flagged under the count. Use a proportion w
 the rate and expect it to scale with the data. Use a count when even a few bad records need
 attention, such as duplicate primary keys or negative account balances.
 
+### Thresholds that follow the usual rate
+
+Proportions and counts are both fixed, and a fixed level can miss a real change. A check that
+normally fails on 1 percent of rows and suddenly fails on 4 percent stays under a 5 percent warning,
+even though something has clearly happened to the data. The `trend=` argument of `Thresholds` adds
+a second way to reach each level, based on how far the failure rate has risen above its usual value
+in earlier runs of the same plan.
+
+```{python}
+#| eval: false
+pb.Thresholds(warning=0.05, trend=pb.trend(warning=0.02))
+```
+
+With these thresholds, a step reaches the warning level when 5 percent or more of its test units
+fail, or when its failure rate is at least 2 percentage points above its median over the last seven
+runs. The earlier runs come from the `history=` argument of `Validate`, which is why a plan with a
+trend also needs a `tbl_name=` to identify the table. Saving results and building that history is
+the subject of @sec-quality-over-time, which shows trend thresholds working on a week of runs.
+
 ## Reading threshold results
 
 After interrogation, you can see threshold results in the report and in code. The report shows each
@@ -174,9 +194,36 @@ is reached during interrogation. An action can be a string, which is printed, a 
 called, or a list of these, which run in order. An action set on the `Validate` object applies to
 every step. An action set on an individual step replaces the global action for that step.
 
-The most useful actions look at the failure that triggered them. Inside an action, the
-`get_action_metadata()` function returns a dictionary describing the current step, which your
-function can use to build a specific message.
+A string action can include placeholders in curly braces, which are filled in with details of the
+step that reached the level. The `default=` argument of `Actions` sets one action for every level,
+which is handy when the message itself names the level. Here we run the three checks from the start
+of the chapter with a single templated message.
+
+```{python}
+_ = (
+    pb.Validate(
+        data=game_revenue,
+        thresholds=pb.Thresholds(warning=0.02, error=0.05, critical=0.10),
+        actions=pb.Actions(
+            default="{LEVEL}: step {step} ({type}) on {col} had {n_failed} of {n} failing"
+        ),
+    )
+    .col_vals_lt(columns="session_duration", value=40)
+    .col_vals_in_set(columns="acquisition", set=["organic", "google"])
+    .col_vals_lt(columns="item_revenue", value=100)
+    .interrogate()
+)
+```
+
+Two lines are printed, one for the long-session check at the warning level and one for the
+acquisition check at the critical level. The third step reached no level, so it printed nothing.
+Writing `{LEVEL}` in capitals gives the level in capitals, and `{value}` and `{time}` are available
+too. If you also give an action for a particular level, such as `warning=`, it replaces the default
+for that level only.
+
+The most useful actions look at the failure that triggered them and decide what to do about it.
+Inside a function used as an action, the `get_action_metadata()` function returns a dictionary
+describing the current step, which your function can use to build a message or choose a response.
 
 ```{python}
 def log_issue():
@@ -196,10 +243,11 @@ _ = (
 
 The action runs because the long-session check reaches the 0.02 warning, and it prints a line built
 from the metadata. The metadata includes the step number (`step`), the assertion type (`type`), the
-column (`column`), the comparison value (`value`), and the level reached (`level`). It also has a
-numeric `level_num`, a `time` stamp, a generated description in `autobrief`, and a ready-made message
-in `failure_text` that you can print as is. The failure counts are not part of the metadata. If you
-need them, read them from the validation object after interrogation with methods like `n_failed()`.
+column (`column`), the comparison value (`value`), and the level reached (`level`). It also has the
+number of failing test units (`n_failed`) and of all test units (`n`), a numeric `level_num`, a
+`time` stamp, a generated description in `autobrief`, and a ready-made message in `failure_text`
+that you can print as is. A function can pass any of these on to a log entry or an alert, so the
+person who reads it knows which check failed and by how much without opening the report.
 
 ### Choosing which actions fire
 
@@ -243,7 +291,10 @@ describing the whole run.
 ```{python}
 def summary_report():
     s = pb.get_validation_summary()
-    print(f"{s['n_steps']} steps, warning={s['n_warning_steps']} critical={s['n_critical_steps']}, highest={s['highest_severity']}")
+    print(
+        f"{s['n_steps']} steps, warning={s['n_warning_steps']} "
+        f"critical={s['n_critical_steps']}, highest={s['highest_severity']}"
+    )
 
 _ = (
     pb.Validate(
@@ -291,7 +342,12 @@ except AssertionError as e:
 ```
 
 We print only the first line of the message here. The full message goes on to list both failing
-steps, each described in words. The `assert_below_threshold()` method is more forgiving. It raises
+steps, each described in words. A step that could not be evaluated, such as one naming a column the
+table does not have, is listed as well, with "(couldn't be evaluated)" after its description, so a
+typo in a plan makes the test fail rather than pass. A step switched off with `active=` is left out
+of the assertion entirely.
+
+The `assert_below_threshold()` method is more forgiving. It raises
 only when a given level was reached, not whenever anything failed, so use it when some failure is
 acceptable but a serious one is not. The `strict_step` plan from earlier reaches only the warning
 level, so asserting that it stayed below the error level passes, even though the check had failures.
@@ -310,6 +366,12 @@ try:
 except AssertionError as e:
     print(str(e).splitlines()[0])
 ```
+
+The default message names the level and goes on to list the steps that reached it. Two arguments
+adjust the assertion. The `i=` argument limits it to one step or a list of steps, so
+`graded.assert_below_threshold(level="critical", i=1)` passes because the first step stayed below
+critical. The `message=` argument replaces the default message with your own, which helps when the
+error ends up in a CI log read by someone who does not know the plan.
 
 In a testing framework such as pytest, these methods let you check test data and transformation
 outputs the same way you check production data. Use `assert_passing()` when no failures are
