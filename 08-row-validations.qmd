@@ -262,7 +262,8 @@ on the required fields is also the basis of the data contracts in @sec-data-cont
 
 Distinctness and completeness are the row checks you will use most, but other checks also look at
 whole rows. When a rule involves several columns at once, such as a ship date that must come after
-the order date unless the order was cancelled, the `conjointly()` method can express it. The
+the order date unless the order was cancelled, `col_vals_sql()` can state it as the condition of a
+SQL `WHERE` clause, and the `conjointly()` method can combine several simpler checks into one. The
 `specially()` method and the expression-based `col_vals_expr()` handle anything that does not fit
 a built-in method. All three are covered in @sec-advanced-validation. When the judgment is about
 meaning, such as whether a free-text review expresses a clear sentiment, the `prompt()` method
