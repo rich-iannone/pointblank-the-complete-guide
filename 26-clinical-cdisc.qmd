@@ -33,6 +33,9 @@ allowed values), and validation is how you catch problems before the data goes t
 
 ## Built-in domain templates
 
+Pointblank includes templates for common domains and datasets. The `list_sdtm_domains()` and
+`list_adam_datasets()` functions show what is available, and `get_sdtm_domain()` returns the
+template for one domain.
 
 ```{python}
 print("SDTM domains:", pb.list_sdtm_domains())
