@@ -111,3 +111,15 @@ imported = pb.import_metadata(pb.load_metadata_example("define.xml"))
 validation = imported.to_validate(data=dm).interrogate()
 ```
 
+
+## Summary
+
+Pointblank turns the CDISC clinical data standards into validation plans. For SDTM data,
+`validate_sdtm()` takes a dataset and a domain code and builds a plan from the domain's template,
+checking required variables, the domain value, character lengths, and ISO 8601 dates.
+`validate_sdtm_structure()` gives a quick check of the columns that names any missing required
+variable, unknown column, or domain mismatch. The generated plan does not check every controlled
+terminology list, so you add checks such as a `col_vals_in_set()` on the sex codes. For ADaM data,
+`validate_adam()` does the same and adds checks for population flags, BDS parameter variables, and
+traceability variables. Pointblank has templates for eight SDTM domains and four ADaM datasets.
+
