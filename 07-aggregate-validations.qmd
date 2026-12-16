@@ -272,6 +272,19 @@ to validate each group as its own table. Segmentation, covered in @sec-segmented
 only available for the per-row checks.
 
 
+```{python}
+readings = pl.DataFrame({"temp": [21.5, float("nan"), 22.1]})
+
+nan_check = (
+    pb.Validate(data=readings)
+    .col_avg_lt(columns="temp", value=30)
+    .interrogate()
+)
+
+nan_check
+```
+
+
 ## Bringing it together
 
 A few aggregate checks together make a quick summary of a table's overall condition. The plan below
