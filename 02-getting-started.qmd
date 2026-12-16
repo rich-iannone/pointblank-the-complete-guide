@@ -51,7 +51,10 @@ pip install "pointblank[generate]"  # language-model features
 pip install "pointblank[mcp]"       # the MCP server
 ```
 
-After installing, a quick import confirms the setup, printing the version without error.
+Extras can be combined in one install, as in `pip install "pointblank[pl,duckdb,generate]"`, and
+nothing breaks if you leave one out until you need it: a feature whose extra is missing raises an
+error naming the install command when you first call it. After installing, a quick import confirms the
+setup, printing the version without error.
 
 ```{python}
 print(pb.__version__)
