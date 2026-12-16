@@ -88,7 +88,17 @@ These tools compare one table with another, either on their own or as steps in a
 ## Custom rules and groups
 
 
-## Severity, responses, and automation
+| To... | Use | See |
+|---|---|---|
+| check a rule written as an expression | `col_vals_expr()` | @sec-advanced-validation |
+| check a rule written as a SQL condition | `col_vals_sql()` | @sec-advanced-validation |
+| require several conditions to hold together | `conjointly()` | @sec-advanced-validation |
+| check a rule written as any Python function | `specially()` | @sec-advanced-validation |
+| transform or filter data before a check | `pre=` | @sec-advanced-validation |
+| filter rows with a SQL condition before a check | `pre=pb.where()` | @sec-advanced-validation |
+| mark a `pre=` function that keeps rows in place | `pb.row_preserving()` | @sec-advanced-validation |
+| run a check separately for each group | `segments=` | @sec-segmented-validation |
+| combine several values into one group | `pb.seg_group()` | @sec-segmented-validation |
 
 
 ## Reading results
