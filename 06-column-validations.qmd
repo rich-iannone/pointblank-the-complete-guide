@@ -764,6 +764,8 @@ row would fail (three passes and one failure), but `increasing_tol=5` allows inc
 so all four rows pass. A good starting point is a tolerance slightly larger than the normal noise
 in your measurements.
 
+### Putting rows in order first
+
 ## Selecting columns
 
 So far each step has checked a single named column, but often you want the same check on several
