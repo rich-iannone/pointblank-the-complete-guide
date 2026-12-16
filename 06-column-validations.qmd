@@ -212,6 +212,9 @@ prices = pl.DataFrame(
 ```
 
 
+### Dates, times, and other values
+
+
 ```{python}
 (
     pb.Validate(data=small_table)
