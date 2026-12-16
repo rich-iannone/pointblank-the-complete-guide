@@ -754,9 +754,10 @@ returns.
 
 You can read that object in several ways. The report is meant for people. The count and threshold
 accessors return plain values that code can act on. Extracts and sundered data give you the failing
-rows themselves, and the JSON export hands the full result to other tools. When plans get large,
-briefs explain what each step is for, and splitting the plan into small functions keeps each part
-readable and reusable.
+rows themselves (with `duplicates=` deciding how repeated rows are split), and the JSON export hands
+the full result to other tools. When plans get large, briefs explain what each step is for,
+splitting the plan into small functions keeps each part readable and reusable, and a `Steps` object
+lets several plans share the same checks.
 
 The next chapter, @sec-analysis-loop, shows how the same tools fit into everyday interactive work,
 where checks tend to be quick and informal. After that, @sec-column-validations starts the tour of
