@@ -61,6 +61,9 @@ email is based on their name, as the next example shows.
 
 ## Person profiles with profile_fields
 
+You often need a set of columns describing a person, and `profile_fields()` creates one so you do
+not have to list each field yourself. It returns a dictionary of preset-based string fields that you
+can unpack into a schema with `**`.
 
 ```{python}
 pb.preview(
