@@ -109,6 +109,12 @@ validator created earlier.
 }
 ```
 
+The response to `add_validation_step` is only a short status message confirming the step was added.
+The step is stored in the server's memory under `sales_validator`. Only the later
+`interrogate_validator` call, using the same ID, runs the steps and returns the results. This is the
+practical difference from the Python API in earlier chapters, where a plan is one chained
+expression. Here a plan is built up over a series of calls, which matches the way a conversation
+proceeds one turn at a time.
 
 ## Prompts and templates
 
