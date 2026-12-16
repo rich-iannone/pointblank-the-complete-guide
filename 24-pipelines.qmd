@@ -42,6 +42,8 @@ keeps three columns. The two contracts describe the data before and after this t
 
 ## Binding contracts into a pipeline
 
+You create a pipeline with `pb.Pipeline`, passing a source contract, a target contract, or both. The
+source contract describes the raw data and the target contract describes the cleaned result.
 
 ```{python}
 source = pb.Contract(
