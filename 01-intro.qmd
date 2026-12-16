@@ -289,11 +289,14 @@ method captures.
 Part III, "Responding to Results", shifts focus from expressing checks to acting on them:
 thresholds grade failures by severity, actions respond automatically to those grades, quality
 scoring summarizes results across the six dimensions, and reports, extracts, and notifications
-carry findings to the people and systems that need them. Part IV, "AI-Assisted Validation",
-covers how a large language model can evaluate data semantically and also help with authoring
-validation plans. Part V, "Data Sources, Interfaces, and Automation", explains how to reach data
-wherever it lives and how to drive validation from YAML, the command line, an MCP server, or Python
-directly.
+carry findings to the people and systems that need them. It also covers keeping results from run
+to run, so that a validation can be judged against its own history rather than only against fixed
+limits. Part IV, "AI-Assisted Validation", covers how a large language model can evaluate data
+semantically and also help with authoring validation plans. Part V, "Validating Data for Machine
+Learning", turns to the data that models are trained and evaluated on: checking dataset splits and
+synthetic data, measuring what each validation step is worth to a model through data ablation, and
+checking text, model scores, and retrieval corpora.
+
 
 The final parts of the book extend the learned techniques into specialized domains and applied
 workflows. Part VI, "Data Contracts and Pipelines", shows how we can turn a validation plan into a
