@@ -219,8 +219,8 @@ returns them, and asking for the second step yields the two rows whose `c` value
 validation.get_data_extracts(i=2, frame=True)
 ```
 
-Instead of guessing why rows failed, you examine the actual data, which is what makes extracts
-invaluable for debugging. These accessors let validation feed larger workflows, and
+Instead of guessing why rows failed, you examine the actual data, which is what makes extracts so
+useful for debugging. These accessors let validation feed larger workflows, and
 @sec-reports-extracts covers reporting and extraction in depth. To keep later output compact, we
 hide the report footer from here on.
 
