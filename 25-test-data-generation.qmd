@@ -49,6 +49,23 @@ pb.preview(
 ## Fixtures that exercise a plan
 
 
+```{python}
+catalog_schema = pb.Schema(
+    sku=pb.string_field(pattern="[A-Z]{3}-[0-9]{4}"),
+    qty=pb.int_field(min_val=1, max_val=100),
+)
+
+fixture = pb.generate_dataset(catalog_schema, n=200, seed=1)
+
+(
+    pb.Validate(data=fixture)
+    .col_vals_regex(columns="sku", pattern=r"^[A-Z]{3}-[0-9]{4}$")
+    .col_vals_between(columns="qty", left=1, right=100)
+    .interrogate()
+)
+```
+
+
 ## Profiling a real table into a schema
 
 
