@@ -122,6 +122,10 @@ print(restored.name, "with", len(restored.steps), "steps")
 
 ## Importing and exporting other formats
 
+Other tools describe data with their own schema and contract formats, and Pointblank can read and
+write several of them through adapters. The `import_contract()` function reads a description in
+another format and returns a `ContractImport`, and `list_adapters()` shows which formats are
+available.
 
 ```{python}
 pb.list_adapters()
