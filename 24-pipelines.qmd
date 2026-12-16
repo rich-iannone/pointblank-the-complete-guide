@@ -156,6 +156,8 @@ problem did not exist until the transformation created it.
 
 ## Reading a pipeline result
 
+Besides the pass and fail properties, `PipelineResult` has a `get_report()` method that summarizes
+both contracts in one text report.
 
 ```{python}
 print(result.get_report())
