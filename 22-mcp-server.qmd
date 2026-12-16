@@ -8,6 +8,17 @@ running, you can ask an assistant in plain language to check a file, and it can 
 profile it, build a validation, run it, and show you the failing rows. It does this by calling real
 Pointblank functions rather than guessing at code.
 
+::: {.callout-note}
+## What is the Model Context Protocol?
+MCP is an open standard that lets an AI assistant find and call external tools in a consistent way,
+without needing to know how each tool works inside. A program makes its features available as an
+MCP server, and any client that supports MCP, such as a desktop assistant or an editor, can connect
+to it and use them. One assistant can connect to many servers, and one server can be used by many
+assistants.
+:::
+
+This chapter explains what the server offers, how to start it and connect a client, and how its
+workflow differs from the Python API you have used so far.
 
 ## What MCP provides
 
