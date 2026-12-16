@@ -52,6 +52,9 @@ functions build a plan without you writing every rule.
 
 ## Validating an SDTM domain
 
+The `validate_sdtm()` function takes a dataset and a domain code and returns a `Validate` plan built
+from that domain's template. To try it, we build a small demographics table with the required
+variables and one badly formatted date.
 
 ```{python}
 dm = pl.DataFrame({
