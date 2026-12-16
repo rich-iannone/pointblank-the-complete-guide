@@ -99,6 +99,12 @@ characters), so a client cannot slip arbitrary text in where an ID is expected. 
 the server process's memory on your machine. Keep in mind, though, that whatever the tools return,
 such as previews and summaries, goes back to the assistant, and from there to its model provider.
 
+Tables and validators stay in memory under their IDs until the server stops, so a long conversation
+that loads several files keeps all of them in memory. The `delete_dataframe` and `delete_validator`
+tools free up what is no longer needed, and `list_loaded_dataframes` and `list_active_validators`
+show what is still loaded. The `server_health_check` tool reports the total memory in use and adds a
+warning above 1,000 MB. Asking the assistant to clean up after a validation, or restarting the
+server between unrelated tasks, keeps memory use under control.
 
 ## Summary
 
