@@ -59,6 +59,14 @@ The error happens right here and it stops you before you build on something that
 checks are fairly easy to compose, and inserting them wherever you make an assumption is a simple
 and great way to catch mistakes early.
 
+
+```{python}
+try:
+    pb.Validate(orders).col_vals_not_null(columns="customer").interrogate().assert_passing()
+except AssertionError as e:
+    print(e)
+```
+
 ## Guarding a join
 
 The single most valuable inline check guards a join, because joins are where hard-to-spot errors
