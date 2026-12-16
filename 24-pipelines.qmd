@@ -16,6 +16,26 @@ the contracts of @sec-data-contracts. Our example is a raw orders feed and a fun
 ## Binding contracts into a pipeline
 
 
+```{python}
+source = pb.Contract(
+    name="raw_orders", direction="source",
+    schema=pb.Schema(columns=[("order_id", "String"), ("amount_cents", "Int64"), ("currency", "String")]),
+    steps=[
+        pb.Step("col_vals_not_null", columns="order_id"),
+        pb.Step("rows_distinct", columns_subset=["order_id"]),
+    ],
+)
+
+target = pb.Contract(
+    name="clean_orders", direction="target",
+    schema=pb.Schema(columns=[("order_id", "String"), ("amount", "Float64"), ("currency", "String")]),
+    steps=[pb.Step("col_vals_gt", columns="amount", value=0)],
+)
+
+pipeline = pb.Pipeline(source=source, target=target)
+```
+
+
 ## Running the pipeline
 
 
