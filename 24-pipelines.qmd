@@ -52,6 +52,16 @@ print("output rows:", result.transform_output.height)
 ## Stopping at a bad boundary
 
 
+```{python}
+#| warning: false
+result = pipeline.run(data=raw_orders(with_duplicate=True), transform=to_clean)
+
+print("source passed:", result.source_passed)
+print("overall passed:", result.passed)
+print("transform ran:", result.transform_output is not None)
+```
+
+
 ## Catching a bad output
 
 
