@@ -16,12 +16,13 @@ missing can matter as much as the fact that it is missing.
 This chapter shows how to validate coded missing values. In Pointblank, you describe a column's
 missing-value codes once, in a `MissingSpec`, and then you can ask two kinds of questions. The
 first is how much of the column is missing, counting plain nulls, codes, or both. The
-`col_pct_null()` and `col_pct_missing()` methods handle that. The second is whether the codes
-themselves are used correctly, which is what `col_missing_coded()`, `col_missing_only_coded()`, and
-`col_missing_consistent()` check.
+`col_pct_null()` and `col_pct_missing()` methods handle that, and `missing_vals_tbl()` breaks the
+missing values down by reason. The second is whether the codes themselves are used correctly, which
+is what `col_missing_coded()`, `col_missing_only_coded()`, and `col_missing_consistent()` check.
 
 We use a small survey table throughout. It has ten respondents and a mix of real values, documented
-missing codes, one plain null, and one undocumented code, so each check has something to find.
+missing codes, plain nulls, blank strings, and one undocumented code, so each check has something
+to find.
 
 ```{python}
 survey = pl.DataFrame({
@@ -30,6 +31,8 @@ survey = pl.DataFrame({
     "score":         [10, 20, -95, 30, -99, 40, 50, 60, 70, 80],
     "income_source": [1200, -99, 3400, -99, 2100, 5000, -99, 1800, 2600, 3100],
     "income_amount": [1200, -99, 3400, 900, 2100, 5000, -99, 1800, 2600, 3100],
+    "occupation":    ["teacher", "REFUSED", "nurse", "", "farmer", "  ", None, "clerk", "DK",
+                      "welder"],
 })
 
 pb.preview(survey, n_head=10, n_tail=0)
@@ -37,8 +40,10 @@ pb.preview(survey, n_head=10, n_tail=0)
 
 The `age` column has real ages alongside the codes `-98`, `-99`, and `-97`, plus one plain null
 for respondent 4. The `score` column has a `-95` that is not a documented code. We will use the two
-income columns to check a skip pattern later on. First, though, we need to tell Pointblank what the
-codes mean.
+income columns to check a skip pattern later on. The `occupation` column was typed in by an
+interviewer, and it shows the ways a text field goes missing: the words `REFUSED` and `DK` (for
+"don't know"), an empty string, a string of spaces, and a null. First, though, we need to tell
+Pointblank what the codes mean.
 
 ## When missing values carry meaning
 
@@ -69,10 +74,27 @@ real data.
 
 ## Describing missingness with `MissingSpec`
 
-A `MissingSpec` describes a column's missing-value codes. The main part is the `reasons=` mapping,
-which pairs each code with the reason it stands for. You can also group reasons into `categories=`,
-and the `null_is_missing=` flag controls whether a plain null counts as missing along with the codes
-(it does by default). The spec for our survey lists three codes and groups two of them.
+A `MissingSpec` describes a column's missing-value codes. Its arguments cover the codes, how they
+are grouped, and how plain nulls and blank strings are treated.
+
+```{.python filename="Class signature"}
+MissingSpec(
+    reasons,
+    categories=None,
+    null_is_missing=True,
+    null_reason="unknown",
+    description=None,
+    *,
+    blank_is_missing=False,
+    blank_reason="blank"
+)
+```
+
+The main part is the `reasons=` mapping, which pairs each code with the reason it stands for. You
+can also group reasons into `categories=`, and the `null_is_missing=` flag controls whether a plain
+null counts as missing along with the codes (it does by default, and a `NaN` in a float column
+counts as a null). A null gets the reason given by `null_reason=`, so nulls can be counted and
+grouped like any coded reason. The spec for our survey lists three codes and groups two of them.
 
 ```{python}
 spec = pb.MissingSpec(
@@ -88,7 +110,8 @@ chose not to answer, which is different from never being asked.
 
 With a spec in hand, we can go back to the range check problem from the previous section. Most of
 the `col_vals_*` methods from @sec-column-validations accept a `missing=` argument, and passing the
-spec tells the check to set the codes aside. Here is an age range check on the survey, first without the spec and then with it.
+spec tells the check to set the codes aside. Here is an age range check on the survey, first
+without the spec and then with it.
 
 ```{python}
 (
@@ -105,6 +128,45 @@ as documented missing values, and so is the null, since `null_is_missing=` defau
 range check can now focus on the real ages, and the rest of this chapter covers how to check the
 missing values themselves.
 
+### Codes in text columns
+
+The keys of `reasons=` must have the same type as the column they describe, so a spec for a text
+column lists its codes as strings (`"-99"` rather than `-99`), and the numeric `spec` above cannot
+be used on `occupation`. Text columns also have a kind of missing value that numbers do not, the
+blank string. Setting `blank_is_missing=True` treats an empty string, or a string of only spaces,
+as missing, with the reason given by `blank_reason=`. Here is a spec for the occupation column with
+the same reasons and category as the numeric one, so the two can be summarized side by side later.
+
+```{python}
+text_spec = pb.MissingSpec(
+    reasons={"REFUSED": "refused", "DK": "dont_know"},
+    categories={"item_nonresponse": ["refused", "dont_know"]},
+    blank_is_missing=True,
+)
+```
+
+A pattern check shows what the spec changes. An occupation should be a single lowercase word, and
+without the spec, every way of being missing breaks that pattern.
+
+```{python}
+(
+    pb.Validate(data=survey)
+    .col_vals_regex(columns="occupation", pattern="^[a-z]+$")
+    .col_vals_regex(columns="occupation", pattern="^[a-z]+$", missing=text_spec)
+    .interrogate()
+)
+```
+
+The first step fails five of the ten rows: the two text codes, the two blanks, and the null. With
+the spec, all ten pass, and the VALUES cell of the second step is marked MISSING-AWARE, so a reader
+can tell that some values were set aside rather than checked. The same spec works with the other
+text checks that accept `missing=`, such as `col_vals_in_set()` with a list of known occupations
+and `col_vals_str_len()`. The `blank_is_null=` argument of `rows_complete()` in
+@sec-row-validations serves the same purpose for whole-row completeness, while a spec keeps the
+blanks apart as a reason of their own.
+
+### Specs from standards and files
+
 Since some fields follow well-known standards for missing-value codes, Pointblank can also build a
 spec for you. The `MissingSpec.from_cdisc()` constructor produces the HL7 and CDISC null flavors,
 and `MissingSpec.from_sas()` and `MissingSpec.from_spss()` produce the conventions of those
@@ -117,10 +179,35 @@ spss_spec.reasons
 ```
 
 Each declared value gets a generated reason label (`"missing_1"`, `"missing_2"`, and
-`"missing_3"`). The `from_sas()` constructor works the same way for the SAS special missing values,
-mapping `.` and `._` to `"system_missing"` and `.A` through `.Z` to `"user_missing_a"` through
-`"user_missing_z"`. The CDISC version is covered in @sec-clinical-cdisc. For the rest of this
-chapter we use our own `spec`, since the survey uses its own codes rather than a package convention.
+`"missing_3"`). When the codebook has labels for the values, passing them as `labels=` gives the
+reasons readable names instead, so `labels={-1: "Not asked"}` becomes the reason `"not_asked"`.
+The `from_sas()` constructor works the same way for the SAS special missing values, mapping `.` and
+`._` to `"system_missing"` and `.A` through `.Z` to `"user_missing_a"` through `"user_missing_z"`.
+The CDISC version is covered in @sec-clinical-cdisc.
+
+Typing the codes in by hand is unnecessary when the file itself declares them. SPSS and Stata files
+store each variable's missing values and value labels alongside the data, and schemas in formats
+such as Frictionless declare missing-value markers too. The `import_metadata()` function reads that
+description (not the data), and its `missing_specs()` method returns a dictionary with one spec for
+each variable that declares missing values.
+
+```{python}
+#| eval: false
+meta = pb.import_metadata("wave_3.sav")
+specs = meta.missing_specs()
+
+(
+    pb.Validate(data=wave_3)
+    .col_vals_between(columns="age", left=0, right=120, missing=specs["age"])
+    .interrogate()
+)
+```
+
+The reasons come from the value labels in the file, so the codebook and the validation cannot drift
+apart. Reading SPSS and Stata files needs the `pyreadstat` package. The `import_metadata()`
+function reads much more than missing values, and @sec-clinical-cdisc shows it at work on clinical
+metadata. For the rest of this chapter we use our own specs, since the survey uses its own codes
+rather than a package convention.
 
 ## Measuring how much is missing
 
@@ -132,8 +219,8 @@ whole column.
 ### The null rate with `col_pct_null`
 
 The `col_pct_null()` method checks the proportion of nulls against an expected value `p=`, with an
-optional `tol=` for a tolerance. It ignores the codes completely and counts only nulls. The `age`
-column has one null out of ten rows, a rate of 0.1.
+optional `tol=` for a tolerance. It ignores the codes completely and counts only nulls, including
+any `NaN` in a float column. The `age` column has one null out of ten rows, a rate of 0.1.
 
 ```{python}
 (
@@ -151,21 +238,35 @@ collected. If you want no nulls at all, use `p=0.0`. That check would fail here,
 has one null.
 
 An exact rate is usually too strict, because a real column changes a little from run to run without
-anything being wrong. The `tol=` argument turns the expected value into a range, and any rate within
-`tol` of `p` passes. With a tolerance of 0.05 around 0.1, the check passes easily.
+anything being wrong. The `tol=` argument turns the expected value into a range. It applies to the
+number of nulls that `p=` implies, and it follows the same rule as the `tol=` of the aggregate
+methods in @sec-aggregate-validations. A whole number is a count of rows, so `tol=1` accepts one
+null more or one fewer than expected.
 
 ```{python}
-(
+null_rate = (
     pb.Validate(data=survey)
-    .col_pct_null(columns="age", p=0.1, tol=0.05)
+    .col_pct_null(columns="age", p=0.1, tol=1)
+    .col_pct_null(columns="age", p=0.3, tol=1)
     .interrogate()
 )
+
+null_rate.get_step_report(i=1)
 ```
 
-The check passes, and it would keep passing as long as the null rate stayed between 0.05 and 0.15.
-If we instead expected a rate of 0.2 with the same tolerance, using
-`col_pct_null(columns="age", p=0.2, tol=0.05)`, the check would fail, because 0.1 is below the lower
-end of the range at 0.15.
+The step report gives the number of nulls and rows, the actual and expected rates, and the range of
+null counts that the tolerance allows. A rate of 0.1 on ten rows means one null, so anything from
+zero to two nulls passes, and the column's one null is in the middle of the range. The second step
+expects a rate of 0.3, so it allows two to four nulls, and the column's single null fails it.
+
+A value below 1 is a proportion of the expected count, so `p=0.1, tol=0.5` allows half as many
+nulls again in either direction, a rate of 0.05 to 0.15. This is the reading that is easy to get
+wrong. A `tol=0.05` with `p=0.1` does not mean five percentage points either side. It means 5
+percent of the expected count, so on a table of 100 rows it allows 9.5 to 10.5 nulls, and only
+exactly ten pass. An allowance in percentage points is written as a count of rows instead (on 100
+rows, five points is `tol=5`), and a tuple such as `tol=(1, 3)` sets the two sides separately.
+When the expected rate should come from earlier runs rather than a fixed number, `pb.baseline()`
+and `pb.anomaly()` can take the place of `p=`, as described in @sec-quality-over-time.
 
 ### The structured missing rate with `col_pct_missing`
 
@@ -200,11 +301,41 @@ This one fails. There is one refusal and one don't-know, so the rate is 0.2, whi
 at a time lets you write rules like "no more than 15 percent of answers may be refusals", which is
 more specific than a single overall missing rate.
 
+### A breakdown by reason
+
+Before choosing limits like these, it helps to see how each column's missing values divide among
+the reasons. The `missing_vals_tbl()` function from @sec-inspecting-data normally shows where the
+nulls are. Given a `missing=` dictionary that maps column names to specs, it shows a breakdown by
+reason instead.
+
+```{python}
+pb.missing_vals_tbl(
+    survey,
+    missing={
+        "age": spec,
+        "score": spec,
+        "income_source": spec,
+        "income_amount": spec,
+        "occupation": text_spec,
+    },
+)
+```
+
+Each row is a column, with the count and share of complete values, then one column for each coded
+reason and a final column for plain nulls. A dash means the reason is not part of that column's
+spec, which is why `not_asked` has a dash for `occupation` and `blank` has dashes for the numeric
+columns. The table shows at a glance that `age` is missing for three different reasons plus a null,
+that half of the occupations are missing in one way or another, and that the income questions were
+skipped more often for the source than for the amount, which hints at the skip-pattern problem we
+find below. It also shows a limit of any breakdown: the undocumented `-95` in `score` is counted as
+complete, because nothing in the spec says otherwise. Finding values like that is the job of the
+checks in the next section.
+
 ## Validating the coding
 
-Knowing how much is missing is only half the job. The other half is checking that missing values are
-recorded correctly. The three methods in this section work row by row, so each produces one test
-unit per row and shows you exactly which records break the rules.
+Knowing how much is missing is only half the job. The other half is checking that missing values
+are recorded correctly. The three methods in this section work row by row, so each produces one
+test unit per row and shows you exactly which records break the rules.
 
 ### Requiring coded absence with `col_missing_coded`
 
@@ -223,7 +354,8 @@ skipped that step.
 
 Nine of the ten rows pass and one fails. The failing row is respondent 4, whose `age` is a plain
 null rather than one of the documented codes. Use this check when your rule is that every missing
-value must have a reason.
+value must have a reason. A blank string has a reason when the spec sets `blank_is_missing=True`,
+so the same check on `occupation` with `text_spec` passes the two blanks and fails only the null.
 
 ### Catching undocumented codes with `col_missing_only_coded`
 
@@ -310,29 +442,35 @@ single interrogation.
     .col_missing_consistent(
         columns=["income_source", "income_amount"], missing=spec, when_reason="not_asked"
     )
+    .col_pct_missing(columns="occupation", missing=text_spec, reason="blank", max_pct=0.1)
     .interrogate()
 )
 ```
 
 The overall missing rate for `age` is within the limit, but one age is a null that should have been
 coded, one score has an undocumented code, and one respondent's income answers break the skip
-pattern. Because these are separate steps, the report shows each problem on its own line instead of
-combining them into one count. The three row-level methods also accept the `segments=` argument, so
-you could run the same checks separately for each survey wave or region, as described in
-@sec-segmented-validation.
+pattern. The last step allows the interviewers to leave at most one occupation in ten blank, and
+they left two. Because these are separate steps, the report shows each problem on its own line
+instead of combining them into one count. The three row-level methods also accept the `segments=`
+argument, so you could run the same checks separately for each survey wave or region, as described
+in @sec-segmented-validation.
 
 ## Summary
 
 Coded missing values are missing values that carry a reason, stored as codes like `-99` for "not
 asked". Validating them starts with describing the codes in a `MissingSpec`, which names each code,
-can group codes into categories, and decides whether plain nulls count as missing. You can write
-one by hand or generate one with `MissingSpec.from_cdisc()`, `from_sas()`, or `from_spss()`.
-Passing the spec to a column check through `missing=` keeps the codes from being treated as bad
-values.
+can group codes into categories, and decides whether plain nulls and blank strings count as
+missing. The codes must have the column's type, so a text column's codes are strings. You can
+write a spec by hand, generate one with `MissingSpec.from_cdisc()`, `from_sas()`, or `from_spss()`,
+or read the declared codes from a file with `import_metadata()`. Passing the spec to a column check
+through `missing=` keeps the codes from being treated as bad values.
 
-The `col_pct_null()` method checks the plain null rate against an expected value, and
-`col_pct_missing()` checks the combined rate of codes and nulls, optionally for a single reason or
-category. The `col_missing_coded()` method requires every missing value to use a documented code,
+The `col_pct_null()` method checks the plain null rate against an expected value. Its `tol=` is a
+count of rows when it is a whole number and a proportion of the expected count when it is below 1,
+and the step report shows the range of null counts that it allows. The `col_pct_missing()` method
+checks the combined rate of codes and nulls, optionally for a single reason or category, and
+`missing_vals_tbl()` with a `missing=` dictionary breaks each column's missing values down by
+reason. The `col_missing_coded()` method requires every missing value to use a documented code,
 `col_missing_only_coded()` catches undocumented codes and invalid values, and
 `col_missing_consistent()` checks skip patterns across related columns. These methods come up again
 in the healthcare scenario of @sec-playbook-healthcare. The next chapter,
