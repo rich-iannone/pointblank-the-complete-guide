@@ -79,6 +79,15 @@ print(inferred)
 pb.preview(pb.generate_dataset(inferred, n=5, seed=23), n_head=5, n_tail=0)
 ```
 
+The synthetic rows look like `small_table` without being copies of its rows. Values within each
+column are drawn independently, so each row is a new combination. This makes a lookalike table
+useful for tests that need data that behaves like the real thing. Be careful when the source data is
+sensitive, though. Because a column with few distinct values becomes an `allowed` set, the lookalike
+reuses those exact values. In this example, every `b` value in the synthetic table is a real code
+from `small_table`. If a column holds names, account numbers, or other identifiers, check the
+inferred schema and replace those fields (for example, with a preset or a pattern) before generating
+data to share.
+
 
 ## Locale, configuration, and reproducibility
 
