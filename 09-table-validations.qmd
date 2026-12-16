@@ -83,6 +83,10 @@ typo = (
 typo.get_step_report(i=1)
 ```
 
+The report shows that the column has no position in the table, that the table has 11 columns, and
+that the closest name it does have is `session_id`. A close match like this one usually means a
+typo or a rename rather than a column that was dropped, which tells you where to look first.
+
 ### Matching names and types
 
 Usually you care about types as well as names, and sometimes about column order too. The
