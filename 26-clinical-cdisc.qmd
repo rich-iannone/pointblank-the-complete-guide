@@ -73,6 +73,9 @@ pb.validate_adam(adsl, dataset="ADSL").interrogate().all_passed()
 ```
 
 
+## Extending a generated plan
+
+
 ```{python}
 dm_badsex = dm.with_columns(
     pl.Series("SEX", ["M", "F", "F", "Z"]),
