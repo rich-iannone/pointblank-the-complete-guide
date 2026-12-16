@@ -66,6 +66,12 @@ tables and validators are stored in the server's memory under IDs, and the assis
 validation over several separate calls that refer to those IDs. This suits a conversation, where
 each turn is one action.
 
+The tools fall into a few groups. For managing data, `load_dataframe` reads a CSV, Excel, Parquet,
+or JSON file into the server under an ID, `list_loaded_dataframes` shows what is loaded,
+`list_available_backends` shows which DataFrame libraries (Polars or Pandas) are installed, and
+`delete_dataframe` removes a table. For analysis, `profile_dataframe` runs the same `DataScan`
+profile from @sec-inspecting-data on a loaded table, with optional sampling.
+
 
 ## A worked session
 
