@@ -289,6 +289,12 @@ nan_check
 nan_check.get_note(1, "eval_error", format="text")
 ```
 
+The note says the average is missing and names the two usual causes. That is the honest answer,
+because an average that is `NaN` is neither below 30 nor above it. If a `NaN` in this column is
+expected, a `col_vals_not_null()` step (which counts `NaN` as missing) tells you how many there
+are, and cleaning them out before validation makes the average computable again. A step with an
+evaluation error also counts against `all_passed()`, so a plan cannot pass on a check that never
+ran.
 
 ## Bringing it together
 
