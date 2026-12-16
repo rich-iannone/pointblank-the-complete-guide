@@ -766,6 +766,23 @@ in your measurements.
 
 ### Putting rows in order first
 
+
+```{python}
+import datetime as dt
+
+events = pl.DataFrame({
+    "event_id": [3, 1, 2, 4, 5],
+    "logged_at": [dt.datetime(2026, 3, 1, 9, m) for m in [2, 0, 1, 3, 4]],
+})
+
+(
+    pb.Validate(data=events)
+    .col_vals_increasing(columns="event_id")
+    .col_vals_increasing(columns="event_id", order_by="logged_at")
+    .interrogate()
+)
+```
+
 ## Selecting columns
 
 So far each step has checked a single named column, but often you want the same check on several
