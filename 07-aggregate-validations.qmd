@@ -284,6 +284,9 @@ nan_check = (
 nan_check
 ```
 
+The step has no pass or fail counts, and the explosion icon in the EVAL column marks it as one that
+could not be evaluated. The reason is kept as a note on the step, which appears in the report footer
+(hidden in this chapter) and can also be read directly.
 
 ```{python}
 nan_check.get_note(1, "eval_error", format="text")
