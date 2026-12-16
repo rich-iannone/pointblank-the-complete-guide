@@ -119,6 +119,9 @@ restored = pb.Contract.from_dict(contract.to_dict())
 print(restored.name, "with", len(restored.steps), "steps")
 ```
 
+The rebuilt contract has the same name and both steps, so a contract can be saved, shared, and
+rebuilt without losing anything. This is what lets the producer and the consumers of a dataset all
+refer to the same versioned contract.
 
 ## Importing and exporting other formats
 
