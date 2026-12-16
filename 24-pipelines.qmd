@@ -83,6 +83,11 @@ print("overall passed:", result.passed)
 print("output rows:", result.transform_output.height)
 ```
 
+Both contracts pass, so the run as a whole passes, and the five cleaned rows are available as
+`transform_output` for the next stage. The `source_passed`, `target_passed`, and `passed` properties
+give the result for each contract and overall. The `source_validation` and `target_validation`
+properties hold the full `Validate` objects, so you can use any of the reports from
+@sec-reports-extracts when you need more detail.
 
 ## Stopping at a bad boundary
 
