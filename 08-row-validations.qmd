@@ -121,6 +121,19 @@ values, which is worth asking the data provider about. Adding columns to the key
 watching the failure count drop is a good way to find the key that matches what your data model
 treats as a single record.
 
+
+```{python}
+import polars as pl
+
+keys = pl.DataFrame({"id": [1, None, None, 2]})
+
+(
+    pb.Validate(data=keys)
+    .rows_distinct()
+    .interrogate()
+)
+```
+
 ::: {.callout-note}
 ## Choosing the right key comes up again and again
 
