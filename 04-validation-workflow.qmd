@@ -704,6 +704,13 @@ combined = (
 combined.n_failed()
 ```
 
+The two recorded steps become steps 1 and 2 of the plan, the `rows_distinct()` call that follows
+becomes step 3, and all three report their two failing rows in one place. The same `core_checks`
+object can be added to any number of plans, and `add_steps()` can rename columns or override
+thresholds on the way in, which is what makes it useful for a team's shared library of checks.
+@sec-steps-and-standards develops this idea, and goes on to apply one set of steps to every
+matching table in a database.
+
 ::: {.callout-tip}
 ## Wrap setup in a function too
 
