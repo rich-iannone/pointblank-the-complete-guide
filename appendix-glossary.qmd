@@ -1,6 +1,360 @@
 # Appendix: Glossary {#sec-appendix-glossary}
 
 This glossary defines terms that appear throughout the book. Some are specific to Pointblank, and
-others are general data quality or domain terms. Each entry points to the chapter where the term is
-explained in more detail.
+others are general data quality, machine learning, or domain terms. Each entry points to the chapter
+where the term is explained in more detail.
 
+Ablation
+: An experiment that measures what a validation check does for a model. It trains the model without
+  the rows that fail the check and compares the result with a model trained on the full table and
+  with a control. Run with `pb.Ablation`. See @sec-data-ablation.
+
+Action
+: Something that happens automatically when a validation step reaches a threshold level, such as
+  printing a message, calling a function, or sending an alert. Set with `pb.Actions()`. See
+  @sec-thresholds-actions.
+
+Aggregate check
+: A check that reduces a whole column to one number, such as its sum, average, or standard
+  deviation, and compares that number with a value. An aggregate check has exactly one test unit.
+  See @sec-aggregate-validations.
+
+Anomaly check
+: A check whose expected value is the range of values that earlier runs of the plan have shown to
+  be normal, written with `pb.anomaly()`. See @sec-quality-over-time.
+
+Backend
+: The library or database that holds the data being validated, such as Polars, Pandas, DuckDB, or
+  PostgreSQL. The same validation methods work across backends. See @sec-data-sources.
+
+Baseline
+: An expected value taken from earlier runs of a plan, such as the last or the typical value that a
+  step measured, written with `pb.baseline()` (@sec-quality-over-time). In an ablation, the baseline
+  is the full table that the variants and controls are compared with (@sec-data-ablation).
+
+Brief
+: A short plain-language description attached to a validation step so that the report explains what
+  the step checks. Set with the `brief=` argument. See @sec-validation-workflow.
+
+Business key
+: A combination of real attributes that identifies a record, such as a session, an event type, and a
+  time together. Compare with a surrogate key, which is an ID a system assigns. See
+  @sec-playbook-marketing.
+
+CDISC
+: The Clinical Data Interchange Standards Consortium, which publishes the standards (including SDTM
+  and ADaM) that clinical trial data submitted to regulators must follow. See @sec-clinical-cdisc.
+
+Check collection
+: A YAML file of validation steps in the `pointblank/checks` config group, which Hydra adds to any
+  plan or contract that selects it. See @sec-yaml-workflows.
+
+Coded missing value
+: A value that stands for a missing answer and records why it is missing, such as `-99` for "not
+  asked". Described with a `MissingSpec`. See @sec-missing-data.
+
+Cohen's kappa
+: A measure of how far two sets of judgments agree beyond what chance alone would give, where 1 is
+  complete agreement and 0 is no better than chance. Reported by `calibrate_prompt()`. See
+  @sec-semantic-validation.
+
+Column selector
+: A function that picks columns by name pattern, such as `pb.starts_with()` or `pb.matches()`, so
+  that one validation step can cover several columns. See @sec-column-validations.
+
+Config group
+: In Hydra, a set of interchangeable YAML files from which a configuration selects one option, such
+  as a table or a preset of thresholds. See @sec-yaml-workflows.
+
+Contamination
+: Training text that contains the questions of a benchmark the model will be tested on, so that its
+  score on them no longer measures how it does on new questions. Checked with
+  `rows_not_contaminated()`. See @sec-text-and-rag.
+
+Contract
+: A validation plan written as data, together with information such as an owner and a version, so it
+  can be saved, shared, and applied wherever the data is handed over. Created with `pb.Contract`.
+  See @sec-data-contracts.
+
+Control
+: In an ablation, the full table with as many rows removed at random as a variant removes. The
+  difference between a variant and its control is the effect of the failing rows themselves, apart
+  from having fewer rows to learn from. See @sec-data-ablation.
+
+Controlled terminology
+: A standard list of allowed values for a coded field, such as the allowed codes for sex in a
+  clinical dataset. See @sec-clinical-cdisc and @sec-cdisc-conformance.
+
+Data card
+: A document that describes a dataset for the people who use it: what it contains, where it came
+  from, how good it is, and whom to ask about it. Written from a validation with `to_data_card()`.
+  See @sec-training-data.
+
+Data extract
+: The rows that failed a validation step, returned as a table by `get_data_extracts()`. Each
+  extract holds at most 500 rows unless `interrogate()` sets another `extract_limit=`. See
+  @sec-reports-extracts.
+
+Dimension
+: The aspect of data quality a validation step measures: completeness, validity, uniqueness,
+  consistency, timeliness, or volume. Used to calculate quality scores. See @sec-quality-scoring.
+
+Distinct-n
+: A measure of the variety of text. Distinct-1 is the number of distinct words divided by the number
+  of words, and distinct-2 is the same for pairs of words. Used by `check_synthetic()` on synthetic
+  text. See @sec-text-and-rag.
+
+Drift
+: A change in a column's values or distribution between two points in time, such as between the
+  data a model was trained on and the data it sees later. See @sec-inspecting-data and
+  @sec-playbook-ml-monitoring.
+
+Edit rule
+: A rule that checks whether a respondent's answers are consistent with each other, such as "no one
+  under 15 is married". Common in survey and official statistics data. See
+  @sec-playbook-public-sector.
+
+Evaluation error
+: What a report shows when a validation step could not run at all, for example because the column
+  it checks does not exist. This is different from a step that ran and found failures. See
+  @sec-table-validations.
+
+Fidelity
+: How closely synthetic data follows the distributions of the real data it imitates, measured one
+  column at a time. Checked by `check_synthetic()` along with diversity and copies. See
+  @sec-training-data.
+
+Final action
+: An action that runs once after every step in a plan has finished, whether or not anything failed.
+  Set with `pb.FinalActions()`. See @sec-thresholds-actions.
+
+Freshness
+: Whether the newest data in a table is recent enough. Checked with `data_freshness()`. See
+  @sec-table-validations.
+
+Gopher rules
+: Simple rules of text quality, on the number and length of words, symbols, bullets, common words,
+  and repeated lines, that DeepMind used to filter web pages for the training data of its Gopher
+  model. Applied with `col_vals_text_quality()`. See @sec-text-and-rag.
+
+Health score
+: A single number from 0 to 100 summarizing a validation, calculated as the percentage of all test
+  units that passed, with any dimension weights set in `pb.config()` applied. Returned by
+  `get_health_score()`. See @sec-quality-scoring.
+
+Holdout
+: Rows set aside from training and used only to measure a model, so that every model is judged on
+  the same data. See @sec-training-data and @sec-data-ablation.
+
+Hydra
+: A configuration library, widely used in machine learning projects, that builds a configuration
+  from reusable parts. Pointblank uses it to compose plans, contracts, and ablations from config
+  groups. See @sec-yaml-workflows.
+
+Interpolation
+: A placeholder in a configuration, such as `${vars.ids}`, that Hydra fills in when it composes the
+  configuration. See @sec-yaml-workflows.
+
+Interrogation
+: Running a validation plan against its data, which happens when you call `interrogate()`. Until
+  then, a plan is only a description of the checks. See @sec-validation-workflow.
+
+Jaccard similarity
+: The share of their n-grams that two texts have in common, close to 1 for texts that are nearly
+  the same and close to 0 for texts that share only a phrase or two. Used by `rows_near_distinct()`
+  to find near duplicates. See @sec-text-and-rag.
+
+Judge
+: A language model that gives a verdict on each row in a semantic check. A list of models in
+  `model=` makes several judges, whose verdicts `aggregate=` combines. See @sec-semantic-validation.
+
+Kolmogorov-Smirnov statistic
+: A measure of the largest gap between the distributions of a numeric column in two datasets, from
+  0 for the same distribution to 1. Reported along with the PSI when profiles or splits are
+  compared. See @sec-inspecting-data and @sec-training-data.
+
+Leak
+: A row of a test or validation split that is also in the training split, so that the model is
+  judged on data it has seen and looks better than it is. Found with `check_splits()`. See
+  @sec-training-data.
+
+MinHash
+: A technique that sums up each text in a short signature of hash values, from which the similarity
+  of two texts can be estimated without comparing every pair. Used to find near duplicates in large
+  collections of text. See @sec-text-and-rag.
+
+Multiset
+: A collection in which the same item can appear more than once. Comparing two tables as multisets,
+  with `keys="*"`, ignores row order and counts repeated rows. See @sec-comparing-tables.
+
+N-gram
+: A run of n consecutive words in a text. Texts are compared by their n-grams to find near
+  duplicates, copies, and contamination. See @sec-text-and-rag.
+
+Not applicable
+: The status of a step, rule, or standard that could not be checked because the data lacks what it
+  concerns, such as a column that a selector does not match or a domain that a submission does not
+  have. It is counted apart from passes and failures. See @sec-steps-and-standards and
+  @sec-cdisc-conformance.
+
+Orphan
+: A record that refers to something that does not exist in another table, such as an order for a
+  customer ID that is not in the customer table. See @sec-advanced-validation and
+  @sec-cdisc-conformance.
+
+Perplexity
+: A measure of how surprising a text is to a language model, low for fluent text and high for
+  garbled text or text in an unexpected language. See @sec-text-and-rag.
+
+Personal information (PII)
+: Details that identify a person, such as an email address or a phone number. PII is short for
+  personally identifiable information. Checked with `col_vals_no_pii()`. See @sec-text-and-rag.
+
+Pipeline
+: A source contract and a target contract combined around a transformation, so that data is checked
+  before and after the transformation runs. Created with `pb.Pipeline`. See @sec-pipelines.
+
+Population stability index (PSI)
+: A measure of how much a column's distribution has changed between two datasets. Values below 0.1
+  usually count as stable, and values above about 0.25 as a significant change. See
+  @sec-inspecting-data and @sec-playbook-ml-monitoring.
+
+Query pushdown
+: Sending a check to a database as SQL so that the database does the work and returns only counts,
+  rather than copying the table into memory. See @sec-data-sources.
+
+Reconciliation
+: Checking that a total calculated from the data matches a figure from another source, such as a
+  ledger. Done with `col_sum_eq()` for a single figure, or with `tbl_reconcile()` between a source
+  and a target table. See @sec-aggregate-validations and @sec-comparing-tables.
+
+Referential integrity
+: The requirement that every key in one table exists in the table it refers to. Checked with
+  `col_vals_in_table()`. See @sec-advanced-validation.
+
+Reranker
+: A model that scores how well a document answers a query, used to order the passages that a search
+  returns. See @sec-text-and-rag.
+
+Results file
+: A JSON file holding the results of one validation run, with its metadata and the values its steps
+  measured but none of the data. Written with `pb.write_results()` and read with
+  `pb.read_results()`. See @sec-quality-over-time.
+
+Retrieval-augmented generation (RAG)
+: A way of answering questions in which a system retrieves the passages of a corpus that bear on a
+  question and a language model writes the answer from them. The `pb.rag` module checks its corpus
+  and its evaluation set. See @sec-text-and-rag.
+
+Row score
+: The share of its checks that a row passed, given by `get_row_flags()` along with a flag for each
+  step the row failed. Used to weight rows when training a model. See @sec-reports-extracts and
+  @sec-training-data.
+
+Row status
+: In a comparison of two tables, the outcome for each row. A row matches, has changed, is missing
+  (only in the source), is extra (only in the target), or has a duplicate key. See
+  @sec-comparing-tables.
+
+Schema
+: A description of a table's columns and their types, created with `pb.Schema`. A schema can be
+  checked against a table with `col_schema_match()`, and a schema built from field definitions can
+  be used to generate test data. See @sec-table-validations and @sec-test-data-generation.
+
+Scorer
+: A function that gives each row a score, from a model or a statistic, for `col_vals_scored()` to
+  check against bounds. The `pb.scorers` module adapts common models. See @sec-text-and-rag.
+
+Seed
+: A number that fixes a random process, so that generating data or training a model with the same
+  seed gives the same result (@sec-test-data-generation and @sec-data-ablation). For synthetic
+  data, the seed is also the real data that a generator learns from (@sec-training-data).
+
+Segment
+: One group of rows, defined by the values of a column, that a validation step checks separately
+  when you use the `segments=` argument. See @sec-segmented-validation.
+
+Severity level
+: One of the three threshold levels a step can reach: warning, error, or critical. See
+  @sec-thresholds-actions.
+
+Shapley value
+: A way, borrowed from game theory, of dividing a combined effect among its contributors by
+  averaging each one's contribution over the orders in which they could be added. In an ablation,
+  `shapley()` divides the effect of removing the rows of every check among the checks. See
+  @sec-data-ablation.
+
+Short-circuit
+: A pipeline stopping before its transformation runs because the source data failed its contract.
+  On by default. See @sec-pipelines.
+
+Standard
+: A set of steps for every table of a kind, together with governance metadata and a table selector
+  that says which tables it covers. Created with `pb.Standard`. Compare with a contract, which
+  describes one particular table. See @sec-steps-and-standards.
+
+Step
+: A single check in a validation plan, added by calling one validation method. Steps are numbered
+  in the order they were added. See @sec-validation-workflow.
+
+Step key
+: A hash of what a step checks, such as its method, columns, values, and preprocessing, used to
+  match the same step across runs even when its number changes. See @sec-quality-over-time.
+
+Steps collection
+: A group of validation steps recorded without a table, so that they can be added to many plans.
+  Created with `pb.Steps` and added to a plan with `add_steps()`. See @sec-steps-and-standards.
+
+Sundering
+: Splitting a table into the rows that passed and the rows that failed the column value checks.
+  Done with `get_sundered_data()`. See @sec-reports-extracts.
+
+Synthetic data
+: Data made by a generator to stand in for real data, whether from a description of its columns or
+  from a real table that it imitates. See @sec-test-data-generation and @sec-training-data.
+
+Table selector
+: A function that picks tables by name or by schema, such as `pb.tbl_starts_with()` or
+  `pb.in_schema()`, so that a standard can cover every matching table. See
+  @sec-steps-and-standards.
+
+Test unit
+: The smallest thing a validation step can pass or fail on. For a column value check, each row is
+  one test unit. For an aggregate or table check, the whole step is one test unit. See
+  @sec-validation-workflow.
+
+Threshold
+: The failure rate or count at which a validation step reaches a severity level. Set with
+  `pb.Thresholds()`, as a proportion (such as `0.05`) or a count (such as `5`). See
+  @sec-thresholds-actions.
+
+Tokenizer
+: The part of a language model that splits text into tokens, the units that the model reads. The
+  number of tokens in a text depends on the tokenizer. See @sec-text-and-rag.
+
+Tolerance
+: How far a value can be from its target and still pass, set with the `tol=` argument on aggregate
+  and row count checks. A `tol` below 1 is a proportion of the target, and a `tol` of 1 or more is
+  an absolute amount. See @sec-aggregate-validations. In a comparison of tables, the `tolerance=`
+  argument sets how far numeric and time values may differ (@sec-comparing-tables).
+
+Train-serve skew
+: A difference between the data a machine learning model was trained on and the data it receives in
+  production. See @sec-playbook-ml-monitoring.
+
+Trend threshold
+: A way for a step to reach a severity level when its failure rate rises above its usual rate in
+  earlier runs, set with `pb.trend()` in the `trend=` argument of `Thresholds`. See
+  @sec-quality-over-time.
+
+Validation plan
+: The full set of steps, thresholds, actions, and metadata defined on a `Validate` object. See
+  @sec-validation-workflow.
+
+Variant
+: In an ablation, the full table with the rows that failed some of the checks removed. See
+  @sec-data-ablation.
+
+Verdict
+: In an ablation, the judgment that removing a variant's rows helps the model, hurts it, or is
+  inconclusive, based on a paired test across repeated evaluations. See @sec-data-ablation.
