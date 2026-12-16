@@ -217,6 +217,26 @@ exact.get_step_report(i=1)
 
 ## Comparing with another column or a reference table
 
+
+```{python}
+import datetime as dt
+import polars as pl
+
+cutoff = dt.datetime(2015, 1, 11, tzinfo=dt.timezone.utc)
+earlier = game_revenue.filter(pl.col("session_start") < cutoff)
+latest = game_revenue.filter(pl.col("session_start") >= cutoff)
+
+drift_check = (
+    pb.Validate(data=latest, reference=earlier, label="Latest load against earlier load")
+    .col_avg_eq(columns="session_duration", tol=0.1)
+    .col_sd_eq(columns="item_revenue", tol=0.25)
+    .col_sum_eq(columns="item_revenue", tol=0.1)
+    .interrogate()
+)
+
+drift_check
+```
+
 ## How aggregate checks behave
 
 Aggregate checks behave differently from the per-row checks of the previous chapter in a couple of
