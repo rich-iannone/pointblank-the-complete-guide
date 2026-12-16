@@ -67,6 +67,10 @@ except AssertionError as e:
     print(e)
 ```
 
+The message names the step and says it couldn't be evaluated, which is different from saying that
+the data failed. That distinction matters for a one-line check, because a check that passed on a
+column that doesn't exist would give you confidence you haven't earned.
+
 ## Guarding a join
 
 The single most valuable inline check guards a join, because joins are where hard-to-spot errors
