@@ -88,6 +88,12 @@ place = pb.Schema(name=pb.string_field(preset="name"), city=pb.string_field(pres
 pb.preview(pb.generate_dataset(place, n=4, seed=1, country=["US", "DE", "JP"]), n_head=4, n_tail=0)
 ```
 
+Each row's name and city come from the same country. Here the first row is Japanese (Masashi
+Yanagisawa in Kobe), the third is German (Eva Zimmermann in Leipzig), and the other two are from the
+United States. The `output=` argument chooses the type of the result, which can be `"polars"` (the
+default), `"pandas"`, or `"dict"`. The `GeneratorConfig` class holds these same settings plus some
+finer controls for advanced use.
+
 
 ## Summary
 
