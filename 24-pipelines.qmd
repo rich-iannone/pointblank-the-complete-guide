@@ -62,6 +62,18 @@ print("transform ran:", result.transform_output is not None)
 ```
 
 
+```{python}
+#| warning: false
+lenient = pb.Pipeline(source=source, target=target, short_circuit=False)
+
+result = lenient.run(data=raw_orders(with_duplicate=True), transform=to_clean)
+
+print("source passed:", result.source_passed)
+print("target passed:", result.target_passed)
+print("transform ran:", result.transform_output is not None)
+```
+
+
 ## Catching a bad output
 
 
