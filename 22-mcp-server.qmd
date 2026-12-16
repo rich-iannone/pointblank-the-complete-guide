@@ -91,6 +91,24 @@ price with a value of 0. Calling `interrogate_validator` runs them and returns t
 and Python code. If anything failed, `get_validation_step_output` saves those rows so you can look at
 them.
 
+Because the result includes the Python code that reproduces the validation, you can see exactly what
+the assistant did and rerun it yourself.
+
+Each call names the ID it works on, rather than chaining from a returned object. Here is what the
+first of the two `add_validation_step` calls looks like. The `validator_id` connects it to the
+validator created earlier.
+
+```json
+{
+  "tool": "add_validation_step",
+  "arguments": {
+    "validator_id": "sales_validator",
+    "validation_type": "col_vals_not_null",
+    "params": {"columns": "customer_id"}
+  }
+}
+```
+
 
 ## Prompts and templates
 
