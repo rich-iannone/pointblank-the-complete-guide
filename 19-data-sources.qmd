@@ -148,6 +148,15 @@ only the counts. This is called query pushdown, and it is what makes database va
 for large tables. A billion-row table can be checked by returning a few numbers, and the database's
 own query engine does the work.
 
+::: {.callout-note}
+## What crosses the wire
+When you validate a database table, Pointblank sends each check to the database as a SQL query, and
+what comes back is a small result: the counts of passing and failing test units for each step. The
+rows themselves stay in the database. That is why a check on a very large warehouse table can finish
+quickly without using much memory on your machine. One consequence is that failing-row extracts are
+not currently collected for database tables, so `get_data_extracts()` returns `None` for their
+steps. To look at failing rows, query the table directly or validate a local sample.
+:::
 
 When the data is in a database file or server, you can connect to it with `connect_to_table()`,
 which takes a connection string and returns a table you can validate. The built-in dataset is also
