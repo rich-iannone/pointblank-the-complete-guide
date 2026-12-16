@@ -49,6 +49,8 @@ extra too.
 #| eval: false
 pip install "pointblank[generate]"  # language-model features
 pip install "pointblank[mcp]"       # the MCP server
+pip install "pointblank[ml]"        # scikit-learn evaluator for data ablation
+pip install "pointblank[hydra]"     # Hydra composition of YAML configs
 ```
 
 Extras can be combined in one install, as in `pip install "pointblank[pl,duckdb,generate]"`, and
