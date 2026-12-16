@@ -28,6 +28,9 @@ print("DM required variables:", pb.get_sdtm_domain("DM").required_variables)
 ```
 
 
+## Validating an SDTM domain
+
+
 ```{python}
 dm = pl.DataFrame({
     "STUDYID": ["S1"] * 4,
