@@ -107,6 +107,16 @@ watch for: in this situation `result.target_passed` reports `True`, even though 
 was never checked (`result.target_validation` is `None`). So when a run might short-circuit, rely on
 `result.passed` rather than `target_passed`.
 
+A contract's `on_violation` field from @sec-data-contracts decides how a failure is reported. It can
+be `"warn"`, `"raise"`, or `"log"`. Both contracts here use the default, `"warn"`, so the failure
+above also issued a Python warning saying that contract `raw_orders` was violated. (We hide those
+warnings in the book's output with `#| warning: false`.) With `"log"`, the message goes to Python's
+logging system instead. Be aware that `run()` does not let a `"raise"` setting stop your program. It
+catches the error and simply short-circuits (or, for the target contract, carries on). The error
+does come through when you check one contract with the pipeline's `validate_source()` or
+`validate_target()` methods, which raise a `RuntimeError`. After `run()`, check `result.passed` and
+raise an error yourself if you want the program to stop.
+
 
 ```{python}
 #| warning: false
