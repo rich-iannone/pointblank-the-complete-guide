@@ -70,6 +70,11 @@ print("missing required:", structure_bad["missing_required"])
 
 ## Validating an ADaM dataset
 
+The `validate_adam()` function does the same for analysis datasets, taking a dataset and an ADaM
+dataset name. As well as checking required variables, it adds checks specific to analysis data.
+Population flags must be `Y` or `N`. For BDS datasets, it checks the parameter variables (`PARAMCD`,
+`PARAM`, and `AVAL`). And if the traceability variables `SRCDOM`, `SRCVAR`, and `SRCSEQ` are
+present, it checks that they are filled in. Here is a small subject-level dataset.
 
 ```{python}
 adsl = pl.DataFrame({
