@@ -143,6 +143,26 @@ pb.import_contract(path, format="json_schema").to_validate(data=orders).interrog
 ```
 
 
+```{python}
+partial_doc = {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+        "order_id": {"type": "string", "pattern": "^A[0-9]+$"},
+        "amount_cents": {"type": "integer", "minimum": 0, "maximum": 100000},
+        "email": {"type": "string", "format": "email"},
+        "created": {"type": "string", "format": "date-time"},
+    },
+    "required": ["order_id"],
+}
+partial_path = os.path.join(tempfile.gettempdir(), "partial.schema.json")
+open(partial_path, "w").write(json.dumps(partial_doc))
+
+print(pb.import_contract(partial_path, format="json_schema").summary())
+os.remove(partial_path)
+```
+
+
 ## Governance metadata
 
 
