@@ -329,6 +329,11 @@ tuple sets the two sides separately. The `col_avg_*` methods check the mean, mos
 built from two checks, and the `col_sd_*` methods check the standard deviation, where an upper limit
 catches unusual spread and a lower limit catches a column that has become constant.
 
+The step report of an aggregate step shows the computed value, the target, the tolerance, and the
+difference, which is the figure to look at before touching `tol=`. A target can be a fixed number,
+the same aggregate of another column through `pb.col()`, or the same column in a reference table
+given to `Validate(reference=)`, which is a natural way to compare a new load with the last good
+one, as long as sums are compared only between tables that cover the same thing.
 
 Because each aggregate step has one test unit, it passes or fails as a whole, and thresholds act as
 a simple switch. The aggregate methods do not take `na_pass=`, `pre=`, or `segments=`. The next
