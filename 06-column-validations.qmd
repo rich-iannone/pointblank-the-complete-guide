@@ -892,8 +892,10 @@ recognize coded missing values, such as a `-99` that means "not asked", which @s
 covers. The `segments=` argument splits one check into a separate result for each group, so you can
 see whether failures are concentrated in a particular region or cohort, which is the topic of
 @sec-segmented-validation. When a rule involves several columns or needs custom logic, the `pre=`
-argument, the `col_vals_expr()` method, and the `conjointly()` and `specially()` methods give you
-more flexibility, and @sec-advanced-validation covers them.
+argument, the `col_vals_expr()` and `col_vals_sql()` methods, and the `conjointly()` and
+`specially()` methods give you more flexibility, and @sec-advanced-validation covers them. That
+chapter also shows `pb.where()`, which limits any of the checks in this chapter to the rows that
+meet a condition.
 
 ## Bringing it together
 
