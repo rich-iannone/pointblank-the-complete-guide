@@ -356,6 +356,22 @@ stale_check.get_step_report(i=1)
 ```
 
 
+```{python}
+ahead = pl.DataFrame({
+    "updated_at": [reference + dt.timedelta(minutes=3), reference - dt.timedelta(hours=9)],
+})
+
+(
+    pb.Validate(data=ahead)
+    .data_freshness(column="updated_at", max_age="24 hours", reference_time=reference)
+    .data_freshness(
+        column="updated_at", max_age="24 hours", reference_time=reference, allow_future="5m"
+    )
+    .interrogate()
+)
+```
+
+
 ## Table comparison
 
 Sometimes the question is whether a table matches another table exactly. The `tbl_match()` method
