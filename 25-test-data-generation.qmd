@@ -75,6 +75,11 @@ print(inferred)
 ```
 
 
+```{python}
+pb.preview(pb.generate_dataset(inferred, n=5, seed=23), n_head=5, n_tail=0)
+```
+
+
 ## Locale, configuration, and reproducibility
 
 
