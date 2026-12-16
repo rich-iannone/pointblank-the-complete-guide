@@ -167,6 +167,12 @@ Let's run the imported schema against the orders table.
 pb.import_contract(path, format="json_schema").to_validate(data=orders).interrogate().all_passed()
 ```
 
+Everything passes. The resulting plan has a schema check, a not-null check for each of the three
+required columns, a `col_vals_ge` check for the minimum amount, and a `col_vals_in_set` check for
+the currency codes, and the orders table meets all of them. (The imported plan has no uniqueness
+rule, since JSON Schema does not express one, so the duplicate `A3` goes unnoticed here.) Coverage
+is not always 100 percent, because some constraints in other formats have no Pointblank equivalent.
+The summary tells you when this happens. Here is a schema that includes a `date-time` format.
 
 ```{python}
 partial_doc = {
