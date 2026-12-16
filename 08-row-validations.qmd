@@ -210,6 +210,22 @@ with nulls are added to the table later.
 
 ### Treating blank strings as missing
 
+
+```{python}
+signups = pl.DataFrame({
+    "email": ["ann@example.com", "bo@example.com", "", "cy@example.com"],
+    "name": ["Ann", "  ", "Cy", "Dee"],
+    "referrer": [None, "ads", None, "  "],
+})
+
+(
+    pb.Validate(data=signups)
+    .rows_complete(columns_subset=["email", "name"])
+    .rows_complete(columns_subset=["email", "name"], blank_is_null=True)
+    .interrogate()
+)
+```
+
 ## Combining distinctness and completeness
 
 The two checks work well together. With both in one plan, you can say that every record has its
