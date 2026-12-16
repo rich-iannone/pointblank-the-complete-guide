@@ -123,6 +123,14 @@ written as a fraction of the target, and a proportional tolerance has no effect 
 0.
 :::
 
+The two sides of the tolerance can also be set separately with a tuple of `(lower, upper)`, each
+read in the same way. A ledger total that may come in a little under the books but never over them
+is `tol=(0.01, 0)`, which allows 1 percent below the target and nothing above it. For the one-sided
+comparisons only one side matters: the tolerance lowers the bar for `col_sum_gt()` and
+`col_sum_ge()` and raises the ceiling for `col_sum_lt()` and `col_sum_le()`. The same rules apply to
+the average and standard deviation methods that follow, and every one of these methods also accepts
+a Python `Decimal` as the `value=`, which suits totals kept in a decimal column.
+
 ## Checking an average
 
 The `col_avg_*` methods work the same way for a column's mean, again with one method per operator.
