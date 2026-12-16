@@ -278,7 +278,7 @@ command-line interfaces that integrate with CI/CD pipelines.
 
 ## The road ahead
 
-The book is organized into nine parts that build your expertise progressively. Part I,
+The book is organized into ten parts that build your expertise progressively. Part I,
 "Foundations", establishes the groundwork: covering these core concepts, how to install the
 library, how to inspect and profile data, and the anatomy of the validation workflow. Part II,
 "Building Validation Plans", surveys the validation methods themselves: column values, column
