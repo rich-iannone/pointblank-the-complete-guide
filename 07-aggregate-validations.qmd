@@ -285,6 +285,11 @@ nan_check
 ```
 
 
+```{python}
+nan_check.get_note(1, "eval_error", format="text")
+```
+
+
 ## Bringing it together
 
 A few aggregate checks together make a quick summary of a table's overall condition. The plan below
