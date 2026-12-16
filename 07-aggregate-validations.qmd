@@ -180,6 +180,16 @@ The validation report says whether an aggregate step passed, but not what the ag
 When a reconciliation fails, the first thing you want to know is by how much, and the step report
 answers that. We can ask for it on the exact comparison from earlier, the one that failed.
 
+```{python}
+exact = (
+    pb.Validate(data=game_revenue)
+    .col_sum_eq(columns="item_revenue", value=8687.12)
+    .interrogate()
+)
+
+exact.get_step_report(i=1)
+```
+
 ## How aggregate checks behave
 
 Aggregate checks behave differently from the per-row checks of the previous chapter in a couple of
