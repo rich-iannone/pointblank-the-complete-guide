@@ -388,10 +388,9 @@ current.
 ## Table comparison
 
 Sometimes the question is whether a table matches another table exactly. The `tbl_match()` method
-compares a table against a reference in stages, each stricter than the last. It checks the column
-count, then the row count, then the schema, and finally the values cell by cell, and it fails at the
-first stage where the tables differ. The whole comparison produces a single test unit. Two identical
-tables pass.
+compares a table against an expected one, checking the schema and then the values row by row.
+Each row is a test unit, and a row passes only if it appears in both tables with the same values.
+Two identical tables pass.
 
 ```{python}
 expected = pl.DataFrame({"id": [1, 2, 3], "value": [10, 20, 30]})
