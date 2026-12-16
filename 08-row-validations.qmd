@@ -292,7 +292,8 @@ The `rows_distinct()` method checks uniqueness, either across entire rows or, mo
 a `columns_subset=` that defines the key. Every copy of a duplicated row counts as a failure, so the
 failure count shows the full extent of the problem. Choosing the key is the main decision. Adding
 columns one at a time and watching the failure count fall helps separate expected repetition from
-real duplicates.
+real duplicates. A key can be given with column selectors, and rows whose keys are both null count
+as duplicates.
 
 The `rows_complete()` method checks that values are present, either in every column or in a
 `columns_subset=` that lists the required fields. Used together, the two checks state that records
