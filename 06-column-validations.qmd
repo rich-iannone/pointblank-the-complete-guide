@@ -789,6 +789,13 @@ events = pl.DataFrame({
 )
 ```
 
+The first step, which uses the order the rows arrived in, fails the `1` that follows the `3`. The
+second step sorts by `logged_at` first and passes all five rows. The results are still reported
+against the table's own rows, so a failing row in an extract is the same row you would find in the
+data. For a database table, an Ibis table, or a PySpark DataFrame, `order_by=` is not optional:
+those tables have no inherent row order, and a sequence step without it reports an evaluation error
+that tells you to add one.
+
 ## Selecting columns
 
 So far each step has checked a single named column, but often you want the same check on several
