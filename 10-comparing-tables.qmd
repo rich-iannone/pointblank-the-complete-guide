@@ -1,0 +1,624 @@
+# Comparing and Reconciling Tables {#sec-comparing-tables}
+
+```{python}
+#| include: false
+import pointblank as pb
+import polars as pl
+pb.config(report_incl_header=False, report_incl_footer=False)
+```
+
+Some of the most important checks involve two tables rather than one. A table is migrated from one
+database to another, and the copy should hold the same data as the original. A pipeline is
+rewritten, and the new version should produce the same output as the old one. A data provider
+sends a new extract, and you want to know what changed since the last one. A warehouse table is
+loaded from a source system, and its totals should agree with the source's. In each case, row
+counts and spot checks can tell you that something changed, but not what.
+
+There are really three questions here. Are the two tables the same? If not, how do they differ?
+And when the tables do not have the same rows, do they still add up to the same totals? The
+`pb.compare()` function and the `tbl_match()` validation step answer the first two questions, and
+they share one comparison engine, so everything you learn about one applies to the other. The
+`tbl_reconcile()` step answers the third. This chapter covers all three, starting with small tables
+that show how a comparison works and moving on to a migration of a 50,000-row table that went wrong
+in a few ways.
+
+Throughout the chapter, the two tables have fixed roles. The *source* is the reference, the table
+that holds the expected data. The *target* is the table being checked against it. The order
+matters, because a row that is in the source but not in the target is reported as missing, and a
+row that is in the target but not in the source is reported as extra.
+
+## A first comparison
+
+The `pb.compare()` function takes a source table and a target table and lines up their rows. Most
+of its other arguments decide how the rows are lined up and what counts as a difference, and we
+will come to them through the chapter.
+
+```{.python filename="Function signature"}
+compare(
+    source,
+    target,
+    keys=None,
+    columns=None,
+    column_map=None,
+    tolerance=None,
+    normalize=None,
+    null_equal=True,
+    schema="strict",
+    dup_keys="flag",
+    order_by=None,
+    partitions=None,
+    source_name=None,
+    target_name=None
+)
+```
+
+Here are two versions of a small table of customer accounts. Between the two versions, one account
+was closed, one was opened, one customer moved to a bigger plan, and one had their fee lowered.
+
+```{python}
+accounts_v1 = pl.DataFrame({
+    "account_id": [1001, 1002, 1003, 1004, 1005],
+    "owner": ["Ana Ruiz", "Ben Okafor", "Chen Wei", "Dara Byrne", "Eli Stone"],
+    "plan": ["basic", "pro", "pro", "basic", "team"],
+    "monthly_fee": [9.0, 29.0, 29.0, 9.0, 99.0],
+})
+
+accounts_v2 = pl.DataFrame({
+    "account_id": [1001, 1002, 1004, 1005, 1006],
+    "owner": ["Ana Ruiz", "Ben Okafor", "Dara Byrne", "Eli Stone", "Fay Moreau"],
+    "plan": ["basic", "team", "basic", "team", "pro"],
+    "monthly_fee": [9.0, 99.0, 9.0, 89.0, 29.0],
+})
+```
+
+Every account has a unique `account_id`, so we use it as the key that lines up the rows. Naming the
+two tables with `source_name=` and `target_name=` makes the report easier to read.
+
+```{python}
+accounts_diff = pb.compare(
+    accounts_v1,
+    accounts_v2,
+    keys="account_id",
+    source_name="accounts_v1",
+    target_name="accounts_v2",
+)
+
+accounts_diff
+```
+
+A comparison displays as a report. The header gives the verdict (the tables are different) and the
+count behind it: four of six rows fail. There are six rows to compare even though each table has
+five, because the comparison covers every key found in either table. Two accounts match, two
+changed, one is missing from the target, and one is extra. Below the header, the column mismatches
+show that `monthly_fee` differs in two of the four accounts found in both tables and `plan` in one.
+The changed rows show only the values that differ, with the difference for numbers, so account
+1002's fee went up by 70 when it moved from the pro plan to the team plan, and account 1005's fee
+went down by 10. The closed account 1003 appears as missing, shown as it was in the source, and the
+new account 1006 appears as extra, shown as it is in the target.
+
+Every aligned row gets exactly one of five statuses. A row *matches* when it is in both tables with
+all compared values equal. It has *changed* when it is in both tables but at least one value
+differs. It is *missing* when it is only in the source, and *extra* when it is only in the target.
+The fifth status, *duplicate key*, is for rows whose key appears more than once, which we come to
+shortly. A row passes only when it matches, so the four failures here are the two changed rows, the
+missing row, and the extra row.
+
+## How rows are lined up
+
+Before anything can be compared, each row of the source has to be paired with a row of the target.
+How that pairing is done decides what the comparison can tell you, and `compare()` has three ways
+of doing it.
+
+### By key
+
+Naming one or more columns in `keys=` pairs the rows that have the same key values, which is what
+we did above. Row order does not matter, and a row that was added or removed affects only that row.
+This is the most informative mode and the one to use whenever the data has an identifier. A key can
+have several columns, such as `keys=["store_id", "date"]` for a table of daily store totals. Key
+names refer to the source table, so if the target names a key column differently, `column_map=`
+pairs the two names (more on that below).
+
+### By position
+
+Without `keys=`, the first row of the source is compared with the first row of the target, the
+second with the second, and so on. This suits outputs that are supposed to be identical row for
+row, such as a sorted report produced by a deterministic job. It is the wrong choice for our two
+account tables, as comparing them by position shows.
+
+```{python}
+pb.compare(accounts_v1, accounts_v2).status_counts
+```
+
+Only one row matches and four have changed. Removing account 1003 from the middle of the table
+shifted every later row up by one, so the old account 1003 is compared with the new 1004, 1004
+with 1005, and 1005 with 1006. Every row from the third on looks different, on top of the real
+change to account 1002. With the key, the same edit shows up as what it is, one missing account.
+Database tables have no inherent row order, so to compare them by position you also give
+`order_by=` the columns to sort by. Without a sort, the rows are compared in whatever order the
+database returns them, which can change from one query to the next.
+
+### As multisets
+
+Some tables have no key at all, such as a log of sensor readings where the same reading can appear
+twice. For these, `keys="*"` compares the tables as multisets of whole rows. Order is ignored, and a
+row in one table is matched with an identical row in the other, with repeated copies counted.
+
+```{python}
+log_a = pl.DataFrame({"sensor": ["s1", "s1", "s2", "s3"], "reading": [20.5, 20.5, 18.0, 22.1]})
+log_b = pl.DataFrame({"sensor": ["s2", "s1", "s3", "s3"], "reading": [18.0, 20.5, 22.1, 22.1]})
+
+readings_diff = pb.compare(log_a, log_b, keys="*")
+
+readings_diff.rows("missing")
+```
+
+The `rows()` method returns the rows with a given status, and here the missing row is the reading
+of 20.5 from sensor `s1`, which appears twice in the first log and once in the second. The two
+`n_` columns give the number of copies on each side. Asking for the extra rows instead would show
+the opposite case, a reading from `s3` that appears once in the first log and twice in the second.
+In multiset mode, a row is either present in the other table or not, so no row can be reported as
+changed.
+
+### Keys that cannot be matched
+
+Two kinds of key cannot be paired with anything. A row with a null in a key column has no value to
+match on, so it counts as missing if it is in the source and extra if it is in the target, even
+when both tables have the same row. A key that appears more than once in either table is
+ambiguous, because there is no way to say which copy should be paired with which, so those rows
+get the duplicate key status. Here is a target table in which one key was loaded twice.
+
+```{python}
+expected = pl.DataFrame({"id": [1, 2, 3], "value": [10, 20, 30]})
+loaded = pl.DataFrame({"id": [1, 2, 2, 3], "value": [10, 20, 21, 30]})
+
+dup_diff = pb.compare(expected, loaded, keys="id")
+
+dup_diff.status_counts
+```
+
+Rows 1 and 3 match, and the two copies of key 2 count as two duplicate-key failures. The rows are
+flagged but not compared, and `dup_diff.rows("dup_key")` lists each duplicated key with the number
+of times it occurs in each table. Setting `dup_keys="compare"` adds a pairwise comparison of the
+duplicated rows to the report, showing which columns differ between the copies. Either way, a
+duplicated key is a problem to fix before the comparison can say much, and the `rows_distinct()`
+check of @sec-row-validations run on the key of both tables finds it first.
+
+## Working with a comparison in code
+
+A report is for reading. In a test, a deployment script, or a notebook that goes on to fix what the
+comparison found, the same results are available as values. A comparison is true only when the
+tables match, so it can be used directly as a condition.
+
+```{python}
+if accounts_diff:
+    print("The new accounts table matches the old one.")
+else:
+    print(f"{accounts_diff.n_failed} of {accounts_diff.n} rows differ")
+```
+
+The `n`, `n_passed`, and `n_failed` attributes count rows, and the `identical` attribute holds the
+same verdict as the truth value. The `status_counts` attribute breaks the rows down by status, as
+we saw earlier. To see the rows themselves, `rows()` takes a status and returns those rows as a
+table of the same type as the inputs, so a Polars comparison gives back a Polars DataFrame.
+
+```{python}
+accounts_diff.rows("changed")
+```
+
+Each changed row has the key and then a `_source` and a `_target` column for every compared
+column, including the ones whose values are equal in that row. That layout is convenient for code
+that fixes or reports the differences. When a table has many columns, the first question is usually
+which columns are responsible, and `column_summary()` answers it.
+
+```{python}
+accounts_diff.column_summary()
+```
+
+The summary has one row per compared column, with its type on each side and the number and share of
+matched rows in which its values differ. The `owner` column never differs, `plan` differs in one of
+the four accounts present in both tables, and `monthly_fee` in two. The pattern of a column summary
+is often a clue to the cause. A column that differs in nearly every row suggests a change in how
+that column is computed or formatted, while differences spread thinly across many columns suggest
+that individual records changed. The next section makes use of that clue.
+
+## Comparing a migrated table
+
+Small tables show how a comparison works, but comparisons earn their keep on tables too large to
+inspect by eye. In this section, the `global_sales` dataset plays the part of an orders table that
+is being migrated to a new warehouse. It has 50,000 orders but no order number, so we add one, the
+way the source system would have assigned them.
+
+```{python}
+sales = (
+    pb.load_dataset(dataset="global_sales", tbl_type="polars")
+    .with_row_index("order_id", offset=1)
+)
+```
+
+The code below stands in for the migration. In real work you would not know what it did, so treat
+its details as hidden for now and let the comparison find them. The point of this section is the
+way you work toward an answer, one setting at a time.
+
+```{python}
+known_statuses = ["pending", "shipped", "delivered", "returned", "cancelled"]
+
+migrated = (
+    sales
+    .filter(pl.col("customer_id").is_not_null())
+    .with_columns(
+        pl.col("country").str.pad_end(12),
+        pl.col("status").replace_strict(dict(zip(known_statuses, known_statuses)), default=None),
+        pl.when(pl.col("order_id") % 9 == 0)
+        .then(pl.col("tax") + 0.01)
+        .otherwise(pl.col("tax")),
+    )
+    .drop("quarter")
+    .rename({"payment_method": "pay_method"})
+)
+```
+
+### Schema differences first
+
+The first comparison uses the defaults and the key, which is the natural first thing to try.
+
+```{python}
+first_look = pb.compare(sales, migrated, keys="order_id")
+
+first_look.n_passed
+```
+
+Not a single row passes. When every row fails, the cause is usually the schema rather than the
+data, and the `schema_diff` attribute shows what it found.
+
+```{python}
+first_look.schema_diff
+```
+
+Two columns of the source are not in the target, `quarter` and `payment_method`, and the target has
+a `pay_method` column that the source lacks. With the default `schema="strict"`, any schema
+difference means that every row fails, because the tables are not the same table. The two
+differences have different explanations, though. The `pay_method` column is plainly
+`payment_method` under a new name, and `column_map=` pairs the two so they are compared. The
+`quarter` column was left out of the new warehouse on purpose, since it can be derived from the
+timestamp, so we set `schema="common"`, which compares the columns the tables share and reports the
+other differences without failing any rows. The comparison also records a change of type as a
+schema difference, and it points out names that differ only in letter case, which are not paired
+automatically but can be with `column_map=`.
+
+### Narrowing down the value differences
+
+With the schema settled, the comparison can look at the values, and the column summary shows where
+the differences are. We keep only the columns that have any.
+
+```{python}
+second_look = pb.compare(
+    sales,
+    migrated,
+    keys="order_id",
+    column_map={"payment_method": "pay_method"},
+    schema="common",
+)
+
+second_look.column_summary().filter(pl.col("n_mismatch") > 0)
+```
+
+Three columns differ, each in its own way. The `country` column differs in every one of the 49,666
+orders found in both tables, which is the pattern of a formatting change rather than of bad data,
+and a look at a few values shows trailing spaces in the target. That is what a database does when
+it stores text in a fixed-width `CHAR` column. The `tax` column differs in about one order in nine,
+and the differences turn out to be single cents, because the new warehouse computes tax again from
+the price and rounds it its own way. The `status` column differs in 577 orders, and that is the one
+that does not have an innocent explanation yet.
+
+The first two differences are ones we decide to accept, and two more arguments say so. The
+`normalize=` argument applies transformations to both tables before comparing, here stripping the
+whitespace from `country`. The `tolerance=` argument accepts numeric differences up to a limit,
+here on `tax` alone. The limit is a cent and a half rather than a cent, because a one-cent
+difference between two floating-point numbers is rarely exactly 0.01 (the subject of the callout
+on floats in @sec-column-validations) and would fail an allowance of exactly one cent. With every
+setting in place, we look at the full report.
+
+```{python}
+migration_settings = dict(
+    keys="order_id",
+    column_map={"payment_method": "pay_method"},
+    schema="common",
+    normalize={"country": ["strip"]},
+    tolerance={"tax": 0.015},
+)
+
+migration_diff = pb.compare(
+    sales, migrated, **migration_settings, source_name="sales", target_name="migrated"
+)
+
+migration_diff
+```
+
+Now 911 of the 50,000 orders fail. The header lists the settings that produced this result (the
+tolerance on `tax`, the normalized `country`, and the comparison of common columns), so a reader of
+the report knows what was forgiven. The schema section notes the dropped `quarter` column and the
+renamed `payment_method`, and only one column still has mismatches.
+
+### What is left
+
+The two remaining problems are real. The changed rows all have the same story: an order whose
+status was `processing` in the source has a null status in the target. The migration translated
+status codes through a lookup that had no entry for `processing`, so 577 orders lost their status.
+The missing rows have a story too: every one of the 334 orders missing from the target has a null
+`customer_id`. The new warehouse declares that column as required, and the loader dropped the rows
+that broke the rule instead of rejecting the load.
+
+Neither problem would have shown up in a row count alone, which is down by less than 1 percent, and
+the status problem would not have shown up in a row count at all. Notice also how the work went.
+Each setting was chosen after looking at the evidence for it, and each one is recorded in the
+report header. A tolerance or a normalization added just to make a comparison pass would hide a
+real problem behind a setting, which is the same warning as the one about `tol=` in
+@sec-aggregate-validations.
+
+## Settings that decide what counts as a difference
+
+The migration used most of the settings that decide what counts as a difference, and each has a few
+more forms worth knowing. A single number given to `tolerance=` applies to every numeric column. A
+dictionary with `"atol"` and `"rtol"` keys sets an absolute and a relative allowance, so values are
+equal when their difference is at most `atol` plus `rtol` times the source value, and a dictionary
+keyed by column names sets the allowance for each column separately. Dates and times take a
+duration, either a `timedelta` or a string such as `"1s"` or `"500ms"`, and a duration on its own
+applies to every date and time column. Here is a target whose timestamps came through a system that
+rounds them.
+
+```{python}
+import datetime as dt
+
+t0 = dt.datetime(2026, 3, 1, 9, 0, 0)
+
+events_old = pl.DataFrame({"id": [1, 2], "logged_at": [t0, t0 + dt.timedelta(seconds=30)]})
+events_new = pl.DataFrame({
+    "id": [1, 2],
+    "logged_at": [t0 + dt.timedelta(milliseconds=400), t0 + dt.timedelta(seconds=32)],
+})
+
+pb.compare(events_old, events_new, keys="id", tolerance="1s").status_counts
+```
+
+The first event moved by 400 milliseconds and matches within the one-second tolerance. The second
+moved by two seconds and is reported as changed, which is the right result if two seconds is more
+than the system's rounding can explain.
+
+The `normalize=` argument takes a list of operations for each column, applied to both tables before
+comparing: `"strip"`, `"lower"`, `"upper"`, and `"collapse_whitespace"` for text, and
+`{"round": n}` for numbers. The reports and row samples always show the original values, so a
+normalization never hides what the data actually holds. The `columns=` argument limits the
+comparison to the listed columns, which suits a check that only a few columns of a wide table
+survived a change. Finally, `null_equal=True` (the default) treats two nulls as equal, and in float
+columns `NaN` counts as null. Setting it to `False` makes a pair of nulls a difference, which is
+occasionally what a strict regression test wants.
+
+## Comparison as a validation step
+
+A comparison you run once is an investigation. A comparison that should hold every time a job runs
+is a validation rule, and `tbl_match()` makes it a step in a plan. It takes the source table as
+`tbl_compare=`, the target is the table being validated, and it accepts the same settings as
+`compare()`. Because the settings above are kept in a dictionary, the investigation and the rule
+can share them exactly.
+
+```{python}
+migration_check = (
+    pb.Validate(
+        data=migrated,
+        tbl_name="migrated",
+        label="Migrated orders against the source",
+        thresholds=pb.Thresholds(warning=1, error=0.01, critical=0.05),
+    )
+    .tbl_match(tbl_compare=sales, **migration_settings)
+    .interrogate()
+)
+
+migration_check
+```
+
+Each aligned row is a test unit, so the step has 50,000 units, of which 49,089 pass and 911 fail.
+The thresholds say how much difference is acceptable. An absolute warning threshold of 1 reacts to
+a single differing row, and the fractional error and critical thresholds of 1 and 5 percent grade
+the size of the problem, so this step reaches the error level but not the critical one. The VALUES
+column summarizes the settings, so the report shows that the comparison was by key, with renames,
+a tolerance, a normalization, and common columns.
+
+The step report of a `tbl_match()` step, from `migration_check.get_step_report(i=1)`, is the same
+report that `compare()` produces, so everything in the previous section carries over. The step also
+works with the extract and sundering tools of @sec-validation-workflow. Its data extract holds the
+failing rows of both tables, with a `_status_` column and a `_source` and `_target` column for each
+compared column. Sundering splits the target into the rows that match and the rows that do not.
+
+```{python}
+matching = migration_check.get_sundered_data(type="pass")
+differing = migration_check.get_sundered_data(type="fail")
+
+matching.height, differing.height
+```
+
+The 49,089 orders that match the source are ready to use, and the 577 with a lost status are set
+aside to be fixed. The 334 missing orders are in neither piece, because a sundered table is made of
+the target's rows and those orders never reached the target. This is how a comparison fits into a
+pipeline: the plan reports the differences, and the matching rows can move on while the rest wait.
+
+::: {.callout-note}
+## Thresholds on `tbl_match()` count rows
+
+In Pointblank versions before 1.1, a `tbl_match()` step had a single test unit that failed on any
+difference. It now has one unit per aligned row, so a fractional threshold means a share of rows. A
+plan written for the old behavior with `thresholds=0.1` reacted to any difference, and now reacts
+only when 10 percent of the rows differ. Use an absolute threshold of `1` to react to any
+difference.
+:::
+
+## Reconciling totals
+
+Sometimes two tables should agree even though their rows do not. A warehouse fact table may split
+one source record into several rows, a monthly summary has one row for thousands of transactions,
+and a ledger only cares that the money adds up. For these, the `tbl_reconcile()` step compares
+aggregates instead of rows.
+
+```{.python filename="Method signature"}
+Validate.tbl_reconcile(
+    tbl_compare,
+    keys=None,
+    measures=None,
+    agg="sum",
+    tolerance=None,
+    column_map=None,
+    partitions=None,
+    pre=None,
+    thresholds=None,
+    actions=None,
+    brief=None,
+    active=True,
+    dimension=None
+)
+```
+
+The `measures=` argument names the columns to aggregate and `agg=` says how: `"sum"` (the
+default), `"count"` (the number of non-null values), `"mean"`, `"min"`, or `"max"`. A dictionary
+sets the aggregations for each measure, and a list in it asks for several. The `keys=` argument
+gives the columns to group by, and each group is a test unit that passes when all of its aggregates
+agree within the tolerance. Leaving out `keys=` reconciles grand totals, with the whole table as a
+single unit.
+
+Back to the migration, the row comparison said that 334 orders are missing, but not what they are
+worth. A reconciliation by region, with the revenue summed and counted, gives the money view of the
+same problem.
+
+```{python}
+region_check = (
+    pb.Validate(data=migrated, tbl_name="migrated")
+    .tbl_reconcile(
+        tbl_compare=sales,
+        keys="region",
+        measures="revenue",
+        agg={"revenue": ["sum", "count"]},
+    )
+    .interrogate()
+)
+
+region_check.get_step_report(i=1)
+```
+
+All three regions fail, and the report shows by how much. Each region lost about 110 orders, but
+those orders carried between 7.5 and 13 million in revenue. The missing orders are under 1 percent
+of the rows and more than 8 percent of the revenue, so whatever is behind the orders without a
+customer, they are not small orders. That is the kind of finding that changes the priority of a
+fix, and it is visible only once the rows are turned into totals.
+
+The more common use of a reconciliation is a table at a different grain from its source. Here is a
+yearly revenue report by country, built from the order table by a reporting job that keeps only the
+orders with a year and rounds the totals to the cent.
+
+```{python}
+yearly = (
+    sales
+    .filter(pl.col("year").is_not_null())
+    .group_by(["country", "year"])
+    .agg(revenue=pl.col("revenue").sum().round(2), orders=pl.len())
+)
+
+yearly_check = (
+    pb.Validate(data=yearly, tbl_name="yearly_revenue")
+    .tbl_reconcile(tbl_compare=sales, keys=["country", "year"], measures="revenue", tolerance=0.01)
+    .interrogate()
+)
+
+yearly_check.get_step_report(i=1)
+```
+
+There are 28 groups: seven countries over three years, and seven more groups of orders that have a
+country but no year. The 21 groups with a year reconcile within a cent. The seven without one are
+missing from the report, and the step report marks their keys as null, which can never match a row
+of the report. Those groups hold about 38 million in revenue, the value of 320 orders that have no
+timestamp and therefore no year. The reporting job's filter was reasonable on its face, and this
+step shows what it cost: a yearly total that is about a tenth short of the real one.
+
+A grand-total check (the same step without `keys=`) would have shown the shortfall too, as one
+failing unit. Grand totals are a useful first check, but they can hide offsetting differences, such
+as a region that is over by the amount another is under, so a reconciliation by group is the
+stricter test. Unlike `tbl_match()`, a reconciliation step does not take part in sundering, because
+its test units are groups rather than rows. Its data extract lists the failing groups, with the
+source and target value of each aggregate side by side.
+
+## Large tables and databases
+
+A comparison does its work inside the tables' own engine. Polars tables are compared with Polars,
+and database tables (as Ibis tables, covered in @sec-data-sources) are compared inside the
+database, so they never have to be loaded into Python. Only counts and small samples of the
+differing rows are collected, and the samples are fetched only when you ask for them. Both
+arguments can also be paths to CSV or Parquet files, which are scanned lazily.
+
+```{python}
+#| eval: false
+pb.compare(
+    "exports/orders_2026-11.parquet",
+    "exports/orders_2026-12.parquet",
+    keys="order_id",
+    partitions=8,
+)
+```
+
+The engine still needs memory for the rows it joins, and for very large tables `partitions=` splits
+the work into several passes, each covering a share of the key values. Each pass reads the tables
+again, so it trades time for memory, and the results are the same as a single pass. Reading large
+files as DuckDB relations and setting `partitions=` uses the least memory of all. The same
+arguments work in `tbl_match()` and `tbl_reconcile()`.
+
+## Keeping and sharing the result
+
+A comparison often needs to outlive the session that ran it, whether as evidence that a migration
+was checked or as a record in a log. The `to_dict()` method turns the results into plain data, and
+`to_json()` turns them into a JSON string. Both include samples of the differing rows unless
+`samples=False` is given, which is the right setting when the data is sensitive and only the
+counts and settings should be kept.
+
+```{python}
+record = migration_diff.to_dict(samples=False)
+
+{k: record[k] for k in ["source_name", "target_name", "n", "n_failed", "status_counts"]}
+```
+
+The record holds the same counts as the report, along with the settings and the schema
+differences, and nothing from the rows themselves. For people rather than programs, the report from
+`get_tabular_report()` accepts a `title=` and a `lang=` for any of the languages that validation
+reports support, and like any Great Tables object, it can be saved as a standalone HTML file with
+`write_raw_html()`.
+
+The same comparison is available from the terminal with `pb compare`, which takes two files or
+database tables and the same settings as options.
+
+```{.bash filename="Terminal"}
+pb compare orders_old.parquet orders_new.parquet --key order_id \
+  --tolerance tax=0.015 --normalize country=strip --output-html orders_diff.html
+```
+
+It prints a summary, can write the report as HTML or the results as JSON, and exits with a code of
+0 when the tables match, 1 when they differ, and 2 on an error. Those exit codes make it easy to
+stop a CI job or a deployment when a table no longer matches its reference, as described in
+@sec-command-line.
+
+## Summary
+
+Comparing two tables answers three questions. Whether they are the same and how they differ are
+answered by `pb.compare()`, which lines up the rows by key, by position, or as multisets and gives
+each row one status: match, changed, missing, extra, or duplicate key. A key is the most informative
+way to line rows up, and rows with a null or duplicated key cannot be paired. The result displays as
+a report and is also available in code through its truth value, its counts, `rows()` for the rows
+with a given status, `column_summary()` for the columns responsible, and `schema_diff` for the
+differences in structure.
+
+Deciding what counts as a difference is the main work. The `column_map=` and `schema="common"`
+arguments deal with renamed and dropped columns, `normalize=` removes formatting differences, and
+`tolerance=` accepts small numeric and time differences. Each should be chosen from the evidence,
+and each is recorded in the report. The `tbl_match()` step runs the same comparison as part of a
+plan, with one test unit per row, thresholds that grade the share of differing rows, extracts, and
+sundering. When the rows differ but the totals should not, `tbl_reconcile()` compares sums, counts,
+and other aggregates by group or as grand totals. Comparisons run in the tables' own engine, so
+they scale to large files and database tables, and their results can be kept as JSON or compared
+from the terminal with `pb compare`.
+
+The next chapter, @sec-missing-data, returns to a single table and looks closely at missing values,
+including the placeholder codes that a null check cannot see.
