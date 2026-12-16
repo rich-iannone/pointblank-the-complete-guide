@@ -216,3 +216,8 @@ time and write a report with the date in its file name, so you build up a histor
 
 ## Summary
 
+The Pointblank CLI lets you run validation from the terminal and from automated jobs. All its
+commands accept the same kinds of data sources, from file paths and database connection strings to
+built-in dataset names, and each has its own `--help`. The exploration commands `preview`, `scan`,
+`missing`, and `info` look at a source without any rules.
+
