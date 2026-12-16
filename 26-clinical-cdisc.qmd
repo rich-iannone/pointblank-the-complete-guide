@@ -102,6 +102,9 @@ do not check every controlled terminology list that a standard defines. For exam
 does not include a check of allowed values for `SEX`. The full terminology is large and changes
 between versions, so a submission-ready validation usually adds the allowed-value checks it needs.
 
+Because `validate_sdtm()` returns an ordinary `Validate` object before interrogation, you can add
+checks by chaining more methods, such as a `col_vals_in_set()` for the allowed sex codes, before
+calling `interrogate()`.
 
 ```{python}
 dm_badsex = dm.with_columns(
