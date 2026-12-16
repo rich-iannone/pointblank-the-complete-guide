@@ -210,3 +210,11 @@ transformation, checks the target, and returns a `PipelineResult`. The result ha
 `target_passed`, and `passed` properties, the transformed data in `transform_output`, a text summary
 from `get_report()`, and the underlying `Validate` objects for full detail.
 
+By default, the pipeline stops before the transformation if the source contract fails, so bad input
+is never processed. Setting `short_circuit=False` runs the transformation anyway and checks both
+contracts, which helps when you are investigating a failure. The target contract catches problems the
+transformation itself introduces. Each contract's `on_violation` setting decides whether a failure
+warns, raises an error, or logs, although `run()` catches a raised error, so check `result.passed`
+after a run. The data engineering scenario in @sec-playbook-data-engineering shows
+pipelines in a larger example. The next chapter, @sec-test-data-generation, turns from validating
+data to generating it, which is useful for creating test data for a pipeline.
