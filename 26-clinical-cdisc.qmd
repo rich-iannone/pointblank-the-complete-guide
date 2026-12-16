@@ -14,6 +14,11 @@ dataset against them by hand is slow work. Pointblank turns these standards into
 You give it a table and a domain code, and it builds a plan with the right structural, type, and
 format checks for that standard.
 
+This chapter assumes you may not know clinical data, so it starts with a short introduction before
+showing how to validate the two main kinds of dataset. It covers the built-in domain templates, the
+`validate_sdtm()` and `validate_adam()` functions that build a plan from them, and the metadata layer
+that connects external standards to validation. Checking a whole submission, with many datasets at
+once, is covered in @sec-cdisc-conformance.
 
 ## A short orientation to CDISC
 
