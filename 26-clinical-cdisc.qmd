@@ -41,3 +41,9 @@ print("steps:", len(validation.validation_info), "| all passed:", validation.all
 print("failing steps:", {i: n for i, n in validation.n_failed().items() if n})
 ```
 
+
+```{python}
+structure = pb.validate_sdtm_structure(dm, domain="DM")
+print("valid:", structure["valid"], "| missing required:", structure["missing_required"])
+```
+
