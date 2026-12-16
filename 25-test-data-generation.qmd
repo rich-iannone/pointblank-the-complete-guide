@@ -37,6 +37,8 @@ schema = pb.Schema(
 )
 ```
 
+This says that user IDs are unique positive integers, emails use the email preset, ages are between
+18 and 100, and the status is one of three values.
 
 ## Generating a dataset
 
