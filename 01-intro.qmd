@@ -297,6 +297,11 @@ Learning", turns to the data that models are trained and evaluated on: checking 
 synthetic data, measuring what each validation step is worth to a model through data ablation, and
 checking text, model scores, and retrieval corpora.
 
+Part VI, "Data Sources, Interfaces, and Automation", explains how to reach data wherever it lives
+and how to drive validation from YAML, the command line, an MCP server, or Python directly. Part
+VII, "Contracts, Standards, and Pipelines", shows how to write a set of checks once and reuse it,
+apply one standard to every matching table in a database, turn a validation plan into a shareable
+contract, and enforce that contract at pipeline boundaries.
 
 The final parts of the book extend the learned techniques into specialized domains and applied
 workflows. Part VI, "Data Contracts and Pipelines", shows how we can turn a validation plan into a
