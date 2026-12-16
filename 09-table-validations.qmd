@@ -380,6 +380,10 @@ ahead = pl.DataFrame({
 )
 ```
 
+The first step fails on the future timestamp and the second passes, because three minutes is
+within the five-minute allowance. Setting `allow_future=True` accepts any future timestamp, which
+is rarely what you want, since a row stamped a year ahead would then make a stale table look
+current.
 
 ## Table comparison
 
