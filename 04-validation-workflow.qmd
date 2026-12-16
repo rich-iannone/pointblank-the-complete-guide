@@ -439,6 +439,15 @@ by default, and the reason is a real ambiguity rather than a technicality. A dup
 every copy of a repeated row as failing, because it cannot know which copy is the wrong one, and
 sending both copies to the fail piece would leave no copy in the clean data at all.
 
+If you tell Pointblank which copy to keep, the duplicate check takes part. The `duplicates=`
+argument accepts `"keep_first"` or `"keep_last"` to keep one copy of each group (in row order, or in
+the order of the columns given to `duplicates_order_by=`), or `"flag_all"` to treat every copy as
+failing.
+
+```{python}
+validation.get_sundered_data(type="fail", duplicates="keep_first")
+```
+
 
 ### JSON export
 
