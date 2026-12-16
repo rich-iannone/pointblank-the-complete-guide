@@ -81,6 +81,10 @@ address, a company, and a job title.
 
 ## Fixtures that exercise a plan
 
+In a validation library, the usual reason to generate data is to test your validation plans, and a
+generated table works well as a test fixture because you control exactly what it looks like. When a
+string column has a format specific to your data, such as a product code, you can give the field a
+regular expression `pattern` instead of a preset. The generated values will match that pattern.
 
 ```{python}
 catalog_schema = pb.Schema(
