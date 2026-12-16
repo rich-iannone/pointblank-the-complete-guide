@@ -8,6 +8,11 @@ pb.config(report_incl_footer=False)
 ```
 
 
+This chapter covers `pb.Pipeline`, which combines a source contract and a target contract around a
+transformation, and `PipelineResult`, the object a pipeline run returns. Everything here builds on
+the contracts of @sec-data-contracts. Our example is a raw orders feed and a function that cleans it.
+
+
 ## Binding contracts into a pipeline
 
 
