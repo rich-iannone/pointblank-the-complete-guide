@@ -81,6 +81,12 @@ them.
 
 ## Prompts and templates
 
+The server also helps the assistant use the tools in the right order. It provides five prompts, one
+each for loading data, creating a validator, adding a step, getting step output, and running the
+interrogation. It also provides five validation templates, `basic_quality`, `financial_data`,
+`customer_data`, `sensor_data`, and `survey_data`, which `apply_validation_template` can add as a
+ready-made set of checks for a common kind of data. With these, an assistant can get from a table to
+a reasonable validation without much back-and-forth.
 
 ## Security and data handling
 
