@@ -103,6 +103,10 @@ print("valid:", structure_bad["valid"])
 print("missing required:", structure_bad["missing_required"])
 ```
 
+The result is now `False`, and `missing_required` lists `SITEID`. The dictionary also has
+`missing_expected` for recommended but not required variables, `unknown_variables` for columns the
+template does not recognize, `domain_mismatch` for a wrong `DOMAIN` value, and an `issues` list
+combining all of these.
 
 ## Validating an ADaM dataset
 
