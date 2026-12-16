@@ -23,48 +23,56 @@ book:
         - 07-aggregate-validations.qmd
         - 08-row-validations.qmd
         - 09-table-validations.qmd
-        - 10-missing-data.qmd
-        - 11-segmented-validation.qmd
-        - 12-advanced-validation.qmd
+        - 10-comparing-tables.qmd
+        - 11-missing-data.qmd
+        - 12-segmented-validation.qmd
+        - 13-advanced-validation.qmd
     - part: "Responding to Results"
       chapters:
-        - 13-thresholds-actions.qmd
-        - 14-reports-extracts.qmd
-        - 15-quality-scoring.qmd
-        - 16-notifications-observability.qmd
+        - 14-thresholds-actions.qmd
+        - 15-reports-extracts.qmd
+        - 16-quality-scoring.qmd
+        - 17-quality-over-time.qmd
+        - 18-notifications-observability.qmd
     - part: "AI-Assisted Validation"
       chapters:
-        - 17-semantic-validation.qmd
-        - 18-ai-authoring.qmd
+        - 19-semantic-validation.qmd
+        - 20-ai-authoring.qmd
+    - part: "Validating Data for Machine Learning"
+      chapters:
+        - 21-training-data.qmd
+        - 22-data-ablation.qmd
+        - 23-text-and-rag.qmd
     - part: "Data Sources, Interfaces & Automation"
       chapters:
-        - 19-data-sources.qmd
-        - 20-yaml-workflows.qmd
-        - 21-command-line.qmd
-        - 22-mcp-server.qmd
-    - part: "Data Contracts & Pipelines"
+        - 24-data-sources.qmd
+        - 25-yaml-workflows.qmd
+        - 26-command-line.qmd
+        - 27-mcp-server.qmd
+    - part: "Contracts, Standards & Pipelines"
       chapters:
-        - 23-data-contracts.qmd
-        - 24-pipelines.qmd
+        - 28-steps-and-standards.qmd
+        - 29-data-contracts.qmd
+        - 30-pipelines.qmd
     - part: "Test Data Generation"
       chapters:
-        - 25-test-data-generation.qmd
+        - 31-test-data-generation.qmd
     - part: "Clinical & Regulated Data"
       chapters:
-        - 26-clinical-cdisc.qmd
-        - 27-cdisc-conformance.qmd
+        - 32-clinical-cdisc.qmd
+        - 33-cdisc-conformance.qmd
     - part: "Industry Playbooks"
       chapters:
-        - 28-playbook-financial.qmd
-        - 29-playbook-ecommerce.qmd
-        - 30-playbook-data-engineering.qmd
-        - 31-playbook-healthcare.qmd
-        - 32-playbook-rwe.qmd
-        - 33-playbook-ml-monitoring.qmd
-        - 34-playbook-iot-sensors.qmd
-        - 35-playbook-insurance.qmd
-        - 36-playbook-public-sector.qmd
-        - 37-playbook-marketing.qmd
+        - 34-playbook-financial.qmd
+        - 35-playbook-ecommerce.qmd
+        - 36-playbook-data-engineering.qmd
+        - 37-playbook-healthcare.qmd
+        - 38-playbook-rwe.qmd
+        - 39-playbook-ml-monitoring.qmd
+        - 40-playbook-iot-sensors.qmd
+        - 41-playbook-insurance.qmd
+        - 42-playbook-public-sector.qmd
+        - 43-playbook-marketing.qmd
   appendices:
     - appendix-reference.qmd
     - appendix-glossary.qmd
