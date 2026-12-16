@@ -7,3 +7,10 @@ import polars as pl
 pb.config(report_incl_header=False, report_incl_footer=False)
 ```
 
+Pharmaceutical companies submit clinical trial data to regulators in formats defined by the CDISC
+standards, and getting those formats wrong can delay an approval. The standards are detailed. They
+set exact variable names, types, roles, and allowed values for each kind of dataset, and checking a
+dataset against them by hand is slow work. Pointblank turns these standards into validation plans.
+You give it a table and a domain code, and it builds a plan with the right structural, type, and
+format checks for that standard.
+
