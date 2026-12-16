@@ -69,6 +69,9 @@ The `player_id` step passes and the `customer_id` step fails, which tells you ex
 is missing. This is often the first thing to check on a table you are not familiar with or that
 someone else maintains, since everything else depends on the columns being there.
 
+A missing column is often a misspelled one, either in the plan or upstream, and the step report for
+a `col_exists()` step helps tell the two apart. Here the plan asks for `sesion_id`, with one `s`
+missing.
 
 ```{python}
 typo = (
