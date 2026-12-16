@@ -171,3 +171,7 @@ tables and validators are stored in the server's memory under IDs and built up o
 The tools cover loading data, profiling, creating validators and adding and running steps, displaying
 tables, AI-assisted suggestions, and documentation.
 
+Prompts and templates help an assistant get to a working validation quickly, and limits on file
+paths, file types, file size, and IDs protect the operations the server performs. The next part of
+the book covers data contracts, starting with @sec-data-contracts, which turns a validation plan into
+an agreement that can be shared and enforced across teams.
