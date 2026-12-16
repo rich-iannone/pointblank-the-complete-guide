@@ -29,11 +29,13 @@ automatically with actions, roll results up into quality scores, present them as
 and alerts, and follow them across many runs to see whether quality is getting better or worse.
 
 The later parts broaden the scope. You will see how a language model can judge data semantically and
-help write validation plans, how the same plans run from YAML, the command line, and an MCP server
-as well as from Python, and how validation can run on data wherever it lives, from in-memory
-DataFrames to cloud warehouses. You will learn to turn a plan into a shareable data contract and
-enforce it at the boundaries of a pipeline, to generate realistic synthetic data for tests, and to
-validate clinical-trial data against the CDISC standards (useful to those in the Pharma space). The
+help write validation plans, and how to validate the data that machine-learning models learn from,
+including measuring whether a cleaning rule actually improves a model. You will see how the same
+plans run from YAML, the command line, and an MCP server as well as from Python, and how validation
+can run on data wherever it lives, from in-memory DataFrames to cloud warehouses. You will learn to
+write checks once and apply them across many tables, to turn a plan into a shareable data contract
+and enforce it at the boundaries of a pipeline, to generate realistic synthetic data for tests, and
+to validate clinical-trial data against the CDISC standards (useful to those in the Pharma space). The
 book closes with a set of industry playbooks that assemble these techniques into end-to-end
 workflows, spanning financial services, e-commerce, data-engineering platforms, clinical trials,
 real-world evidence, machine-learning pipelines, manufacturing and IoT sensors, insurance, the
