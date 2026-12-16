@@ -96,6 +96,9 @@ print("plan with codelist passes:", extended_passes)
 ```
 
 
+## The metadata layer
+
+
 ```{python}
 metadata = pb.sdtm_to_metadata("DM")
 print(type(metadata).__name__)
