@@ -59,6 +59,9 @@ The error happens right here and it stops you before you build on something that
 checks are fairly easy to compose, and inserting them wherever you make an assumption is a simple
 and great way to catch mistakes early.
 
+An inline check is also typed quickly, so it is worth knowing what happens when the check itself is
+wrong. If you misspell a column name, the step can't be evaluated at all, and `assert_passing()`
+treats that as a failure too.
 
 ```{python}
 try:
