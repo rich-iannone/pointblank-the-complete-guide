@@ -99,6 +99,17 @@ explains. With a large total like this one, `tol=1` is the tightest tolerance yo
 absorbing rounding, the tolerance also sets how much real difference you will accept before treating
 the two totals as different.
 
+```{python}
+cent = 0.01 / 8687.12
+
+(
+    pb.Validate(data=game_revenue)
+    .col_sum_eq(columns="item_revenue", value=8687.12, tol=cent)
+    .interrogate()
+)
+```
+
+
 ::: {.callout-warning}
 ## How `tol` is actually interpreted
 
