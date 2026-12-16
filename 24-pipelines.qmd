@@ -91,6 +91,10 @@ properties hold the full `Validate` objects, so you can use any of the reports f
 
 ## Stopping at a bad boundary
 
+Checking the input keeps the pipeline from processing data that should never have arrived. When
+the source data fails its contract, the pipeline stops before running the transformation. This is
+called short-circuiting, and it is on by default. Here we run the pipeline on data with a duplicate
+order.
 
 ```{python}
 #| warning: false
