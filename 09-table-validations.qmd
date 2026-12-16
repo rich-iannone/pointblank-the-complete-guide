@@ -419,11 +419,19 @@ actual_changed = pl.DataFrame({"id": [1, 2, 3, 4], "value": [10, 20, 99, 40]})
 )
 ```
 
-The check fails because of the one changed value (`99` instead of `30`). This strictness is what
-makes `tbl_match()` useful for a few specific jobs. One is regression testing, where you confirm
-that a transformation still produces the expected output after a code change. Another is confirming
-that the same data pulled from two different sources agrees, or that running a process twice gives
-the same result. In each case the requirement really is an exact match.
+Four rows are compared and two fail: the row with `id` 3, whose value changed from `30` to `99`,
+and the row with `id` 4, which is not in the expected table at all. Because the failures are
+counted by row, a fractional threshold such as `thresholds=0.01` means "warn when 1 percent of rows
+or more differ", and `thresholds=1` reacts to a single differing row.
+
+This strictness is what makes `tbl_match()` useful for a few specific jobs. One is regression
+testing, where you confirm that a transformation still produces the expected output after a code
+change. Another is confirming that the same data pulled from two different sources agrees, or that
+running a process twice gives the same result. In each case the requirement really is an exact
+match, perhaps with a small numeric tolerance. The step report of a `tbl_match()` step lists every
+difference, and the method has arguments for tolerances, renamed columns, and normalizing text
+before comparing. All of these come from the comparison engine that is the subject of
+@sec-comparing-tables.
 
 ## Structure first
 
