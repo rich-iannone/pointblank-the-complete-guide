@@ -838,6 +838,25 @@ match either rule, a `-` between two selectors picks the first group minus the s
 
 ### Fields inside struct columns
 
+
+```{python}
+customers = pl.DataFrame({
+    "id": [1, 2, 3],
+    "address": [
+        {"city": "Oslo", "country": "NO"},
+        {"city": "Lima", "country": "PE"},
+        {"city": None, "country": "XX"},
+    ],
+})
+
+(
+    pb.Validate(data=customers)
+    .col_vals_not_null(columns="address.city")
+    .col_vals_in_set(columns="address.country", set=["NO", "PE"])
+    .interrogate()
+)
+```
+
 ## Tagging checks with a quality dimension
 
 Every method in this chapter has a `dimension=` argument that labels the check with the aspect of
