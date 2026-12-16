@@ -112,6 +112,10 @@ test both sides of a plan without using any production data.
 
 ## Profiling a real table into a schema
 
+Writing a schema by hand works for new data, but often you already have a table and want synthetic
+data that looks like it. The `schema_from_tbl()` function looks at a real table and builds a field
+schema from it, recording each column's type along with the ranges, values, null rates, and other
+properties it finds.
 
 ```{python}
 inferred = pb.schema_from_tbl(pb.load_dataset("small_table", tbl_type="polars"))
