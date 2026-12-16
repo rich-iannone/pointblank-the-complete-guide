@@ -72,6 +72,12 @@ pb.preview(
 )
 ```
 
+The default bundle adds seven columns: `first_name`, `last_name`, `email`, `city`, `state`,
+`postcode`, and `phone_number`. Within each row the values go together. Jessica Turner's email is
+`jessicaturner@protonmail.com`, and her city, Lubbock, is in her state, Texas. (The `user_id` here
+has no minimum, so it includes negative numbers.) The `set=` argument chooses how many columns you
+get. `set="minimal"` gives just the name, email, and phone number, while `set="full"` adds a street
+address, a company, and a job title.
 
 ## Fixtures that exercise a plan
 
