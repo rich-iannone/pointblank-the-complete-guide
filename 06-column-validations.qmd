@@ -838,6 +838,10 @@ match either rule, a `-` between two selectors picks the first group minus the s
 
 ### Fields inside struct columns
 
+Data that started life as JSON, or that came out of a document store, often keeps related values
+together in a struct column, where each cell holds a small record with named fields. You do not
+have to flatten such a column to check it. A field is named by its path, the column name and the
+field name joined with a dot, and that path works anywhere a column name does.
 
 ```{python}
 customers = pl.DataFrame({
