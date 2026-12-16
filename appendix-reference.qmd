@@ -29,6 +29,25 @@ selectors ignore case by default.
 
 ## Checking individual values
 
+These checks look at each value in a column and produce one test unit per row.
+
+| To check that... | Use | See |
+|---|---|---|
+| values are above or below a number | `col_vals_gt()`, `col_vals_ge()`, `col_vals_lt()`, `col_vals_le()` | @sec-column-validations |
+| values equal, or do not equal, a value | `col_vals_eq()`, `col_vals_ne()` | @sec-column-validations |
+| values compare correctly with another column | any comparison with `value=pb.col("other")` | @sec-column-validations |
+| values fall inside, or outside, a range | `col_vals_between()`, `col_vals_outside()` | @sec-column-validations |
+| values come from an allowed list | `col_vals_in_set()` | @sec-column-validations |
+| values avoid a forbidden list | `col_vals_not_in_set()` | @sec-column-validations |
+| values are present, or are null | `col_vals_not_null()`, `col_vals_null()` | @sec-column-validations |
+| strings are not empty or made only of spaces | `col_vals_not_blank()`, or `col_vals_blank()` for the reverse | @sec-column-validations |
+| text matches a pattern | `col_vals_regex()` | @sec-column-validations |
+| values follow a known format (email, credit card, postal code, IBAN, and others) | `col_vals_within_spec()` | @sec-column-validations |
+| text has the right length | `col_vals_str_len()` | @sec-column-validations |
+| values rise, or fall, down the column | `col_vals_increasing()`, `col_vals_decreasing()` | @sec-column-validations |
+| a field inside a struct column meets a rule | any of these methods, with a path such as `columns="address.city"` | @sec-column-validations |
+| lists in a column have the right length or elements | `pb.list_len()` or `pb.elements()` in `columns=` | @sec-advanced-validation |
+| keys exist in another table | `col_vals_in_table()` | @sec-advanced-validation |
 
 ## Checking a column as a whole
 
