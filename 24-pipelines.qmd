@@ -67,6 +67,9 @@ pipeline = pb.Pipeline(source=source, target=target)
 
 ## Running the pipeline
 
+The `run()` method takes the data and the transformation function. It checks the data against the
+source contract, runs the transformation, checks the result against the target contract, and returns
+a `PipelineResult`. With clean data, both checks pass.
 
 ```{python}
 result = pipeline.run(data=raw_orders(with_duplicate=False), transform=to_clean)
