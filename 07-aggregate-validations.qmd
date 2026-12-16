@@ -217,6 +217,12 @@ exact.get_step_report(i=1)
 
 ## Comparing with another column or a reference table
 
+The targets so far have been fixed numbers, which suits a figure that comes from outside the data,
+like a ledger total. Often, though, the expected value is another aggregate. Wrapping a column name
+in `pb.col()` makes the target the same aggregate of that column in the same table, so
+`col_sum_le(columns="refunds", value=pb.col("revenue"))` checks that total refunds never exceed
+total revenue. Both aggregates are computed when the plan is interrogated.
+
 
 ```{python}
 import datetime as dt
