@@ -14,3 +14,10 @@ dataset against them by hand is slow work. Pointblank turns these standards into
 You give it a table and a domain code, and it builds a plan with the right structural, type, and
 format checks for that standard.
 
+
+```{python}
+print("SDTM domains:", pb.list_sdtm_domains())
+print("ADaM datasets:", pb.list_adam_datasets())
+print("DM required variables:", pb.get_sdtm_domain("DM").required_variables)
+```
+
