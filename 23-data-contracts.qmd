@@ -112,6 +112,11 @@ print(restored.name, "with", len(restored.steps), "steps")
 ## Importing and exporting other formats
 
 
+```{python}
+pb.list_adapters()
+```
+
+
 ## Governance metadata
 
 
