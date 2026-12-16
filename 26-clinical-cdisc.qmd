@@ -75,6 +75,13 @@ print("steps:", len(validation.validation_info), "| all passed:", validation.all
 print("failing steps:", {i: n for i, n in validation.n_failed().items() if n})
 ```
 
+From one call, `validate_sdtm()` built a plan with 21 steps, and only step 21 failed, on one row.
+The plan has a not-null check for each of the nine required variables, a check that `DOMAIN` is
+always `"DM"`, ten checks that character variables are within their maximum lengths, and a check
+that the date variable `RFSTDTC` uses the ISO 8601 date format. That last check is the one that
+caught `"not-a-date"`. All of this knowledge, such as which variables are required and which columns
+are dates, comes from the template.
+
 
 ```{python}
 structure = pb.validate_sdtm_structure(dm, domain="DM")
