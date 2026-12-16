@@ -360,6 +360,10 @@ resulting age of three days, and the maximum age of one day. If you have an agre
 current a dataset should be, a freshness check lets you enforce it and get alerted when it is not
 met. This comes up often in the pipeline scenarios of @sec-playbook-data-engineering.
 
+A timestamp can also be too new. A row stamped later than the reference time usually means a clock
+set wrong somewhere, or a time zone applied twice, and `data_freshness()` fails such a table by
+default. A clock that runs a few minutes ahead is often harmless, though, and the `allow_future=`
+argument accepts a small allowance for it. Here the newest row is three minutes in the future.
 
 ```{python}
 ahead = pl.DataFrame({
