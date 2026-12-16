@@ -931,12 +931,13 @@ computed floating-point numbers (a decimal column is the better home for exact v
 
 The range methods `col_vals_between()` and `col_vals_outside()` check whether values fall inside or
 outside an interval, with `inclusive=` controlling the endpoints. For categorical data,
-`col_vals_in_set()` and `col_vals_not_in_set()` check against allowed and forbidden sets, and a null
-fails an allowed-set check unless you add `None` to the set. The `col_vals_not_null()` and
-`col_vals_null()` methods require values to be present or absent. Structured text is handled by
-`col_vals_regex()`, whose `inverse=` option turns a pattern into a blocklist, and by
-`col_vals_within_spec()` for named formats such as email addresses, credit card numbers, and
-country-specific postal codes and IBANs.
+`col_vals_in_set()` and `col_vals_not_in_set()` check against allowed and forbidden sets. A null
+fails both by default, and you let it through by adding `None` to an allowed set or by setting
+`na_pass=True` on a forbidden one. The `col_vals_not_null()` and `col_vals_null()` methods require
+values to be present or absent, and `col_vals_not_blank()` and `col_vals_blank()` do the same for
+strings that are empty or only whitespace. Structured text is handled by `col_vals_regex()`, whose
+`inverse=` option turns a pattern into a blocklist, and by `col_vals_within_spec()` for named
+formats such as email addresses, credit card numbers, and country-specific postal codes and IBANs.
 
 String length is checked with `col_vals_str_len()`, using a minimum, a maximum, or an exact length.
 Ordered data is checked with `col_vals_increasing()` and `col_vals_decreasing()`, which are strict
