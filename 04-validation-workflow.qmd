@@ -448,6 +448,13 @@ failing.
 validation.get_sundered_data(type="fail", duplicates="keep_first")
 ```
 
+Now there are five failing rows. The four from before are still here, and the fifth is the second
+copy of the duplicated row from January 20, while the first copy stays in the pass piece because it
+passes every other step. A choice such as `duplicates="keep_last", duplicates_order_by="updated_at"`
+is the usual one for real tables, since it keeps the most recent version of a record. Keeping these
+rules in mind avoids surprise when the sundered counts differ from the per-step failure counts, and
+@sec-reports-extracts shows `get_row_flags()`, which marks each row with the steps it failed instead
+of splitting the table.
 
 ### JSON export
 
