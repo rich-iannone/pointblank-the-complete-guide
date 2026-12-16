@@ -19,6 +19,23 @@ This chapter covers `pb.Pipeline`, which combines a source contract and a target
 transformation, and `PipelineResult`, the object a pipeline run returns. Everything here builds on
 the contracts of @sec-data-contracts. Our example is a raw orders feed and a function that cleans it.
 
+```{python}
+def raw_orders(with_duplicate):
+    ids = ["A1", "A2", "A3", "A3" if with_duplicate else "A4", "A5"]
+    return pl.DataFrame({
+        "order_id": ids,
+        "amount_cents": [1200, 2500, 900, 900, 4100],
+        "currency": ["USD", "USD", "EUR", "EUR", "GBP"],
+    })
+
+def to_clean(df):
+    return (
+        df.unique(subset=["order_id"], keep="first")
+          .with_columns((pl.col("amount_cents") / 100).alias("amount"))
+          .select("order_id", "amount", "currency")
+    )
+```
+
 
 ## Binding contracts into a pipeline
 
