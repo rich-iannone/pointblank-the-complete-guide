@@ -271,6 +271,11 @@ want a separate total for each group in a column rather than one total for the w
 to validate each group as its own table. Segmentation, covered in @sec-segmented-validation, is
 only available for the per-row checks.
 
+Missing values need a word too. Nulls are left out of the computation, so the average of
+`[1.0, None, 2.0]` is 1.5. Some aggregates cannot be computed at all, though: a column with no
+values, a column that is not numeric, or a float column whose `NaN` values turn the result into
+`NaN`. Rather than report a pass or a failure that the data never earned, the step is marked with
+an evaluation error and a note that says why.
 
 ```{python}
 readings = pl.DataFrame({"temp": [21.5, float("nan"), 22.1]})
