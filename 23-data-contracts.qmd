@@ -138,6 +138,11 @@ print(imported.summary())
 ```
 
 
+```{python}
+pb.import_contract(path, format="json_schema").to_validate(data=orders).interrogate().all_passed()
+```
+
+
 ## Governance metadata
 
 
