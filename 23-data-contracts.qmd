@@ -103,6 +103,11 @@ a top-level `contract` key.
 print(contract.to_yaml())
 ```
 
+```{python}
+restored = pb.Contract.from_dict(contract.to_dict())
+print(restored.name, "with", len(restored.steps), "steps")
+```
+
 
 ## Importing and exporting other formats
 
