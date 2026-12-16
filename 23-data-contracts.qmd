@@ -131,6 +131,10 @@ available.
 pb.list_adapters()
 ```
 
+There are four adapters: `dbt` for dbt `schema.yml` files, `frictionless` for Frictionless table
+schemas, `json_schema` for JSON Schema, and `odcs` for the Open Data Contract Standard. All four
+support both import and export. As an example, here is a JSON Schema for the orders data, imported
+as a Pointblank plan.
 
 ```{python}
 import json, tempfile, os
