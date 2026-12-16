@@ -79,6 +79,13 @@ arguments, and `apply_validation_template` adds a whole set of checks from a bui
 equivalent Python code. `get_validation_step_output` saves the passing or failing rows of a step to
 a CSV file. `list_active_validators` and `delete_validator` manage the validators in memory.
 
+Three tools produce tables for display: `preview_table`, `missing_values_table`, and
+`column_summary_table`, which match the inspection functions of the library. Two tools use AI.
+`validation_assistant` suggests checks based on a table's column types, null rates, ranges, and
+number of distinct values, and `draft_validation_plan` uses `DraftValidation` from
+@sec-ai-authoring to propose a full plan. Finally, `get_pointblank_api_reference` gives the
+assistant documentation on the validation methods, and `server_health_check` reports the server's
+status.
 
 ## A worked session
 
