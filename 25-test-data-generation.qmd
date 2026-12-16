@@ -146,6 +146,9 @@ from `small_table`. If a column holds names, account numbers, or other identifie
 inferred schema and replace those fields (for example, with a preset or a pattern) before generating
 data to share.
 
+Note also that a field schema like this one is for generating data. It is not the kind of schema
+that `col_schema_match()` from @sec-table-validations expects, and passing it to that method raises
+a `TypeError`.
 
 ## Locale, configuration, and reproducibility
 
