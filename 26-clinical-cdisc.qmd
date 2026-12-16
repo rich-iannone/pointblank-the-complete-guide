@@ -55,6 +55,9 @@ print("missing required:", structure_bad["missing_required"])
 ```
 
 
+## Validating an ADaM dataset
+
+
 ```{python}
 adsl = pl.DataFrame({
     "STUDYID": ["S1"] * 3,
