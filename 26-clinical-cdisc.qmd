@@ -96,6 +96,12 @@ the `SAFFL` values were `"X"`, the plan would fail. As with SDTM, the checks com
 
 ## Extending a generated plan
 
+The generated plans check structure, the domain value, character lengths, and date formats, but they
+do not check every controlled terminology list that a standard defines. For example, a `SEX` value of
+`"Z"`, which the CDISC terminology does not allow, passes the default DM plan, because the template
+does not include a check of allowed values for `SEX`. The full terminology is large and changes
+between versions, so a submission-ready validation usually adds the allowed-value checks it needs.
+
 
 ```{python}
 dm_badsex = dm.with_columns(
