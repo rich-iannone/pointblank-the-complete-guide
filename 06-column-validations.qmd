@@ -549,6 +549,13 @@ names = pl.DataFrame({"name": ["Ann", "", "   ", None, "Bo"]})
 )
 ```
 
+The null check passes four of the five rows, because only one value is a null. The blank check
+passes just two, `"Ann"` and `"Bo"`, and fails the empty string, the string of three spaces, and the
+null. When nulls are allowed but blanks are not (an optional middle name that should be either
+absent or filled in, say), `na_pass=True` lets the null through and keeps the blank strings as
+failures. The reverse method, `col_vals_blank()`, passes only blank strings, which suits a field
+that a fixed-width export is supposed to leave empty.
+
 ## Pattern matching
 
 Numeric bounds and set membership do not help much with structured text. Many text columns, like
