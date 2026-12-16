@@ -171,6 +171,13 @@ Pointblank also includes a pytest fixture called `generate_dataset`. It works li
 `generate_dataset()` function, but if you do not give it a seed, it creates one from the test's
 name. The same test always gets the same data, and different tests get different data.
 
+::: {.callout-tip}
+## Seed or snapshot?
+A `seed` gives you the same generated data every time within a single version of Pointblank, which
+is enough when the exact values do not matter. If a test checks specific generated values, save the
+data to a file and use that instead, because a seed is not guaranteed to produce the same values
+after a library upgrade.
+:::
 
 ## Summary
 
