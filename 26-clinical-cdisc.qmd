@@ -21,3 +21,23 @@ print("ADaM datasets:", pb.list_adam_datasets())
 print("DM required variables:", pb.get_sdtm_domain("DM").required_variables)
 ```
 
+
+```{python}
+dm = pl.DataFrame({
+    "STUDYID": ["S1"] * 4,
+    "DOMAIN": ["DM"] * 4,
+    "USUBJID": ["S1-001", "S1-002", "S1-003", "S1-004"],
+    "SUBJID": ["001", "002", "003", "004"],
+    "SITEID": ["01", "01", "02", "02"],
+    "SEX": ["M", "F", "F", "U"],
+    "ARMCD": ["A", "A", "B", "B"],
+    "ARM": ["Placebo", "Placebo", "Active", "Active"],
+    "COUNTRY": ["USA", "USA", "CAN", "CAN"],
+    "RFSTDTC": ["2016-01-04", "2016-01-05", "2016-01-06", "not-a-date"],
+})
+
+validation = pb.validate_sdtm(dm, domain="DM").interrogate()
+print("steps:", len(validation.validation_info), "| all passed:", validation.all_passed())
+print("failing steps:", {i: n for i, n in validation.n_failed().items() if n})
+```
+
