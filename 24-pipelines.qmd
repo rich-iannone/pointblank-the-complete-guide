@@ -192,3 +192,10 @@ pipeline definition can be kept in version control.
 
 ## Summary
 
+A validation pipeline checks data quality on both sides of a transformation, checking the input
+against a source contract and the output against a target contract. You build it with `pb.Pipeline`
+from the contracts of @sec-data-contracts, and its `run()` method checks the source, runs the
+transformation, checks the target, and returns a `PipelineResult`. The result has `source_passed`,
+`target_passed`, and `passed` properties, the transformed data in `transform_output`, a text summary
+from `get_report()`, and the underlying `Validate` objects for full detail.
+
