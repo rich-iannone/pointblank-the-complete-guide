@@ -923,9 +923,11 @@ on session duration flags the same 74 long sessions we found earlier.
 Column value validations are how you state what good data looks like, one column at a time. The
 comparison methods `col_vals_gt()`, `col_vals_lt()`, `col_vals_ge()`, `col_vals_le()`,
 `col_vals_eq()`, and `col_vals_ne()` check values against a fixed value or, with `pb.col()`, against
-another column. The strict and inclusive versions differ only at the boundary, and `na_pass=`
-decides how nulls are treated. Two things are worth remembering: the strict comparisons fail a value
-that equals the boundary, and exact equality is the wrong tool for computed floating-point numbers.
+another column. The value can also be a `Decimal`, a date, a time, or an ISO date string. The strict
+and inclusive versions differ only at the boundary, and `na_pass=` decides how nulls are treated,
+with a `NaN` counted as missing on every backend. Two things are worth remembering: the strict
+comparisons fail a value that equals the boundary, and exact equality is the wrong tool for
+computed floating-point numbers (a decimal column is the better home for exact values).
 
 The range methods `col_vals_between()` and `col_vals_outside()` check whether values fall inside or
 outside an interval, with `inclusive=` controlling the endpoints. For categorical data,
