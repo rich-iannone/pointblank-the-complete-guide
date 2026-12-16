@@ -1,0 +1,167 @@
+# CDISC Submission Conformance {#sec-cdisc-conformance}
+
+```{python}
+#| include: false
+import pointblank as pb
+import polars as pl
+pb.config(report_incl_header=False, report_incl_footer=False)
+```
+
+Validating one dataset against its domain template, as in the previous chapter, is only part of the
+job. A regulatory submission is a set of related datasets that have to be consistent with each other.
+For example, every subject in the adverse events table should also be in the demographics table, and
+every analysis dataset should trace back to the collected data it comes from. This chapter covers
+checking those relationships, and checking each dataset against the full set of conformance rules
+that regulators apply.
+
+Pointblank does this in two ways. It includes a built-in catalog of conformance rules that needs
+nothing else installed, and it can also run the official CDISC rules engine if you have it. We build
+a small study with two domains to show the built-in approach, which is the one most readers will use.
+One subject in the adverse events table deliberately has no matching demographics record.
+
+```{python}
+dm = pl.DataFrame({
+    "STUDYID": ["S1"] * 3, "DOMAIN": ["DM"] * 3,
+    "USUBJID": ["S1-001", "S1-002", "S1-003"],
+    "SUBJID": ["001", "002", "003"], "SITEID": ["01", "01", "02"],
+    "SEX": ["M", "F", "F"], "ARMCD": ["A", "A", "B"],
+    "ARM": ["Placebo", "Placebo", "Active"], "COUNTRY": ["USA", "USA", "CAN"],
+})
+ae = pl.DataFrame({
+    "STUDYID": ["S1"] * 3, "DOMAIN": ["AE"] * 3,
+    "USUBJID": ["S1-001", "S1-002", "S1-099"],
+    "AESEQ": [1, 1, 1], "AETERM": ["Headache", "Nausea", "Rash"],
+})
+study = {"DM": dm, "AE": ae}
+```
+
+Subject `S1-099` appears in the `AE` table but not in `DM`. That is the planted problem.
+
+## Running the built-in rule catalog
+
+The `validate_sdtmig()` function takes a dictionary of datasets keyed by domain code, checks them
+against Pointblank's built-in catalog of SDTM Implementation Guide (SDTMIG) rules, and returns a
+`ConformanceReport`. It needs nothing beyond Pointblank itself.
+
+```{python}
+report = pb.validate_sdtmig(study)
+summary = report.summary()
+print("rules run:", summary["n_rules"])
+print("status counts:", summary["status_counts"])
+print("all passed:", summary["all_passed"])
+```
+
+The catalog runs 426 rules against the two datasets. Of these, 403 pass, 11 fail, and 12 are marked
+not applicable. A rule is not applicable when it concerns a domain or variable that the submission
+does not have, so it could not be checked at all. Counting those rules as passes would make the
+results look better than they are. The rules cover much more than a single-domain template, including
+variable metadata, dataset structure, controlled terminology, and whether expected domains are
+present. All 11 failures here come from this small study leaving out things a complete submission
+would include, such as variables the rules require and whole domains, as the next section shows.
+The catalog comes with a controlled terminology package (the summary lists it as
+`sdtm-ct-2024-09-27`), so you can check conformance without installing a separate tool.
+
+## Reading the conformance report
+
+The report does more than count passes. Its `issues()` method lists each rule that failed, with the
+rule ID, the dataset, and a message.
+
+```{python}
+issues = report.issues()
+print("issue count:", len(issues))
+for item in issues[:3]:
+    print(f"  {item['rule_id']} [{item['dataset']}]: {item['message']}")
+```
+
+The first three issues are all about the `DM` dataset. Rule SDTM-032 wants the demographic variables
+`RACE` and `ETHNIC`, SDTM-033 wants the reference start and end dates, and SDTM-034 wants `AGE` and
+`AGEU`. Our `DM` table has all nine variables the DM template from @sec-clinical-cdisc requires, but
+the conformance rules ask for more. The other failures are similar: variables missing from `AE`, and
+the `TS` and `TA` domains missing from the study entirely. Notice that none of the 11 issues is about
+the orphaned subject `S1-099`. The rule catalog checks each dataset against the implementation guide,
+but it does not check that every `AE` subject exists in `DM`. That takes the cross-dataset checks
+covered in the next section.
+
+As well as `issues()`, the report has `findings_df()`, which returns the results as a data frame,
+`get_tabular_report()`, which shows them as a color-coded table, and `to_excel()`, which writes a
+spreadsheet for a submission team that works in Excel.
+
+## Checking relationships across datasets
+
+Some requirements only make sense across datasets, and the `SubmissionPackage` object handles them.
+You build it from the same dictionary of datasets, and it can answer questions that involve more than
+one domain.
+
+```{python}
+package = pb.SubmissionPackage(datasets=study, standard="sdtmig", standard_version="3.4")
+
+print("domains:", package.domains)
+print("orphaned subjects in AE:", package.orphan_ids("AE"))
+```
+
+The `orphan_ids()` method returns subjects that appear in a domain but not in demographics, and it
+finds the planted `S1-099`. No single-dataset check could find this, since it depends on comparing
+two tables. When nothing is wrong, the method returns an empty set, as it does for the demographics
+domain itself.
+
+```{python}
+print("orphaned subjects in DM:", package.orphan_ids("DM"))
+```
+
+The result is an empty set, since every subject in `DM` is of course in `DM`. This is the same idea
+as the `col_vals_in_table()` check from @sec-advanced-validation, applied to a clinical study.
+
+To run the cross-dataset checks together with per-dataset checks, use the package's
+`validate_conformance()` method with `engine="validate"`. This builds a validation plan for each
+dataset, combining the checks from `validate_sdtm()` with cross-dataset checks: that every subject
+exists in `DM`, that supplemental qualifier (SUPP--) and related records (RELREC) datasets point to
+real records, and that ADaM datasets trace back to their SDTM sources.
+
+```{python}
+cross = package.validate_conformance(engine="validate")
+cross.summary()
+```
+
+The summary shows one entry per dataset. The `DM` plan passes all 19 of its steps. The `AE` plan has
+12 steps and one of them fails: the check that every `USUBJID` in `AE` exists in `DM`, which fails on
+one row, the orphaned `S1-099`. You can see the full plan for a dataset with
+`cross.get_validation("AE")`, which returns an ordinary interrogated `Validate` object.
+
+Be aware that without `engine="validate"`, `validate_conformance()` runs the rule catalog instead and
+returns the same 426-rule report as `validate_sdtmig()`, which does not include the cross-dataset
+checks. For a full picture, run both the rule catalog and the cross-dataset checks.
+
+## The external CORE engine
+
+The built-in catalog covers a large subset of the conformance rules, which is enough for a lot of
+checking without any other software. For the full, official rule set that regulators use, Pointblank
+can run the CDISC rules engine (known as CORE) through `validate_cdisc_submission()`, which writes
+the datasets to files and runs the engine on them.
+
+```{python}
+#| eval: false
+report = pb.validate_cdisc_submission(study, standard="sdtmig", version="3.4")
+report.summary()
+```
+
+This requires the CDISC rules engine to be installed separately, so it is not run here. When it is
+available, it returns the same kind of `ConformanceReport` as the built-in catalog, so you can review
+and share the results the same way. Which one to use depends on how complete and official a rule set
+you need at a given stage of your work.
+
+## Summary
+
+Submission conformance checks a whole study rather than a single dataset, confirming both that each
+dataset follows the rules and that the datasets are consistent with each other. The
+`validate_sdtmig()` function runs a built-in catalog of 426 SDTMIG rules against a dictionary of
+datasets without any other software, and returns a `ConformanceReport`. Its `summary()`, `issues()`,
+`findings_df()`, `get_tabular_report()`, and `to_excel()` methods let you review and share the
+results.
+
+The rule catalog does not check relationships between datasets. The `SubmissionPackage` object does:
+`orphan_ids()` finds subjects that appear in a domain but not in demographics, and
+`validate_conformance(engine="validate")` runs per-dataset plans that include cross-dataset checks.
+For the full official rule set, `validate_cdisc_submission()` runs the external CDISC rules engine
+when it is installed and produces the same kind of report. The next part of the book works through
+complete examples from different industries, starting with @sec-playbook-financial and the validation
+of financial data.
