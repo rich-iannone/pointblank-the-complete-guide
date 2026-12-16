@@ -56,6 +56,10 @@ structure = pb.validate_sdtm_structure(dm, domain="DM")
 print("valid:", structure["valid"], "| missing required:", structure["missing_required"])
 ```
 
+The demographics table has every required variable, so the result is valid with nothing missing.
+This quick check is useful as a first step, confirming that a dataset has the right columns before a
+full validation looks at the values.
+
 
 ```{python}
 structure_bad = pb.validate_sdtm_structure(dm.drop("SITEID"), domain="DM")
