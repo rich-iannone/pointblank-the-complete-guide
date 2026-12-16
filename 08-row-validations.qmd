@@ -14,10 +14,11 @@ To catch those problems, the row has to be the unit of validation rather than th
 This chapter covers the two row-level checks that come up most often: distinctness and
 completeness. Most of the chapter is about the decisions each one involves. For distinctness, that
 means choosing which columns make up the key. For completeness, it means deciding which fields are
-required and which are optional. Both checks produce one test unit per row, so their reports read
-like the per-row column checks of @sec-column-validations and tell you how many rows are affected.
-Some other row-level checks, like rules that tie several columns together or judgments made by an
-AI model, have their own chapters, and we point to those at the end.
+required and which are optional, and whether a blank string counts as a missing value. Both checks
+produce one test unit per row, so their reports read like the per-row column checks of
+@sec-column-validations and tell you how many rows are affected. Some other row-level checks, like
+rules that tie several columns together or judgments made by an AI model, have their own chapters,
+and we point to those at the end.
 
 We use `game_revenue` for realistic scale and the smaller `small_table` when a short result makes
 the behavior easier to see.
