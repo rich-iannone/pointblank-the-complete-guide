@@ -170,7 +170,7 @@ the table into row sections and reporting the missing proportion for each column
 section.
 
 ```{.python filename="Function signature"}
-missing_vals_tbl(data, missing=None)
+missing_vals_tbl(data, missing=None, as_heatmap=False)
 ```
 
 Running it on `small_table` makes the pattern in the `c` column visible.
