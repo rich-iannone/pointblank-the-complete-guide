@@ -89,3 +89,9 @@ print("template plan passes:", base_passes)
 print("plan with codelist passes:", extended_passes)
 ```
 
+
+```{python}
+metadata = pb.sdtm_to_metadata("DM")
+print(type(metadata).__name__)
+```
+
