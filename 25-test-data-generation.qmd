@@ -16,6 +16,13 @@ generate a similar-looking synthetic version.
 
 ## Describing data with fields
 
+Generation starts with a `Schema` whose columns are field objects, each describing a column's type
+and constraints. There is a helper function for each type: `int_field()`, `float_field()`,
+`string_field()`, `bool_field()`, and, for dates and times, `date_field()`, `datetime_field()`,
+`time_field()`, and `duration_field()`. Numeric fields accept `min_val` and `max_val` or an
+`allowed` set of values. String fields accept `min_length`, `max_length`, a regular expression
+`pattern`, an `allowed` set, or a `preset` for realistic values such as email addresses. All fields
+accept `nullable`, `null_probability`, and `unique`. Here is a schema for a table of users.
 
 ```{python}
 schema = pb.Schema(
