@@ -537,6 +537,18 @@ All three rows pass because every value is null, as expected. The two null metho
 opposites. A column that is partly filled in and partly empty fails both of them:
 `col_vals_not_null()` fails on the empty rows and `col_vals_null()` fails on the filled ones.
 
+
+```{python}
+names = pl.DataFrame({"name": ["Ann", "", "   ", None, "Bo"]})
+
+(
+    pb.Validate(data=names)
+    .col_vals_not_null(columns="name")
+    .col_vals_not_blank(columns="name")
+    .interrogate()
+)
+```
+
 ## Pattern matching
 
 Numeric bounds and set membership do not help much with structured text. Many text columns, like
