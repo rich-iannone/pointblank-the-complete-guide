@@ -149,6 +149,9 @@ data to share.
 
 ## Locale, configuration, and reproducibility
 
+Generated data can be localized. The `country=` argument sets which country's names, places, and
+formats the presets use. It accepts a single country code, a list of codes to mix several countries
+evenly, or a dictionary of weights. The values in each row stay consistent with that row's country.
 
 ```{python}
 place = pb.Schema(name=pb.string_field(preset="name"), city=pb.string_field(preset="city"))
