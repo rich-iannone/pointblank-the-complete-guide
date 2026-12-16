@@ -17,7 +17,8 @@ completeness, a set membership check measures validity, and a duplicate check me
 Grouping checks by what they measure turns a long report into a short summary. This chapter covers
 the six dimensions Pointblank uses, how each check is assigned to one, and the methods that give you
 the per-dimension scores, the overall health score, a visual scorecard, and an assertion for
-enforcing minimum scores.
+enforcing minimum scores. It ends with scores for each segment of a table, which show whether one
+part of the data is pulling the rest down.
 
 We use `game_revenue` and a plan whose checks cover three dimensions. A couple of the checks have
 failures, so the scores are not all 100.
@@ -42,14 +43,15 @@ by these assignments.
 ## The six quality dimensions
 
 Pointblank uses six dimensions of data quality. Completeness is about whether required values are
-present, and null checks, `rows_complete()`, and most of the missing-value checks from
-@sec-missing-data count toward it. Validity is about whether values have an allowed form, which
-covers the comparison, range, set, pattern, and format checks, along with `col_vals_expr()` and the
-schema checks. Uniqueness is about unwanted duplicates, which `rows_distinct()` measures.
-Consistency is about related values agreeing with each other, and `conjointly()`,
-`col_missing_consistent()`, `col_vals_in_table()`, and `tbl_match()` count toward it. Timeliness is
-about whether the data is recent, which `data_freshness()` measures. Volume is about whether the
-table is the right size, which `row_count_match()` and `col_count_match()` measure.
+present, and the null and blank checks, `rows_complete()`, and most of the missing-value checks
+from @sec-missing-data count toward it. Validity is about whether values have an allowed form, which
+covers the comparison, range, set, pattern, length, and format checks, along with the aggregate
+checks, `col_vals_expr()`, `col_vals_sql()`, and the schema checks. Uniqueness is about unwanted
+duplicates, which `rows_distinct()` measures. Consistency is about related values agreeing with
+each other, and `conjointly()`, `col_missing_consistent()`, `col_vals_in_table()`, `tbl_match()`,
+and `tbl_reconcile()` count toward it. Timeliness is about whether the data is recent, which
+`data_freshness()` measures. Volume is about whether the table is the right size, which
+`row_count_match()` and `col_count_match()` measure.
 
 ::: {.callout-note}
 ## Where the six dimensions come from
@@ -163,10 +165,30 @@ validation.get_scorecard()
 ```
 
 The scorecard shows the same figures we computed above, in a compact format that works well on a
-dashboard or in a report for stakeholders. Because it is a Great Tables object, you can export it the
-same way as the validation report, with `write_raw_html()` for an HTML file or `save()` for an image.
-The tabular report of @sec-reports-extracts lists every check, while the scorecard gives the summary
-a non-technical reader is more likely to want.
+dashboard or in a report for stakeholders. Because it is a Great Tables object, you can export it
+the same way as the validation report, with `write_raw_html()` for an HTML file or `save()` for an
+image. The tabular report of @sec-reports-extracts lists every check, while the scorecard gives the
+summary a non-technical reader is more likely to want.
+
+## Scores in the validation report
+
+The scorecard is a table of its own, but the scores can also go into the validation report, so a
+reader sees each check and the summary in one place. The `incl_dimensions=True` argument of
+`get_tabular_report()` adds a small badge to each step number naming the step's dimension (CM for
+completeness, VA for validity, UQ for uniqueness, and so on) and puts the health score and the
+dimension scores in the footer. This chapter hides report footers, so the example turns the footer
+back on and leaves out its timings.
+
+```{python}
+validation.get_tabular_report(
+    incl_dimensions=True, incl_footer=True, incl_footer_timings=False
+)
+```
+
+The badges show the dimension each step counts toward, which is a quick way to confirm that the
+inferred dimensions are the ones you meant, and the footer repeats the scores computed above. To
+show dimensions in every report, set `report_incl_dimensions=True` in `pb.config()`. They are off by
+default, since a reader who does not use the scores has no need for the badges.
 
 ## Requiring minimum scores
 
@@ -210,6 +232,67 @@ protects the dimensions your plan actually checks, so a timeliness minimum means
 the plan includes a freshness check. Before relying on a score assertion, make sure the plan has at
 least one check for every dimension you are asserting on.
 
+## Scores for each segment
+
+One score for a whole table can hide a problem that is concentrated in one part of it. If most of
+the data is good and one source is poor, the overall score still looks healthy.
+@sec-segmented-validation showed how `segments=` splits a check into one step for each group. All
+four scoring methods take a `by=` argument naming the column the steps are segmented by, and with it
+they give a set of scores for each group.
+
+The plan below segments the null check and the session duration check by acquisition channel,
+keeping to the three largest channels, and adds the duplicate check without segments.
+
+```{python}
+channels = ("acquisition", ["organic", "google", "facebook"])
+
+by_channel = (
+    pb.Validate(data=game_revenue, tbl_name="game_revenue")
+    .col_vals_not_null(columns="player_id", segments=channels)
+    .col_vals_lt(columns="session_duration", value=40, segments=channels)
+    .rows_distinct(columns_subset=["session_id", "time"])
+    .interrogate()
+)
+
+by_channel.get_dimension_scores(by="acquisition")
+```
+
+The result is a dictionary with one entry for each channel, in the order of the steps, and each
+entry is a dictionary of dimension scores like the ones earlier in the chapter. Every channel has
+complete player IDs, but validity varies: 95.09 for organic players, 98.2 for players from Google,
+and 95.83 for players from Facebook, so long sessions are most common among organic players. The
+duplicate check is not in any channel's scores, because it applies to the whole table rather than to
+one segment. Asking for scores by a column that no step is segmented by raises an error, rather than
+returning scores that cover nothing. For a segment made with `seg_group()`, the key is a tuple of
+the grouped values.
+
+The `get_health_score()` method with `by=` gives one number for each channel, and the scorecard
+with `by=` shows them side by side.
+
+```{python}
+by_channel.get_scorecard(by="acquisition")
+```
+
+Each channel has a row with its health score as a bar, a badge with the score of each dimension,
+and its passing and total test units. This is the version of the scorecard to share when the
+people reading it are responsible for different parts of the data, such as the owners of different
+feeds or regions.
+
+The assertion takes `by=` too, and then every segment has to meet each minimum. That is a stricter
+requirement than a minimum on the whole table. The overall validity of these steps is 95.92, so a
+validity minimum of 95.5 passes without `by=`, but it fails with it.
+
+```{python}
+try:
+    by_channel.assert_dimension_scores(thresholds={"validity": 95.5}, by="acquisition")
+except AssertionError as e:
+    print(e)
+```
+
+The message names the segment that fell short, the organic channel at 95.09, along with its score
+and the minimum. A larger channel can hide a smaller one in an overall score, and the per-segment
+assertion is how you make sure each channel is held to the same standard.
+
 ## Summary
 
 Data quality scoring summarizes a validation as a few numbers by grouping checks according to what
@@ -221,7 +304,9 @@ appear, so an assertion on a dimension with no checks always passes.
 
 The `get_health_score()` method gives one overall number to track over time, and the
 `dimension_weights=` setting gives some dimensions more influence on it. The `get_scorecard()`
-method shows the overall and per-dimension scores as a table you can share, and
-`assert_dimension_scores()` raises an error when a dimension falls below a minimum. The next
-chapter, @sec-notifications-observability, covers sending results and scores to alerting and
-monitoring systems.
+method shows the overall and per-dimension scores as a table you can share, the
+`incl_dimensions=True` argument puts the same scores in the validation report, and
+`assert_dimension_scores()` raises an error when a dimension falls below a minimum. With `by=`, each
+of these methods works on the segments of a table, giving the scores of each group and requiring
+each group to meet the minimums. A score from one run is a snapshot, and the next chapter,
+@sec-quality-over-time, follows results and scores across many runs.

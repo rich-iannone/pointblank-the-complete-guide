@@ -230,7 +230,8 @@ sensor.
 
 For the checks that do support it, segmentation fits in with the rest of a plan. Each segment is a
 full step, so it has its own threshold results and counts toward the quality scores in
-@sec-quality-scoring like any other step. A plan can mix segmented and unsegmented steps freely.
+@sec-quality-scoring like any other step. That chapter also shows how to get separate scores for
+each segment. A plan can mix segmented and unsegmented steps freely.
 
 ## Bringing it together
 
