@@ -214,6 +214,10 @@ prices = pl.DataFrame(
 )
 ```
 
+This time the single row passes, because decimal arithmetic has none of the binary rounding that
+tripped up the float version. The same goes for the other comparison methods and the range methods
+later in this chapter, so a price check such as `col_vals_ge(columns="price", value=Decimal("0"))`
+works on a decimal column without any tolerance.
 
 ### Dates, times, and other values
 
