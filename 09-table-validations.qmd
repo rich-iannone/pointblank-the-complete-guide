@@ -69,6 +69,17 @@ The `player_id` step passes and the `customer_id` step fails, which tells you ex
 is missing. This is often the first thing to check on a table you are not familiar with or that
 someone else maintains, since everything else depends on the columns being there.
 
+
+```{python}
+typo = (
+    pb.Validate(data=game_revenue)
+    .col_exists(columns="sesion_id")
+    .interrogate()
+)
+
+typo.get_step_report(i=1)
+```
+
 ### Matching names and types
 
 Usually you care about types as well as names, and sometimes about column order too. The
