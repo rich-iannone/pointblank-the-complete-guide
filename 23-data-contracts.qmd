@@ -109,6 +109,11 @@ a top-level `contract` key.
 print(contract.to_yaml())
 ```
 
+The YAML has everything in the contract: its name, version, owner, consumers, schema, and steps.
+This works well in a repository, where a change to a rule shows up as a small diff. To go the other
+way, `from_yaml()` reads a contract from a file, and `from_dict()` rebuilds one from the dictionary
+that `to_dict()` produces.
+
 ```{python}
 restored = pb.Contract.from_dict(contract.to_dict())
 print(restored.name, "with", len(restored.steps), "steps")
