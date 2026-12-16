@@ -83,7 +83,7 @@ independently. For a row check such as `rows_distinct()`, each row of the table 
 a table check such as `col_exists()`, there is usually a single test unit standing for the table as
 a whole.
 
-![How test units relate to validation results. Each row in a column validation becomes a test unitthat either passes or fails independently.](assets/validation-test-units.png){#fig-test-units}
+![How test units relate to validation results. Each row in a column validation becomes a test unit that either passes or fails independently.](assets/validation-test-units.png){#fig-test-units}
 
 This accounting is what makes results precise. The difference between "your data failed validation"
 and "five percent of transactions have negative amounts" is the difference between knowing there is
