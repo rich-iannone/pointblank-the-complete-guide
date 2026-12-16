@@ -162,6 +162,15 @@ status 0, so a failing check does not stop a pipeline on its own. You have to as
 exit status explicitly. This keeps the commands usable for reporting without every failure halting a
 script.
 
+::: {.callout-warning}
+## Exit codes are quiet by default
+A failing check prints its failure but still exits with status 0, so adding a plain `pb validate`
+or `pb run` to a script will not stop the script when the data is bad. You have to opt in:
+`pb validate --exit-code` exits with status 1 when any check fails, and `pb run --fail-on <level>`
+exits with status 1 when a step reaches the given level. Forgetting this is the most common reason a
+command-line data quality check lets bad data through.
+:::
+
 For `pb validate`, the `--exit-code` flag gives a non-zero status when any check fails. For `pb run`,
 the `--fail-on` option takes a level. With `--fail-on any`, the command exits with status 1 if any
 step has failing test units. With `--fail-on warning`, `--fail-on error`, or `--fail-on critical`, it
