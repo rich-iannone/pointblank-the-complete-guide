@@ -556,6 +556,11 @@ absent or filled in, say), `na_pass=True` lets the null through and keeps the bl
 failures. The reverse method, `col_vals_blank()`, passes only blank strings, which suits a field
 that a fixed-width export is supposed to leave empty.
 
+If you would rather treat blank strings as missing values than as failures,
+`MissingSpec(blank_is_missing=True)` does that for the methods that take a `missing=` argument, as
+@sec-missing-data shows, and `rows_complete(blank_is_null=True)` does the same for the completeness
+checks of @sec-row-validations.
+
 ## Pattern matching
 
 Numeric bounds and set membership do not help much with structured text. Many text columns, like
