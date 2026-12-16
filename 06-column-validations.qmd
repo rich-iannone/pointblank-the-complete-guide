@@ -460,6 +460,24 @@ Let's forbid the value `other_campaign` in the `acquisition` column.
 ```
 
 There are 1,733 passing rows and 267 failing ones, which is every row tagged with `other_campaign`.
+The `acquisition` column has no nulls, but a column that does needs a decision, because a null is
+not in the forbidden set and yet tells you nothing about whether the value is acceptable. By default
+this method fails a null, and unlike `col_vals_in_set()` it has an `na_pass=` argument to let nulls
+through instead.
+
+```{python}
+(
+    pb.Validate(data=with_null)
+    .col_vals_not_in_set(columns="s", set=["b"])
+    .col_vals_not_in_set(columns="s", set=["b"], na_pass=True)
+    .interrogate()
+)
+```
+
+With the default, only `"a"` passes: `"b"` fails because it is forbidden and the null fails because
+it is missing. With `na_pass=True` the null passes as well, leaving `"b"` as the only failure. The
+two set methods arrive at the same place by different routes, since for an allowed set you list
+`None` among the allowed values and for a forbidden set you use `na_pass=`.
 
 ## Null validations
 
