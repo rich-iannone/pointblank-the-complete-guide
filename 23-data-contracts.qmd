@@ -117,6 +117,27 @@ pb.list_adapters()
 ```
 
 
+```{python}
+import json, tempfile, os
+
+schema_doc = {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+        "order_id": {"type": "string"},
+        "amount_cents": {"type": "integer", "minimum": 0},
+        "currency": {"type": "string", "enum": ["USD", "EUR", "GBP"]},
+    },
+    "required": ["order_id", "amount_cents", "currency"],
+}
+path = os.path.join(tempfile.gettempdir(), "orders.schema.json")
+open(path, "w").write(json.dumps(schema_doc))
+
+imported = pb.import_contract(path, format="json_schema")
+print(imported.summary())
+```
+
+
 ## Governance metadata
 
 
