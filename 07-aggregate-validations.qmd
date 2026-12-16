@@ -116,11 +116,11 @@ different, so it is worth choosing on purpose rather than widening it until the 
 ::: {.callout-warning}
 ## How `tol` is actually interpreted
 
-A `tol` value below 1 is treated as a proportion of the target, so `tol=0.01` means 1 percent of
-8,687.12, an allowance of about 86. A value of 1 or more is an absolute allowance in the column's
-own units, so `tol=20` accepts any sum within 20 of the target. In both cases the allowance is then
-truncated to a whole number. This means you cannot ask for "within one cent" of a large total. A
-tolerance is always either a percentage of the target or a whole number of units.
+A `tol` value below 1 is a proportion of the target, so `tol=0.01` means 1 percent of 8,687.12, an
+allowance of about 87. A value of 1 or more is an absolute allowance in the column's own units, so
+`tol=20` accepts any sum within 20 of the target. An absolute allowance smaller than 1 has to be
+written as a fraction of the target, and a proportional tolerance has no effect when the target is
+0.
 :::
 
 ## Checking an average
