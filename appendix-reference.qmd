@@ -67,6 +67,21 @@ These checks reduce a column to a single number and produce one test unit per st
 ## Checking rows and tables
 
 
+## Comparing tables
+
+These tools compare one table with another, either on their own or as steps in a plan.
+
+| To... | Use | See |
+|---|---|---|
+| find out whether, and how, two tables differ | `pb.compare()` | @sec-comparing-tables |
+| line rows up by key, by position, or as multisets | `keys=["id"]`, no `keys=`, or `keys="*"` | @sec-comparing-tables |
+| allow for renamed columns, formatting, and small numeric differences | `column_map=`, `normalize=`, `tolerance=` | @sec-comparing-tables |
+| get the rows with a given status | `rows()` on a comparison | @sec-comparing-tables |
+| see which columns account for the differences | `column_summary()` on a comparison | @sec-comparing-tables |
+| keep a comparison as data | `to_dict()`, `to_json()` | @sec-comparing-tables |
+| require a table to match a reference table | `tbl_match()` | @sec-table-validations, @sec-comparing-tables |
+| check that totals and counts agree between a source and a target | `tbl_reconcile()` | @sec-comparing-tables |
+
 ## Missing values
 
 
