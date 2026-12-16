@@ -300,6 +300,10 @@ that should be there but is missing, keep the default, because then one step cat
 out-of-range values and unexpected gaps. If missingness is the thing you want
 to measure, the methods in @sec-missing-data are a better fit than toggling `na_pass=`.
 
+Float columns have a second kind of gap. A `NaN` ("not a number") is what you get from an undefined
+calculation such as zero divided by zero, and a Pandas DataFrame uses it for a missing value in a
+numeric column. Pointblank treats `NaN` as missing in every validation method and on every backend,
+so `na_pass=` decides its fate in the same way as a null. A frame with one of each shows this.
 
 ```{python}
 gaps = pl.DataFrame({"x": [1.0, float("nan"), None, 4.0]})
