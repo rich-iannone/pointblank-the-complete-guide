@@ -69,3 +69,23 @@ adsl = pl.DataFrame({
 pb.validate_adam(adsl, dataset="ADSL").interrogate().all_passed()
 ```
 
+
+```{python}
+dm_badsex = dm.with_columns(
+    pl.Series("SEX", ["M", "F", "F", "Z"]),
+    pl.Series("RFSTDTC", ["2016-01-04", "2016-01-05", "2016-01-06", "2016-01-07"]),
+)
+
+base_passes = pb.validate_sdtm(dm_badsex, domain="DM").interrogate().all_passed()
+
+extended_passes = (
+    pb.validate_sdtm(dm_badsex, domain="DM")
+    .col_vals_in_set(columns="SEX", set=["M", "F", "U"])
+    .interrogate()
+    .all_passed()
+)
+
+print("template plan passes:", base_passes)
+print("plan with codelist passes:", extended_passes)
+```
+
