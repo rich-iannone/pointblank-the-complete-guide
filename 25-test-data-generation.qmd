@@ -13,6 +13,10 @@ rarely looks real. Pointblank can generate it for you from a description of the 
 It can also work the other way, working out that description from an existing table so you can
 generate a similar-looking synthetic version.
 
+This chapter covers both. First we describe the data we want with a schema of typed fields and
+generate rows from it. Then we profile a real table into such a schema and generate a lookalike.
+Both use the `Schema` class from @sec-table-validations, here with field definitions instead of
+plain column types.
 
 ## Describing data with fields
 
