@@ -138,6 +138,13 @@ metadata = pb.sdtm_to_metadata("DM")
 print(type(metadata).__name__)
 ```
 
+The result is a `MetadataImport` object holding the DM domain's variables and constraints, and it
+has a `to_validate()` method that builds validation steps from them. The `adam_to_metadata()`
+function does the same for ADaM templates. The `import_metadata()` function reads metadata from
+other sources, such as a Define-XML document, a SAS transport file, or an SPSS file, into the same
+kind of object, and `load_metadata_example()` returns the path to sample files you can experiment
+with. Reading XML requires the `lxml` library, so the following Define-XML example only runs once
+that is installed.
 
 ```{python}
 #| eval: false
