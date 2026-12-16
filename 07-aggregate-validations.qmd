@@ -223,6 +223,11 @@ in `pb.col()` makes the target the same aggregate of that column in the same tab
 `col_sum_le(columns="refunds", value=pb.col("revenue"))` checks that total refunds never exceed
 total revenue. Both aggregates are computed when the plan is interrogated.
 
+The more powerful option is a reference table. A new load of a table is often best judged against
+the last load that was known to be good, and the `reference=` argument of `Validate` holds that
+earlier table. When it is set, leaving out `value=` compares each aggregate with the same aggregate
+of the same column in the reference table. To show this, we split `game_revenue` by date and treat
+the first 10 days as the reference and the rest as the new load.
 
 ```{python}
 import datetime as dt
