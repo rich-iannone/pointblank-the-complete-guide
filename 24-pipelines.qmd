@@ -101,6 +101,12 @@ print("overall passed:", result.passed)
 print("transform ran:", result.transform_output is not None)
 ```
 
+The source contract fails because of the duplicate `A3`, so the pipeline stops. The overall result
+is a failure, and `transform_output` is `None` because the transformation never ran. One thing to
+watch for: in this situation `result.target_passed` reports `True`, even though the target contract
+was never checked (`result.target_validation` is `None`). So when a run might short-circuit, rely on
+`result.passed` rather than `target_passed`.
+
 
 ```{python}
 #| warning: false
