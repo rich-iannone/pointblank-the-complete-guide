@@ -22,10 +22,11 @@ library, so you can follow along, experiment, and adapt the techniques to your o
 The early chapters help build a working vocabulary of validation. You will start with the core
 workflow and learn to apply validation often (as a light touch in everyday interactive work). You'll
 then express expectations about individual column values, about whole rows, about a table's
-structure and freshness, and about column-level aggregates, and you will handle the coded missing
-values and per-segment breakdowns that real data demands. From there you will grade failures by
-severity with thresholds, respond to them automatically with actions, roll results up into quality
-scores, and present them as reports, extracts, and alerts.
+structure and freshness, and about column-level aggregates, and you will compare two versions of a
+table row by row. You will also handle the coded missing values and per-segment breakdowns that real
+data demands. From there you will grade failures by severity with thresholds, respond to them
+automatically with actions, roll results up into quality scores, present them as reports, extracts,
+and alerts, and follow them across many runs to see whether quality is getting better or worse.
 
 The later parts broaden the scope. You will see how a language model can judge data semantically and
 help write validation plans, how the same plans run from YAML, the command line, and an MCP server
