@@ -682,6 +682,28 @@ pattern. If someone later adds an `amt_shipping` column, the function picks it u
 `ends_with()` works the same way (you could use `ends_with("_id")` to run a not-null check on every
 ID column), and `matches()` takes a regular expression for cases a prefix or suffix cannot express.
 
+Functions give you separate plans, but sometimes you want the opposite: one plan assembled from
+shared pieces, so that a single report covers everything. For that, Pointblank can record steps
+without attaching them to any table. A `Steps` object takes the same validation methods as
+`Validate`, and `add_steps()` copies them into a plan.
+
+```{python}
+core_checks = (
+    pb.Steps()
+    .col_vals_not_null(columns="c")
+    .col_vals_lt(columns="a", value=7)
+)
+
+combined = (
+    pb.Validate(data=small_table, label="Core checks plus duplicates")
+    .add_steps(core_checks)
+    .rows_distinct()
+    .interrogate()
+)
+
+combined.n_failed()
+```
+
 ::: {.callout-tip}
 ## Wrap setup in a function too
 
