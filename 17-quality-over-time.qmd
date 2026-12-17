@@ -125,6 +125,11 @@ fields = ["format", "format_version", "pointblank_version", "tbl_name", "label",
 {key: record[key] for key in fields}
 ```
 
+The `format` and `format_version` fields identify the file, so a program can tell a results file
+from any other JSON and know which version of the format it holds. Other fields hold the start and
+end times of the run, its thresholds, and its owner, if one was set. Each step is a record in the
+`steps` list, with the fields of `get_json_report()` from @sec-reports-extracts and a few more. The
+row count step shows the most important additions.
 
 ```{python}
 step = record["steps"][4]
