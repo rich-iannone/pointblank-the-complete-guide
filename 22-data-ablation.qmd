@@ -126,6 +126,21 @@ Ablation(
 )
 ```
 
+The validation's target table is the training table, and its steps that check rows or cells say
+which rows each variant removes, as they do for `get_row_flags()` in @sec-training-data. The
+`metric=` names the score the verdicts are based on, and `higher_is_better=` gives its direction, so
+an error such as the MAE needs `higher_is_better=False`. The `repeats=` sets how many times each
+version is evaluated, with at least 3 needed for a verdict, and `seed=` is the seed of the first
+repeat. The `control=` chooses the control. The default, `"size_matched"`, removes as many random
+rows as the variant does, `pb.ablation.Stratified(by="origin")` removes them in proportion to the
+groups of one or more columns, and `None` leaves out the control. The `conf_level=`, `adjust=`, and
+`ci=` set the confidence level of the intervals, the method that adjusts the p-values across
+variants, and whether the intervals come from a t-test or a bootstrap. The `duplicates=` and
+`duplicates_order_by=` say which copy of a duplicated row a `rows_distinct()` step removes, and
+`max_removed=` sets the share of rows above which a variant draws a warning, since a table missing
+most of its rows says more about size than about quality. The other arguments come up later in the
+chapter.
+
 
 ```{python}
 ablation = (
