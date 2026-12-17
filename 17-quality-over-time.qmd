@@ -13,6 +13,14 @@ book_dir = os.getcwd()
 os.chdir(tempfile.mkdtemp())
 ```
 
+Every chapter so far has looked at one run of a validation. The plan is interrogated, the report is
+read, and the result decides what happens next. In production, a plan is rarely run just once. The
+same checks run on a table every night, or every hour, or every time a pipeline loads new data, and
+the questions that matter most are about the runs together. Is this failure new, or has the step
+failed like this for weeks? Is tonight's row count normal for this table? Did the completeness score
+drop, and if so, when? A single report cannot answer any of these, since it knows nothing about the
+runs that came before it.
+
 
 ## A nightly check
 
