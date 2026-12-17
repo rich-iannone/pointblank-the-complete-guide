@@ -179,9 +179,11 @@ full table twice with the same seed and warns if the results differ.
 ablation.check_determinism()
 ```
 
+The 2 evaluations agree, so the function is ready and we can run the ablation.
 
 ## Reading the report
 
+Calling `run()` trains the 45 models. Afterward, the `Ablation` object displays its report.
 
 ```{python}
 ablation.run()
