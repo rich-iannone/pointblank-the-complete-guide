@@ -78,6 +78,9 @@ validation = (
 validation
 ```
 
+The air time check fails on 80 rows, the 2 percent whose air time is in hours, since even the
+longest flight is under 12 hours. The distance check fails on 122 rows, about 3 percent. These are
+the rows a model should not learn from, and the next question is what to do with them.
 
 ## Dropping or weighting the failing rows
 
