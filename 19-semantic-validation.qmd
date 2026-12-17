@@ -261,6 +261,10 @@ stricter, which suits a rule where letting a bad row through is costly, while `"
 forgiving. The rows go to each model in turn, so the cost and the running time of the step grow with
 the number of judges.
 
+The step's results gain a `pb_votes_` column, in the step report and in the data extracts, with the
+number of judges that passed each row. The step's note gives the number of rows each model passed
+and how often the models agreed. A row on which the judges split is a good one for a person to look
+at, and a model that often disagrees with the others may not be suited to the prompt.
 
 ## Checking the model against your own labels
 
