@@ -210,6 +210,43 @@ validation.get_data_extracts(i=1, frame=True).select("doc_id", "lang", "pb_score
 ## Finding personal information
 
 
+```{.python filename="Method signature"}
+Validate.col_vals_no_pii(
+    columns,
+    entities=("email", "phone", "credit_card"),
+    na_pass=True,
+    pre=None,
+    segments=None,
+    thresholds=None,
+    actions=None,
+    brief=None,
+    active=True,
+    dimension=None
+)
+```
+
+
+```{python}
+(
+    pb.Validate(data=articles, tbl_name="articles", label="Help center articles")
+    .col_vals_no_pii(columns="text")
+    .interrogate()
+)
+```
+
+
+```{python}
+(
+    pb.Validate(data=articles, tbl_name="articles", label="Help center articles")
+    .col_vals_no_pii(
+        columns="text",
+        entities={"email": None, "phone": None, "order_id": r"ORD-[0-9]{8}"},
+    )
+    .interrogate()
+)
+```
+
+
 ## Finding near duplicates
 
 
