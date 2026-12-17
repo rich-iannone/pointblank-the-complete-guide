@@ -128,6 +128,23 @@ to each group separately.
 | run a check separately for each group | `segments=` | @sec-segmented-validation |
 | combine several values into one group | `pb.seg_group()` | @sec-segmented-validation |
 
+## Severity, responses, and notifications
+
+These tools grade failures and respond to them, whether by running code, failing a test, or telling
+someone.
+
+| To... | Use | See |
+|---|---|---|
+| set warning, error, and critical levels | `pb.Thresholds()` | @sec-thresholds-actions |
+| reach a level when a step fails more often than it usually does | `pb.Thresholds(trend=pb.trend())`, with `history=` | @sec-quality-over-time |
+| respond when a level is reached | `pb.Actions()` | @sec-thresholds-actions |
+| run something once after all steps | `pb.FinalActions()` | @sec-thresholds-actions |
+| learn about the step inside an action | `get_action_metadata()` | @sec-thresholds-actions |
+| summarize the whole run inside a final action | `get_validation_summary()` | @sec-thresholds-actions |
+| stop a notebook cell or a test when a check fails | `assert_passing()` | @sec-analysis-loop |
+| fail a test only when a level is reached | `assert_below_threshold()` | @sec-thresholds-actions |
+| post results to Slack | `send_slack_notification()` | @sec-notifications-observability |
+| send results to a monitoring system | `emit_otel()` | @sec-notifications-observability |
 
 ## Reading results
 
