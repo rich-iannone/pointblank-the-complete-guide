@@ -191,6 +191,10 @@ care.
 
 ### Choosing the columns that identify a row
 
+Two rows overlap when they have the same values in `columns=`, which by default are all the columns
+that the splits share, except the label. That default suits a table whose columns describe a record
+fully, like a table of documents, but it can mislead on a table of features. Here are the training
+rows and the holdout, cut down to the columns that the model uses.
 
 ```{python}
 model_columns = features + ["air_time"]
