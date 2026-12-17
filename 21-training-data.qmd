@@ -427,6 +427,9 @@ logs are tables that can be validated like any other. The most useful check comp
 earlier runs of the same job. After a change to the training code, such as a new data loader or a
 different numeric precision, the new run should behave like the runs before it, step by step.
 
+The `training_runs` dataset has the logs of 4 runs of a training job, with a row for every 10 steps
+up to step 2,000. The first 3 runs are reference runs of the same code, and the fourth is a run
+after a change.
 
 ```{python}
 training_runs = pb.load_dataset(dataset="training_runs", tbl_type="polars")
