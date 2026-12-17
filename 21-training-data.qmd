@@ -81,6 +81,11 @@ validation
 
 ## Dropping or weighting the failing rows
 
+Once a validation has found the bad rows, there are 2 common ways to keep them from harming a model.
+You can drop them, or you can keep every row and give the bad ones less weight in training, which
+most learning libraries allow through a `sample_weight=` argument. The `get_row_flags()` method of
+@sec-reports-extracts supports both. It returns every row of the table with a flag for each step the
+row failed, a count of the steps it failed, and a row score, the share of its checks that it passed.
 
 ```{python}
 flags = validation.get_row_flags()
