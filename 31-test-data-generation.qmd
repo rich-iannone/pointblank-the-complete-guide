@@ -180,10 +180,10 @@ name. The same test always gets the same data, and different tests get different
 
 ::: {.callout-tip}
 ## Seed or snapshot?
-A `seed` gives you the same generated data every time within a single version of Pointblank, which
-is enough when the exact values do not matter. If a test checks specific generated values, save the
-data to a file and use that instead, because a seed is not guaranteed to produce the same values
-after a library upgrade.
+A `seed` gives you the same generated data in every session as long as the version of Pointblank
+stays the same, which is enough when the exact values do not matter. If a test checks specific
+generated values, save the data to a file and use that instead, because a seed is not guaranteed to
+produce the same values after a library upgrade.
 :::
 
 ## Summary
