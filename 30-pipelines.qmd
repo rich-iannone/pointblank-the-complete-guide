@@ -220,6 +220,9 @@ Like a contract, a pipeline can be saved. The `to_yaml()` method writes the whol
 including both contracts, as YAML, and `from_yaml()` reads it back from a file. That way the
 pipeline definition can be kept in version control.
 
+## Composing pipelines
+
+
 ```{python}
 #| include: false
 import os
