@@ -398,6 +398,11 @@ set_night(pathlib.Path("results/orders_13.json"), 13)
 pb.MultiValidate.from_files("results").get_scorecard()
 ```
 
+Completeness fell by another third of a point as the payment method problem grew, and volume, which
+had been 100 percent every night, is now 0, since the row count step failed. Validity dipped by
+about a tenth of a point, since the quantity step failed slightly more often tonight. Tonight's
+plan checks the same things as the earlier ones, so the scores compare like with like, even though
+the row count step now uses a normal range instead of a fixed count.
 
 ### From the command line
 
