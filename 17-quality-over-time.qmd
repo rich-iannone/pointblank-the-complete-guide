@@ -1,0 +1,15 @@
+# Tracking Quality Across Runs {#sec-quality-over-time}
+
+```{python}
+#| include: false
+import os
+import tempfile
+
+import pointblank as pb
+pb.config(report_incl_header=False, report_incl_footer_timings=False)
+
+# This chapter writes results files, so it works in a scratch directory
+book_dir = os.getcwd()
+os.chdir(tempfile.mkdtemp())
+```
+
