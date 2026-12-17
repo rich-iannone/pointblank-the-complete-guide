@@ -6,3 +6,12 @@ import pointblank as pb
 pb.config(report_incl_header=False, report_incl_footer_timings=False)
 ```
 
+A model learns from whatever data it is given. A training table with a few hundred wrong values
+still trains, and the model it produces still makes predictions, so nothing fails and nothing raises
+an error. The damage shows up later, as a model that is worse than it could have been, or as a test
+score that is better than the model deserves. The checks of the earlier chapters work on training
+data as they do on any table, and they find the wrong values. Training data also raises questions
+that a check of a single table cannot answer: whether the rows a model is tested on were kept apart
+from the rows it learned from, whether synthetic rows resemble the real ones without copying them,
+and whether a training run behaved like the runs before it.
+
