@@ -479,6 +479,19 @@ optional = (
 optional
 ```
 
+The first step is shaded grey in the report and has no results, because `game_revenue` has no
+`revenue_usd` column, and the second runs as usual. A skipped step does not count against
+`all_passed()`, and it carries a note that says why it was skipped.
+
+```{python}
+optional.get_note(1, "active_check", format="text")
+```
+
+A companion function, `pb.has_rows()`, makes a step depend on the table's size in the same way,
+which suits checks that only make sense once a table has some minimum number of rows. Use these
+only for columns that really are optional. A required column belongs in a `col_exists()` or
+`col_schema_match()` step, where its absence is reported as a failure.
+
 ## Beyond structure
 
 A couple of table-level checks are about how much of a column is missing rather than whether the
