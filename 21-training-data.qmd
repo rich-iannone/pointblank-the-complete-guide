@@ -301,6 +301,11 @@ pb.check_splits(
 )
 ```
 
+The month is left out of `drift_columns=`, since splitting by month makes the months of the 2
+splits completely different, which the check would report as a major change. Of the other columns,
+the destination has a moderate change, with a PSI of 0.12. The report shows it with its own badge,
+though a moderate change is not counted as an issue (only a PSI of 0.2 or more is).
+
 
 ## Checking synthetic data
 
