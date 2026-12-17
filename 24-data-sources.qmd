@@ -191,6 +191,11 @@ print("polars:", first_failing_rows(gr_polars))
 print("duckdb:", first_failing_rows(gr_duckdb))
 ```
 
+Both versions find the same 74 failing rows, but the numbers differ. The Polars rows are numbered by
+their position in the frame, while the DuckDB rows are numbered in the order of `player_id`, the
+table's first column. To find a failing row in the database, use its key columns, such as
+`session_id`, rather than its row number.
+
 When the data is in a database file or server, you can connect to it with `connect_to_table()`,
 which takes a connection string and returns a table you can validate. The built-in dataset is also
 available as a DuckDB file, so we can try this here.
