@@ -249,6 +249,11 @@ MultiValidate.get_tabular_report(
 )
 ```
 
+With `mode="long"`, the default, the report puts the validation report of every run on one page.
+With `mode="wide"`, it makes a single table of steps by runs, and with `mode="summary"`, a table of
+runs. The `incl_*` options are passed on to each run's report in the long mode, as in
+`Validate.get_tabular_report()`, while `max_runs=` and `values=` shape the wide report and `by=` the
+summary.
 
 ### The long report
 
