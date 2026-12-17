@@ -635,3 +635,6 @@ check of how its columns relate. For training runs, `col_vals_within_runs()` com
 reference runs step by step, and `col_vals_not_outlier()` finds spikes. The `to_data_card()` method
 writes a data card from a validation, ready to publish with the dataset.
 
+The model in this chapter improved when the failing rows were dropped, but that is not guaranteed.
+A check can remove rows that a model needed, and whether it does is a question for measurement. The
+next chapter, @sec-data-ablation, measures the effect of each check on a model with an ablation.
