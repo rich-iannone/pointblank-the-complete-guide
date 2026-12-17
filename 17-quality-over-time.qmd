@@ -329,6 +329,14 @@ volume
 
 ### Baselines
 
+The `pb.baseline()` marker works wherever a step measures a value of the table: the `count=` of
+`row_count_match()` and `col_count_match()`, the `p=` of `col_pct_null()`, and the `value=` of the
+aggregate checks. Its `stat=` argument summarizes the earlier values as the `"last"` (the default),
+`"mean"`, `"median"`, `"min"`, or `"max"`, and `window=` limits them to the most recent runs. The
+step then runs as if that number had been written in the plan, so `tol=` and the comparison work as
+they always do. For example, `col_sum_ge(columns="revenue", value=pb.baseline(), tol=0.05)` checks
+that the night's revenue did not fall more than 5 percent below the last night's. A baseline suits a
+measure that should stay close to a recent value, where you can say how far is too far.
 
 ### Anomaly checks
 
