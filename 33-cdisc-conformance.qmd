@@ -134,9 +134,9 @@ The summary shows one entry per dataset. The `DM` plan passes all 19 of its step
 one row, the orphaned `S1-099`. You can see the full plan for a dataset with
 `cross.get_validation("AE")`, which returns an ordinary interrogated `Validate` object.
 
-Be aware that without `engine="validate"`, `validate_conformance()` runs the rule catalog instead and
-returns the same 426-rule report as `validate_sdtmig()`, which does not include the cross-dataset
-checks. For a full picture, run both the rule catalog and the cross-dataset checks.
+Be aware that without `engine="validate"`, `validate_conformance()` runs the rule catalog instead
+and returns the same 362-rule report as `validate_sdtmig()`, which does not include the
+cross-dataset checks. For a full picture, run both the rule catalog and the cross-dataset checks.
 
 ## The external CORE engine
 
