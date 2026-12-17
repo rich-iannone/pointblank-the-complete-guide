@@ -130,8 +130,8 @@ cross.summary()
 ```
 
 The summary shows one entry per dataset. The `DM` plan passes all 19 of its steps. The `AE` plan has
-12 steps and one of them fails: the check that every `USUBJID` in `AE` exists in `DM`, which fails on
-one row, the orphaned `S1-099`. You can see the full plan for a dataset with
+12 steps and one of them fails: the check that every `USUBJID` in `AE` exists in `DM`, which fails
+on one row, the orphaned `S1-099`. You can see the full plan for a dataset with
 `cross.get_validation("AE")`, which returns an ordinary interrogated `Validate` object.
 
 Be aware that without `engine="validate"`, `validate_conformance()` runs the rule catalog instead
