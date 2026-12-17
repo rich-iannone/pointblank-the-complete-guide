@@ -106,10 +106,10 @@ would write the equivalent check in code.
 
 ## Multimodal attachments
 
-Sometimes the standard depends on reference material that is hard to put into words, such as a
-brand style guide or a diagram. The `attachments=` argument accepts images (`.png`, `.jpg`,
-`.jpeg`, `.gif`, and `.webp`) and PDFs, and sends them to the model as context that applies to every
-row. Each row's own values are still sent as data.
+Sometimes the standard depends on reference material that is hard to put into words, such as a brand
+style guide or a diagram. The `attachments=` argument accepts images (`.png`, `.jpg`, `.jpeg`,
+`.gif`, and `.webp`) and PDFs, and sends them to the model as context that applies to every row.
+Each row's own values are still sent as data.
 
 ```{python}
 #| eval: false
