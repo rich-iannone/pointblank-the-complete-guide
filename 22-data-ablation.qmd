@@ -202,6 +202,13 @@ miles hurts, raising the MAE by 0.312 minutes over its control. The variant that
 of every check still helps, with an MAE of 8.487, but it does worse than removing the air times in
 hours alone, because it carries the harm of the third check with it.
 
+The header shows why the third check hurts. The holdout set is clean, yet its health score is 98.33
+rather than 100, and the only check it fails is the third. The 182 rows are real flights to San
+Francisco, Honolulu, and other airports in the West, and the holdout has 100 flights like them. A
+model trained without them has never seen a flight longer than 2,500 miles, so it predicts their air
+times badly. A check that fails on data known to be good is a sign that the rule is wrong, and
+`holdout=` puts that sign in the report.
+
 
 ```{python}
 ablation.get_effects().select(
