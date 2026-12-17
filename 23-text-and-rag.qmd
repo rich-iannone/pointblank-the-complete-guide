@@ -469,10 +469,94 @@ validation.get_data_extracts(i=1, frame=True).select("conv_id", "pb_match_")
 ## Splits and synthetic text
 
 
+```{python}
+train_tickets = pl.DataFrame(
+    {
+        "text": [
+            "The app stopped syncing my notes after the last update.",
+            "Notes I wrote on my laptop never show up on my phone.",
+            "Sync takes several minutes every time I open the app.",
+            "I was charged twice for my subscription this month.",
+            "How do I switch from the monthly plan to the yearly plan?",
+            "My card was declined when I tried to renew.",
+            "I forgot my password and the reset email never arrived.",
+            "I can't sign in with my work account.",
+            "How do I change the email address on my account?",
+            "The PDF export cuts off the last page of my notebook.",
+            "Exported Markdown files lose the images from my notes.",
+            "Can I export a whole notebook at once?",
+        ],
+        "topic": ["sync"] * 3 + ["billing"] * 3 + ["account"] * 3 + ["export"] * 3,
+    }
+)
+
+test_tickets = pl.DataFrame(
+    {
+        "text": [
+            "The app stopped syncing my notes after the last update!",
+            "i was charged TWICE for my subscription this month",
+            "Shared notes open as read-only for everyone on my team.",
+            "My notes are not syncing between my tablet and my phone.",
+            "The yearly plan costs more than the price on the website.",
+            "I can't sign in after changing my password.",
+        ],
+        "topic": ["sync", "billing", "sharing", "sync", "billing", "account"],
+    }
+)
+```
+
+
 ### Leaks between splits
 
 
+```{python}
+splits = pb.check_splits(
+    train=train_tickets, test=test_tickets, columns="text", label="topic", near=True
+)
+
+splits
+```
+
+
+```{python}
+splits.get_overlap("train", "test")
+```
+
+
 ### Synthetic text
+
+
+```{python}
+problems = ["syncing", "billing", "signing in", "exporting"]
+
+synthetic_tickets = pl.DataFrame(
+    {
+        "text": [f"I have a problem with {p} in the app." for p in problems]
+        + [f"I need help with {p} my notes." for p in problems]
+        + [
+            "The app stopped syncing my notes after the latest update.",
+            "I was charged twice for my plan this month.",
+            "Why can't I sign in with my work account?",
+            "The PDF export cuts off the last page of my notebook!",
+        ],
+        "topic": ["sync", "billing", "account", "export"] * 3,
+    }
+)
+
+synthetic = pb.check_synthetic(synthetic_tickets, train_tickets, text="text")
+
+synthetic
+```
+
+
+```{python}
+synthetic.get_copies()
+```
+
+
+```{python}
+pb.check_synthetic(synthetic_tickets, train_tickets, text="text", threshold=0.5).get_copies()
+```
 
 
 ## Scoring rows with a model
