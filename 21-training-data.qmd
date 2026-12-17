@@ -129,6 +129,12 @@ row weighted by its row score.
 }
 ```
 
+Trained on every row, the model's predictions are off by 9.12 minutes on average. Dropping the
+failing rows brings the error down to 8.01 minutes, an improvement of about 12 percent from 2 simple
+checks. Weighting the rows helps less, with an error of 8.28 minutes. A row that failed 1 check
+still counts half as much as a good row, so an air time of 2.5, a flight of 150 minutes recorded in
+hours, still pulls down the predictions for its distance.
+
 
 ## Checking the splits
 
