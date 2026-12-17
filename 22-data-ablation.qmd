@@ -241,6 +241,9 @@ change is worth the rows it costs.
 
 ### Another model, another verdict
 
+Our evaluation function is a few lines of scikit-learn code, and most evaluation functions for
+scikit-learn models look much the same. The `sklearn_evaluator()` function of `pb.ablation` writes
+one for us.
 
 ```{.python filename="Function signature"}
 ablation.sklearn_evaluator(
