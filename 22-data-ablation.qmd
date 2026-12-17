@@ -371,6 +371,9 @@ settings and seeds are the same.
 from_yaml.run().get_effects().equals(ablation.get_effects())
 ```
 
+For configurations composed with Hydra (@sec-yaml-workflows), `hydra_ablation()` does the same. An
+ablation can also be chosen as an option of the `pointblank/ablation` config group, so a single
+validation can be measured in several ways by switching that option on the command line.
 
 ## Recording what the ablation found
 
