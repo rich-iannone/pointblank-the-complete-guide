@@ -16,8 +16,8 @@ These notifications are sent through the actions from @sec-thresholds-actions, s
 when they run. A step action runs when an individual check reaches a threshold, which suits an
 urgent alert about one check. A final action runs once after the whole plan and sees the complete
 results, which suits a summary of the run. Pointblank includes two ready-made notifiers, one for
-Slack and one for OpenTelemetry, and you can write your own for anything else. We use
-`game_revenue` for the examples that run.
+Slack and one for OpenTelemetry, and you can write your own for anything else. We use `game_revenue`
+for the examples that run.
 
 ```{python}
 game_revenue = pb.load_dataset(dataset="game_revenue", tbl_type="polars")
