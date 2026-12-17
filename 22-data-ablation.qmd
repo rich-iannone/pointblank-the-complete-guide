@@ -296,6 +296,8 @@ not part of the key, so change `evaluate_version=` whenever the model or its tra
 `max_workers=` argument of `run()` makes several evaluations at once, in threads by default or in
 separate processes with `executor="process"`, and the results are the same either way.
 
+When the training has to happen elsewhere, `export()` writes every version of the table that a run
+would evaluate to a directory. The ablation needs no `evaluate=` function for this.
 
 ```{python}
 import tempfile
