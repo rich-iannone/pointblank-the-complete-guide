@@ -218,6 +218,11 @@ shares = (
 shares.get_shapley()
 ```
 
+Our checks fail almost entirely different rows, so the Shapley values are close to the effects of
+`drop_each()`: −1.166 for the air time check, +0.011 for the zero distances, and +0.368 for the
+distance limit. They add up to −0.786, the effect of removing the rows of all 3 checks against its
+control. With checks that overlap, such as 2 range checks on the same column with different limits,
+the Shapley values differ much more from the separate effects, and they are the fairer measure.
 
 ### Other combinations
 
