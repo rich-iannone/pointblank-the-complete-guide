@@ -25,6 +25,46 @@ runs that came before it.
 ## A nightly check
 
 
+```{python}
+import polars as pl
+
+global_sales = pb.load_dataset(dataset="global_sales", tbl_type="polars")
+
+
+def nightly_orders(night, n_rows, missing_payment=0.0):
+    orders = global_sales.sample(n=n_rows, seed=night)
+    n_missing = round(missing_payment * n_rows)
+    return orders.with_columns(
+        pl.when(pl.int_range(pl.len()) < n_missing)
+        .then(None)
+        .otherwise(pl.col("payment_method"))
+        .alias("payment_method")
+    )
+```
+
+
+```{python}
+def check_orders(orders):
+    return (
+        pb.Validate(
+            data=orders,
+            tbl_name="orders",
+            label="Nightly orders check",
+            thresholds=pb.Thresholds(warning=0.01, error=0.05, critical=0.10),
+        )
+        .col_vals_not_null(columns=["customer_id", "payment_method"])
+        .col_vals_between(columns="quantity", left=1, right=100)
+        .col_vals_gt(columns="price", value=0)
+        .row_count_match(count=3000, tol=0.1)
+        .interrogate()
+    )
+
+
+first_night = check_orders(nightly_orders(night=1, n_rows=3012))
+first_night
+```
+
+
 ## Saving the results of a run
 
 
