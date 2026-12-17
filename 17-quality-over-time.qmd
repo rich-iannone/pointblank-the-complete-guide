@@ -189,6 +189,10 @@ MultiValidate.get_tabular_report(
 
 ### The long report
 
+Displaying a `MultiValidate` object shows the long report. Each run is in a section that opens and
+closes, and the sections of runs with failing steps start open, which here would be all 12. With
+`expand="none"`, every section starts closed and the page shows only the line that sums up each run.
+
 
 ### The summary report
 
