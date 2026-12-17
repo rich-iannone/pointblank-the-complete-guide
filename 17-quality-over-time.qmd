@@ -433,6 +433,12 @@ volume = (
 volume
 ```
 
+The fixed check passes, since 2,820 is within 10 percent of 3,000, but the other two fail. The
+VALUES column of the second step shows the baseline it used, 2,994 rows, and tonight's count is 5.8
+percent below it. The third step shows a normal range of 2,924 to 3,075 rows, and tonight's count is
+well under it. The notes below the report say where each expected value came from: the median of
+the runs from December 6 to December 12 for the baseline, and the median plus or minus three scaled
+median absolute deviations of all 12 runs for the range.
 
 ### Baselines
 
