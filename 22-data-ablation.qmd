@@ -14,3 +14,45 @@ hold a check that looks sensible and still makes a model worse, by removing rows
 validation cannot settle these questions by itself, since a check knows whether a row meets its rule
 but not whether the row matters to a model.
 
+
+## How an ablation works
+
+
+## Setting up the experiment
+
+
+## Reading the report
+
+
+### Another model, another verdict
+
+
+## Testing combinations of checks
+
+
+### Leaving one check out
+
+
+### Sharing the credit
+
+
+### Other combinations
+
+
+## Sweeping the bounds of a check
+
+
+## Measuring what a defect costs
+
+
+## Training the models elsewhere
+
+
+## Ablations in YAML
+
+
+## Recording what the ablation found
+
+
+## Summary
+
