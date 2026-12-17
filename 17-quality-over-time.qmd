@@ -397,6 +397,7 @@ not change any step's key, so the steps keep their history when you switch.
 
 ## Keeping the history going
 
+Tonight's results join the history the same way the others did, and tomorrow's check will see them.
 
 ```{python}
 pb.write_results(checked, "orders_13", path="results", metadata={"job": "nightly"})
@@ -450,6 +451,9 @@ steps:
       count: pb.anomaly()
 ```
 
+The `trend` entry takes the arguments of `pb.trend()`, and `count: pb.anomaly()` is written as it
+would be in Python. The `--write-results` option of `pb run` writes a results file for each run,
+named by the time the run ended and the table name, and `pb report` reads a directory of them.
 
 ```{.bash filename="Terminal"}
 pb run orders.yaml --write-results results --fail-on error
