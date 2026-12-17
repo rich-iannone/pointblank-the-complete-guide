@@ -29,6 +29,11 @@ and thresholds that respond when a step fails more often than it usually does.
 
 ## A nightly check
 
+To have a history to work with, we need a job that runs many times. The running example is a
+nightly check of the day's orders, simulated with samples of the `global_sales` dataset. Each night
+is a random sample of about 3,000 of its 50,000 rows, and the function below makes one. It takes the
+night's number, which also seeds the sample, the number of rows, and the fraction of orders whose
+payment method goes missing.
 
 ```{python}
 import polars as pl
