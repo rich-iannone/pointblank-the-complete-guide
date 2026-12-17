@@ -451,3 +451,11 @@ the effects, and the results of the holdout's checks.
 
 ## Summary
 
+An ablation measures what each check of a validation does for a model. It trains the model without
+the rows that fail a check and compares the result with the model trained on the full table and
+with one trained after removing as many random rows, so that the effect of the failing rows is
+separated from the effect of having fewer rows. Each version is evaluated several times with paired
+seeds, and each variant gets a verdict of helps, hurts, or inconclusive. Pointblank never trains a
+model itself. It calls an `evaluate=` function that you write or that `sklearn_evaluator()` writes
+for you, and `export()` and `load_results()` move the training elsewhere when it has to run there.
+
