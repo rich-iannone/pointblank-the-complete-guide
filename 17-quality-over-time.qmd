@@ -112,6 +112,37 @@ restored
 ## Twelve nights of results
 
 
+```{python}
+sizes = [3012, 2987, 3040, 2961, 3005, 2978, 3021, 2994, 3033, 2969, 3008, 2990]
+missing = [0, 0, 0, 0, 0, 0, 0, 0, 0.004, 0.011, 0.022, 0.036]
+
+for night, (n_rows, missing_payment) in enumerate(zip(sizes, missing), start=1):
+    validation = check_orders(nightly_orders(night, n_rows, missing_payment))
+    pb.write_results(
+        validation, f"orders_{night:02d}", path="results", metadata={"job": "nightly"}
+    )
+```
+
+```{python}
+#| include: false
+# The runs above all ended a moment ago, so give them the times of 12 nightly runs
+import datetime
+import pathlib
+
+
+def set_night(path, night):
+    record = json.loads(path.read_text())
+    end = datetime.datetime(2026, 12, night, 2, 0, 12, tzinfo=datetime.timezone.utc)
+    record["time_start"] = (end - datetime.timedelta(seconds=2)).isoformat()
+    record["time_end"] = end.isoformat()
+    path.write_text(json.dumps(record))
+
+
+for night, path in enumerate(sorted(pathlib.Path("results").glob("orders_*.json")), start=1):
+    set_night(path, night)
+```
+
+
 ## Collecting runs with MultiValidate
 
 
