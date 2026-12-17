@@ -209,6 +209,15 @@ model trained without them has never seen a flight longer than 2,500 miles, so i
 times badly. A check that fails on data known to be good is a sign that the rule is wrong, and
 `holdout=` puts that sign in the report.
 
+The zero distances are a different case. They are plainly wrong, yet removing them makes no clear
+difference to this model. A random forest can set the rows with a distance of 0 apart from the rest
+with a single split, and each of its 50 trees has such a split, while the shortest flight in the
+holdout covers 94 miles. Most of what the model learns from those rows ends up in branches that no
+holdout flight reaches. Another kind of model can be less forgiving, as we see below.
+
+The numbers behind the report are in the table that `get_effects()` returns. It has a row for each
+variant, with the means, the differences and their intervals, the p-values before and after the
+adjustment, and the verdicts. We select a few of its columns.
 
 ```{python}
 ablation.get_effects().select(
