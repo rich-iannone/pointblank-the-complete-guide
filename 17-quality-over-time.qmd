@@ -361,6 +361,10 @@ units of all runs, and with `by="run"`, a dictionary of scores for each run, key
 nights.get_health_score(by="run")
 ```
 
+The health score of each night is the one in the summary report, from 99.49 on the first night to
+98.55 on the twelfth. The `by=` argument also takes `"tbl_name"` and `"label"`, for the scores of
+each table or each label over all of its runs. The scorecard shows the same history for each
+dimension.
 
 ```{python}
 nights.get_scorecard()
