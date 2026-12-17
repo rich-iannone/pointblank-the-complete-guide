@@ -562,7 +562,80 @@ pb.check_synthetic(synthetic_tickets, train_tickets, text="text", threshold=0.5)
 ## Scoring rows with a model
 
 
+```{.python filename="Method signature"}
+Validate.col_vals_scored(
+    columns,
+    scorer,
+    min_val=None,
+    max_val=None,
+    na_pass=False,
+    cache=True,
+    keep_scores=True,
+    pre=None,
+    segments=None,
+    thresholds=None,
+    actions=None,
+    brief=None,
+    active=True,
+    dimension=None
+)
+```
+
+
 ### Scorers for common models
+
+
+```{python}
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+vectorizer = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5)).fit(articles["text"])
+
+
+def embed(texts):
+    return vectorizer.transform(texts).toarray()
+
+
+answerable = pb.scorers.embedding_similarity(
+    reference=articles["text"].to_list(), embedder=embed
+)
+
+validation = (
+    pb.Validate(data=queries, tbl_name="queries", label="Evaluation questions")
+    .col_vals_scored(columns="query", scorer=answerable, min_val=0.15)
+    .interrogate()
+)
+
+validation
+```
+
+
+```{python}
+validation.get_row_flags().select("query", "pb_score_1_")
+```
+
+
+```{python}
+#| eval: false
+answerable = pb.scorers.embedding_similarity(
+    reference=articles["text"].to_list(), embedder="all-MiniLM-L6-v2"
+)
+```
+
+
+```{python}
+#| eval: false
+(
+    pb.Validate(data=articles, tbl_name="articles")
+    .col_vals_scored(
+        columns="text",
+        scorer=pb.scorers.classifier(
+            hf_model="HuggingFaceFW/fineweb-edu-classifier", function_to_apply="none"
+        ),
+        min_val=2.5,
+    )
+    .interrogate()
+)
+```
 
 
 ### The score cache
