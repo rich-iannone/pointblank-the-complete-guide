@@ -158,7 +158,7 @@ With these thresholds, a step reaches the warning level when 5 percent or more o
 fail, or when its failure rate is at least 2 percentage points above its median over the last seven
 runs. The earlier runs come from the `history=` argument of `Validate`, which is why a plan with a
 trend also needs a `tbl_name=` to identify the table. Saving results and building that history is
-the subject of @sec-quality-over-time, which shows trend thresholds working on a week of runs.
+the subject of @sec-quality-over-time, which shows trend thresholds working on 12 nights of runs.
 
 ## Reading threshold results
 
