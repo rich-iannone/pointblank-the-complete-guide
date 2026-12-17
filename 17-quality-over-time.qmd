@@ -204,6 +204,12 @@ for night, path in enumerate(sorted(pathlib.Path("results").glob("orders_*.json"
     set_night(path, night)
 ```
 
+The directory now has a file for each night, from `orders_01.json` to `orders_12.json`, and the
+nights ran from December 1 to December 12. Each run gets a file of its own, written when the run
+ends, so a job never has to read or rewrite the history to add to it. The file names keep the runs
+in order when they are listed, but Pointblank does not rely on them, since it orders runs by the
+time they ended. Each file is also written in a single step, so another job reading the directory
+never sees a partly written file.
 
 ## Collecting runs with MultiValidate
 
