@@ -204,6 +204,12 @@ pb.check_splits(
 ).issues
 ```
 
+The check finds that a third of the holdout is also in the training rows, though the 2 were taken
+from different flights. The overlapping rows are different flights with the same month, hour, and
+distance, as the flights of a busy route have every day. For this model, they are not leaks. A new
+flight on a busy route looks the same to the model, and testing on such flights is fair. The columns
+of overlap should identify a flight instead, and in `nycflights`, the date, the carrier, the flight
+number, and the origin do.
 
 ```{python}
 flight_id = ["month", "day", "carrier", "flight", "origin"]
