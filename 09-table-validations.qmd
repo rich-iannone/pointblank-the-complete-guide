@@ -467,6 +467,18 @@ positive, and they flag the 22 rows that share a session and timestamp (the same
 in @sec-row-validations). Reading from top to bottom, you can see that the table is structurally
 sound and that the only issue is that small set of duplicate events.
 
+
+```{python}
+optional = (
+    pb.Validate(data=game_revenue)
+    .col_vals_gt(columns="revenue_usd", value=0, active=pb.has_columns("revenue_usd"))
+    .col_vals_gt(columns="item_revenue", value=0, active=pb.has_columns("item_revenue"))
+    .interrogate()
+)
+
+optional
+```
+
 ## Beyond structure
 
 A couple of table-level checks are about how much of a column is missing rather than whether the
