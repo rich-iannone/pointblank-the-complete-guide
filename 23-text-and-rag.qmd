@@ -347,10 +347,123 @@ conversations = pl.DataFrame(
 ### The structure of a conversation
 
 
+```{.python filename="Method signature"}
+Validate.col_vals_chat_format(
+    columns,
+    roles=("system", "user", "assistant"),
+    alternate=True,
+    first_role=None,
+    last_role=None,
+    allow_empty=False,
+    role_key="role",
+    content_key="content",
+    na_pass=False,
+    pre=None,
+    segments=None,
+    thresholds=None,
+    actions=None,
+    brief=None,
+    active=True,
+    dimension=None
+)
+```
+
+
+```{python}
+validation = (
+    pb.Validate(data=conversations, tbl_name="conversations", label="Support conversations")
+    .col_vals_chat_format(columns="messages", first_role="user", last_role="assistant")
+    .interrogate()
+)
+
+validation
+```
+
+
+```{python}
+validation.get_data_extracts(i=1, frame=True).select("conv_id", "pb_reason_")
+```
+
+
 ### Personal information in messages
 
 
+```{python}
+def contents(tbl):
+    return tbl.with_columns(
+        text=pl.col("messages")
+        .list.eval(pl.element().struct.field("content"))
+        .list.join("\n")
+    )
+
+
+(
+    pb.Validate(data=conversations, tbl_name="conversations", label="Support conversations")
+    .col_vals_no_pii(columns="text", pre=contents)
+    .interrogate()
+)
+```
+
+
 ### Contamination with test questions
+
+
+```{python}
+queries = pl.DataFrame(
+    {
+        "query": [
+            "How do I export a notebook as a PDF?",
+            "Why is a note missing on my other device?",
+            "How can I let a colleague edit my note?",
+            "When does my subscription renew?",
+            "how do I export a notebook as a PDF",
+            "How do I restore a deleted note?",
+            "How do I change my plan?",
+        ],
+        "doc_id": ["export", "sync", "share", "billing", "export", "restore", "billing"],
+        "passage": [
+            "Open the notebook, choose Export from the menu, and pick a format.",
+            "If a note does not appear on another device, check that both devices are online.",
+            "Choose whether they can edit the note or only read it.",
+            "Your subscription renews each month on the day that you first subscribed.",
+            "Open the notebook, choose Export from the menu, and pick a format.",
+            "Deleted notes stay in the trash for thirty days and can be restored from there.",
+            "You can stop sharing at any time from the same menu.",
+        ],
+    }
+)
+```
+
+
+```{.python filename="Method signature"}
+Validate.rows_not_contaminated(
+    columns,
+    reference,
+    reference_columns=None,
+    method="ngram",
+    ngram=None,
+    threshold=0.8,
+    num_perm=128,
+    pre=None,
+    segments=None,
+    thresholds=None,
+    actions=None,
+    brief=None,
+    active=True,
+    dimension=None
+)
+```
+
+
+```{python}
+validation = (
+    pb.Validate(data=conversations, tbl_name="conversations", label="Support conversations")
+    .rows_not_contaminated(columns="messages", reference=queries, reference_columns="query")
+    .interrogate()
+)
+
+validation.get_data_extracts(i=1, frame=True).select("conv_id", "pb_match_")
+```
 
 
 ## Splits and synthetic text
