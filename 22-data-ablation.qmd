@@ -378,6 +378,10 @@ makes no clear difference to this model, and the distance limit should go.
 
 ## Sweeping the bounds of a check
 
+A check that helps can still have its bounds in the wrong place. The air time check accepts flights
+from 20 to 700 minutes, and 20 minutes was chosen by looking at the shortest real flights. A lower
+limit that is too low lets some of the air times in hours through, and one that is too high removes
+real short flights. The `sweep_step()` method measures this trade.
 
 ```{.python filename="Method signature"}
 Ablation.sweep_step(
