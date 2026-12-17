@@ -222,6 +222,12 @@ check found no issues, so it confirms that the holdout is independent of the tra
 
 ### Finding a leak
 
+Leaks usually come from a step that was added later. Suppose a validation split for tuning the
+model is made after the training and test splits, by sampling 1,000 flights. Sampling them from all
+6,000 flights, rather than from the flights not yet used, is an easy mistake to make, and a check of
+the 3 splits shows it at once. We pass the model's features as `drift_columns=`. By default, the
+check compares every numeric column that the splits share, which here would include the flight
+number, an identifier whose distribution says nothing about the model.
 
 ```{python}
 valid = flights.sample(n=1000, seed=7)
