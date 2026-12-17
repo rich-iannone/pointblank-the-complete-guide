@@ -338,6 +338,13 @@ that chapter.
 
 ### Sharing the credit
 
+When checks overlap a great deal, neither their separate effects nor their effects on top of the
+others say which check deserves the credit. The `shapley()` method divides the effect of removing
+the rows of every check among the checks, the way the Shapley value of game theory divides a payout
+among players. Each check gets its average contribution over the orders in which the checks could be
+added, and the values add up to the effect of removing the rows of every check. For up to 5 checks,
+it evaluates every combination of them and the values are exact. With more, it averages over
+`permutations=` random orders, 200 by default. The `get_shapley()` method returns the values.
 
 ```{python}
 shares = (
