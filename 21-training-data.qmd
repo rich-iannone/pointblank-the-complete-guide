@@ -610,6 +610,13 @@ score and the score of each dimension, and lists each step by its brief, with th
 passed. The sections on bias and citation are left for someone to fill in. With `path="README.md"`,
 the card is also written to a file, which can go with the dataset as its `README.md`.
 
+The other format, `format="datasheet"`, answers the questions of *Datasheets for Datasets* (Gebru et
+al., 2021), in sections on the motivation, composition, collection, preprocessing, uses,
+distribution, and maintenance of the data. Its preprocessing section asks whether the data was
+cleaned and whether the effect of the cleaning was measured. The `ablation=` argument adds that
+measured effect, check by check, which @sec-data-ablation shows how to produce. For a dataset whose
+steps are segmented, `by=` adds a table of the scores of each segment, such as each language of a
+multilingual dataset.
 
 ## Summary
 
