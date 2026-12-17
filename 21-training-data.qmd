@@ -247,6 +247,12 @@ in place of the real data, because much of them is the real data.
 
 ## Checking training runs
 
+Training data is not the only data in a machine learning project. A training job logs metrics as it
+runs, such as the loss, the size of the gradients, the throughput, and the memory used, and those
+logs are tables that can be validated like any other. The most useful check compares a run with
+earlier runs of the same job. After a change to the training code, such as a new data loader or a
+different numeric precision, the new run should behave like the runs before it, step by step.
+
 
 ```{python}
 training_runs = pb.load_dataset(dataset="training_runs", tbl_type="polars")
