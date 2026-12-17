@@ -300,6 +300,14 @@ results.filter((pl.col("columns") == "payment_method") & (pl.col("run") >= 7)).s
 )
 ```
 
+The number of missing payment methods goes from 0 to 12, 33, 66, and 108 over the last four
+nights, and the warning column turns true on the tenth. A filter on `step_key` would pick out the
+same rows, and grouping by it is how you follow every step at once. The `shape=` argument gives the
+other tables behind the reports. With `shape="wide"`, there is a row for each step and a column for
+each run, as in the wide report. With `shape="summary"`, there is a row for each run, with its
+status, step counts, and health score, and `shape="dimensions"` has a row for each dimension of each
+run, with its score. The last one is the quickest way to chart the scores over time with a plotting
+library.
 
 ## Comparing a run with its history
 
