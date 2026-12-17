@@ -437,3 +437,14 @@ os.chdir(book_dir)
 
 ## Summary
 
+A validation that runs on a schedule builds a history, and Pointblank keeps it in results files.
+The `pb.write_results()` function writes one run to a JSON file with its metadata, every step's
+results, and the values its measuring steps found, but none of the data. The `pb.read_results()`
+function reads a file back into a validation whose reports and verdicts work as before. The
+`MultiValidate` class collects many runs, from validation objects or with `from_files()`, and
+reports on them together: the long report puts every run's report on one page, the summary report
+ranks the runs by status, and the wide report follows each step across the runs, matched by its
+step key, with `values="measure"` for the measures. The roll-up methods give verdicts on the whole
+set, the scoring methods and the scorecard follow the quality dimensions over time, and
+`get_dataframe()` gives all of it as data.
+
