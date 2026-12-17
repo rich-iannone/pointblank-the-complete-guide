@@ -148,6 +148,14 @@ from `small_table`. If a column holds names, account numbers, or other identifie
 inferred schema and replace those fields (for example, with a preset or a pattern) before generating
 data to share.
 
+A lookalike keeps each column's range or set of values, but not how the values are spread over it,
+since every value is drawn evenly from its range or set. A column that is skewed in the real table,
+with most values near one end of its range, comes out evenly spread in the lookalike. That is fine
+for testing a plan, which mostly cares about ranges and sets. When the synthetic table has to stand
+in for the real one, as training data for a model, the `check_synthetic()` function of
+@sec-training-data measures how far each column has moved from the real data, and that chapter shows
+a lookalike made with `schema_from_tbl()` failing it on skewed columns.
+
 Note also that a field schema like this one is for generating data. It is not the kind of schema
 that `col_schema_match()` from @sec-table-validations expects, and passing it to that method raises
 a `TypeError`.
