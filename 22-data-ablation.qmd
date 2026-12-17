@@ -438,6 +438,13 @@ Ablation.inject(
 )
 ```
 
+The `corruption=` is one of the built-in defects or a function that corrupts a value. The built-in
+defects are `"null"`, which replaces a value with a missing one, `"shuffle"`, which swaps values
+among the corrupted rows, `"truncate"`, which cuts a text in half, and `"duplicate"`, which copies
+whole rows. The `column=` is the column to corrupt, which `step=` can supply instead when it names
+the step that checks for the defect. The `rates=` are the shares of rows to corrupt, 1, 5, and 10
+percent by default. Our defect is an air time recorded in hours, which a function that divides by 60
+produces, and step 1 checks for it.
 
 ```{python}
 def hours(minutes):
