@@ -103,6 +103,11 @@ pb.write_results(
 )
 ```
 
+The `filename=` gets a `.json` extension if it lacks one, and `path=` names a directory to write to,
+which is created if it does not exist. The `metadata=` argument takes a dictionary of anything worth
+recording about the run, such as the name of the job, the environment, or the commit of the code
+that ran. The `run_id=` argument sets the ID of the run, which is otherwise a new random one. Here
+is the first night, written to a `results` directory.
 
 ```{python}
 pb.write_results(first_night, "orders_01", path="results", metadata={"job": "nightly"})
