@@ -126,6 +126,21 @@ a number. This is different from a validation failure, since the check could not
 validation behaves strangely on a Pandas DataFrame, check the column's dtype first. Converting the
 column to a single type, or reading the source file with stricter type settings, fixes the problem.
 
+
+```{python}
+sales_arrow = sales.to_arrow()
+
+arrow_validation = (
+    pb.Validate(data=sales_arrow)
+    .col_vals_gt(columns="amount", value=0)
+    .col_vals_not_null(columns="customer_id")
+    .interrogate()
+)
+
+print(arrow_validation.n_failed())
+print(type(arrow_validation.get_data_extracts(i=1)[1]).__name__)
+```
+
 ## Databases and query pushdown
 
 Validating a database table works the same way. The built-in dataset loaded with
