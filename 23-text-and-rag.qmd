@@ -109,6 +109,22 @@ Validate.col_vals_text_quality(
 ```
 
 
+```{python}
+validation = (
+    pb.Validate(data=articles, tbl_name="articles", label="Help center articles")
+    .col_vals_text_quality(columns="text", min_words=25)
+    .interrogate()
+)
+
+validation
+```
+
+
+```{python}
+validation.get_data_extracts(i=7, frame=True).select("doc_id", "lang", "pb_score_")
+```
+
+
 ### Length in tokens
 
 
