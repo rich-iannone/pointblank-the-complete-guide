@@ -225,6 +225,19 @@ ablation.get_effects().select(
 )
 ```
 
+The adjusted p-values show how clear each verdict is. The air time check has an adjusted p-value of
+0.0002 and the distance limit 0.017, both below the 0.05 that a verdict needs at the default
+confidence level of 95 percent, while the zero distances have 0.52. The table is the place to start
+for plots of an ablation, or for comparing the ablations of 2 versions of a dataset.
+
+::: {.callout-note}
+## A clear verdict is not a large effect
+
+A verdict says whether a difference is larger than the noise of training, not whether it is large
+enough to matter. With enough repeats, a difference of a few seconds in the MAE can earn a verdict.
+Read the size of the difference and its interval along with the verdict, and decide whether the
+change is worth the rows it costs.
+:::
 
 ### Another model, another verdict
 
