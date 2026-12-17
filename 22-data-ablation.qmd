@@ -547,6 +547,11 @@ remote.load_results(directory)
 remote.get_effects().equals(ablation.get_effects())
 ```
 
+The `load_results()` method reads the results, checks the fingerprints in the manifest against the
+ablation to make sure they belong to the same data and the same versions of the table, and computes
+the effects. They are the same as those of the run earlier in the chapter, since every version was
+trained with the same seeds. A training pipeline that loads its own data can also be called with the
+numbers of the rows to keep instead of a table, by setting `pass_as="row_index"`.
 
 ## Ablations in YAML
 
