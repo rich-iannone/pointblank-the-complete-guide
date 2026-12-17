@@ -393,6 +393,7 @@ pb.write_results(checked, "orders_13", path="results", metadata={"job": "nightly
 set_night(pathlib.Path("results/orders_13.json"), 13)
 ```
 
+With 13 runs on disk, the scorecard shows what tonight did to the dimension scores.
 
 ```{python}
 pb.MultiValidate.from_files("results").get_scorecard()
