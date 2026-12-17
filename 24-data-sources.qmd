@@ -176,6 +176,16 @@ leave the database are the failing ones collected for the extracts of @sec-repor
 data, `interrogate(collect_extracts=False)` keeps every row in the database.
 :::
 
+
+```{python}
+def first_failing_rows(tbl):
+    validation = pb.Validate(tbl).col_vals_lt("session_duration", 40).interrogate()
+    return validation.get_data_extracts(i=1, frame=True)["_row_num_"].head(5).to_list()
+
+print("polars:", first_failing_rows(gr_polars))
+print("duckdb:", first_failing_rows(gr_duckdb))
+```
+
 When the data is in a database file or server, you can connect to it with `connect_to_table()`,
 which takes a connection string and returns a table you can validate. The built-in dataset is also
 available as a DuckDB file, so we can try this here.
