@@ -311,5 +311,24 @@ run_check
 ## Documenting the data with a data card
 
 
+```{.python filename="Method signature"}
+Validate.to_data_card(
+    format="huggingface",
+    path=None,
+    ablation=None,
+    title=None,
+    description=None,
+    license=None,
+    language=None,
+    source=None,
+    citation=None,
+    column_descriptions=None,
+    by=None,
+    lang=None,
+    locale=None
+)
+```
+
+
 ## Summary
 
