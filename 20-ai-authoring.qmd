@@ -76,6 +76,18 @@ Check every generated range and set, and replace observed values with intended o
 it. Otherwise a check that only describes today's data will fail on tomorrow's normal data.
 :::
 
+## Drafting from reference files
+
+
+```{python}
+#| eval: false
+pb.DraftValidation(
+    data=game_revenue,
+    model="anthropic:claude-sonnet-5",
+    attachments=["docs/game_revenue_dictionary.pdf"],
+)
+```
+
 ## Editing a plan with `EditValidation`
 
 Once you have a plan, `EditValidation` revises it based on a plain-language instruction. This is
