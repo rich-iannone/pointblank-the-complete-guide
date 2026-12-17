@@ -232,11 +232,13 @@ conn = ibis.postgres.connect(
 )
 ```
 
-MySQL, SQLite, Snowflake, and BigQuery work the same way through their Ibis connect functions, with
-different connection arguments. In production, credentials should come from environment variables
-or a secrets manager rather than being written into the script. Pointblank works with any backend
-Ibis supports, but not every combination of backend and check has been tested equally, so it is a
-good idea to test a plan against a sample from your actual database before relying on it.
+MySQL, SQLite, SQL Server, Snowflake, BigQuery, and Databricks work the same way through their Ibis
+connect functions, with different connection arguments. Each needs its own Ibis driver, and
+Pointblank has an extra for each one that installs it, such as `pip install "pointblank[postgres]"`
+or `pip install "pointblank[databricks]"`. In production, credentials should come from environment
+variables or a secrets manager rather than being written into the script. Pointblank works with any
+backend Ibis supports, but not every combination of backend and check has been tested equally, so it
+is a good idea to test a plan against a sample from your actual database before relying on it.
 
 ## Ibis table expressions
 
