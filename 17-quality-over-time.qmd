@@ -265,6 +265,12 @@ closes, and the sections of runs with failing steps start open, which here would
 nights.get_tabular_report(expand="none")
 ```
 
+An overview at the top gives the number of runs, the health score of all of them together, and a
+strip with a block for each run in the color of the highest threshold level it reached. Every block
+has the color of the warning level, because the quantity step warns every night. The line for each
+run gives its time, its number of passing and failing steps, its health score, and its level, and
+clicking a line opens the run's full report. This is the report to send to someone who needs every
+detail of many runs on one page, and its `write_html()` method saves it as a file.
 
 ### The summary report
 
