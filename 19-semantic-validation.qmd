@@ -233,6 +233,21 @@ up to the model to reject it. This is the general pattern for keeping semantic v
 affordable: let regular checks catch the obvious problems and save the model for the rows only a
 judgment about meaning can settle.
 
+
+```{python}
+#| eval: false
+panel = (
+    pb.Validate(data=reviews)
+    .prompt(
+        prompt="The review_text should be a coherent, on-topic comment about the product.",
+        columns_subset=["product", "review_text"],
+        model=["anthropic:claude-haiku-4-5", "anthropic:claude-sonnet-5", "ollama:llama3.3"],
+        aggregate="majority",
+    )
+    .interrogate()
+)
+```
+
 ## Summary
 
 Semantic validation lets Pointblank check things that are hard to express in code, such as whether
