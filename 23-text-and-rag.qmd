@@ -287,6 +287,63 @@ validation.get_row_flags().filter(pl.col("pb_n_failed_") > 0).select("doc_id", "
 ## Conversations for fine-tuning
 
 
+```{python}
+conversations = pl.DataFrame(
+    {
+        "conv_id": [1, 2, 3, 4, 5, 6, 7],
+        "messages": [
+            [
+                {"role": "system", "content": "You are the support assistant for the notes app."},
+                {"role": "user", "content": "My notes are not showing up on my phone."},
+                {
+                    "role": "assistant",
+                    "content": "Check that both devices are online, then choose Sync now.",
+                },
+            ],
+            [
+                {"role": "user", "content": "How do I export a notebook as a PDF?"},
+                {
+                    "role": "assistant",
+                    "content": "Open the notebook, choose Export from the menu, and pick PDF.",
+                },
+            ],
+            [
+                {"role": "user", "content": "Can I share a note with my team?"},
+                {
+                    "role": "assistant",
+                    "content": "Yes. Open the note, choose Share, and enter their email addresses.",
+                },
+                {"role": "user", "content": "Can they edit it?"},
+            ],
+            [
+                {"role": "user", "content": "I was charged twice this month."},
+                {"role": "assistant", "content": "I'm sorry to hear that."},
+                {
+                    "role": "assistant",
+                    "content": "Refunds for double charges are made within 5 days.",
+                },
+            ],
+            [
+                {"role": "user", "content": "Where is the trash?"},
+                {"role": "agent", "content": "Deleted notes are kept in the trash for 30 days."},
+            ],
+            [
+                {"role": "user", "content": "Can I switch to the yearly plan?"},
+                {"role": "assistant", "content": ""},
+            ],
+            [
+                {"role": "user", "content": "I can't sign in. Call me on (555) 201-3344."},
+                {
+                    "role": "assistant",
+                    "content": "Reset the password from the sign-in page to unlock the account.",
+                },
+            ],
+        ],
+    }
+)
+```
+
+
 ### The structure of a conversation
 
 
