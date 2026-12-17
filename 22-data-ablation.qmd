@@ -324,6 +324,13 @@ check alone and all of them together. The strategies of this section test what l
 )
 ```
 
+Below the variants of the earlier report, a new group of rows leaves out one check at a time. The
+air time check still helps on top of the other 2, by 1.186 minutes. The zero-distance check adds
+nothing, with an interval of −0.040 to +0.037, so it is inconclusive here as well. The verdict would
+have been redundant if the check had helped on its own but not on top of the others. The distance
+limit hurts on top of the others, by 0.428 minutes. The variant that leaves it out removes the rows
+of the first 2 checks, which is the plan of @sec-training-data, and its MAE of 8.012 is the 8.01 of
+that chapter.
 
 ### Sharing the credit
 
