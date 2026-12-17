@@ -8,3 +8,21 @@ import numpy as np
 pb.config(report_incl_header=True, report_incl_footer=False)
 ```
 
+
+## Building the feature sets
+
+
+## The data and the stakes
+
+
+## The validation plan
+
+
+## Day two: train-serve skew
+
+
+## What to watch for
+
+
+## Summary
+
