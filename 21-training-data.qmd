@@ -84,6 +84,15 @@ def holdout_mae(table, weight=None):
 ```
 
 
+```{python}
+{
+    "every row": holdout_mae(flags),
+    "passing rows": holdout_mae(flags.filter(pl.col("pb_n_failed_") == 0)),
+    "weighted rows": holdout_mae(flags, weight=flags["pb_row_score_"]),
+}
+```
+
+
 ## Checking the splits
 
 
