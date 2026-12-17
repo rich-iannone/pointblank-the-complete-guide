@@ -467,6 +467,11 @@ positive, and they flag the 22 rows that share a session and timestamp (the same
 in @sec-row-validations). Reading from top to bottom, you can see that the table is structurally
 sound and that the only issue is that small set of duplicate events.
 
+Some columns are optional by design, such as a field that one data provider sends and another does
+not. A value check on such a column would show an evaluation error whenever it is absent, which
+makes a normal table look broken. The `active=` argument, which every validation method accepts,
+can make the step depend on the column being there. Passing it `pb.has_columns()` skips the step
+when the column is missing.
 
 ```{python}
 optional = (
