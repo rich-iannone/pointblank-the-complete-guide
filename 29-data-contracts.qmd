@@ -210,6 +210,14 @@ print(composed.thresholds)
 composed.validate(orders)
 ```
 
+The contract has 3 steps, the 2 from the collection followed by the file's own currency check, and
+the thresholds of the `standard` preset. In the report, the schema step comes first, then the
+not-null check expands into one step per column, so there are 5 steps in all. The duplicate `A3`
+rows fail the distinctness check in step 4, and 2 failures out of 5 rows is far above the standard
+critical level of 0.15, so the step reaches all 3 levels.
+
+As with plans, the `overrides=` argument changes the composition without editing the file, and
+`config_dir=` adds a directory to the places where options are looked up.
 
 ```{python}
 lenient = pb.Contract.from_yaml(
