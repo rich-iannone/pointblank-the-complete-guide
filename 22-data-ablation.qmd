@@ -27,6 +27,13 @@ trained with scikit-learn.
 
 ## How an ablation works
 
+An ablation compares 3 kinds of training table. The full table is the baseline. A variant is the
+full table with the rows that failed some of the checks removed. A control is the full table with
+the same number of rows removed at random. Comparing a variant with the full table mixes 2 effects,
+since removing rows changes a model for 2 reasons: the removed rows may be bad, and there are fewer
+rows left to learn from. A control has only the second effect, so the difference between a variant
+and its control is the effect of the failing rows themselves.
+
 
 ## Setting up the experiment
 
