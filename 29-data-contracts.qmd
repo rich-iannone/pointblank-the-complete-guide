@@ -313,8 +313,10 @@ os.remove(path)
 ## Governance metadata
 
 Besides the schema and steps, a contract records information about the contract itself. The `owner`
-and `consumers` fields say who is responsible for the data and who depends on it, and `version`
-tracks changes to the contract over time. This information carries through to the validation. In the
+and `consumers` fields say who is responsible for the data and who depends on it, `version` tracks
+changes to the contract over time, and `description` gives a sentence or two about the data. The
+`thresholds` field, which the composed contract above took from a preset, sets the failure levels of
+@sec-thresholds-actions for every step. This information carries through to the validation. In the
 report from `contract.validate(orders)` earlier, the table name is `raw_orders` and the label is
 "Contract: raw_orders v1.0.0". Two more fields describe how a contract behaves in a pipeline.
 `direction` is either `"source"` (the default) or `"target"`, marking whether the contract checks
