@@ -112,7 +112,9 @@ test both sides of a plan without using any production data.
 Watch out when combining `unique` with a narrow range. If a unique integer field is limited to 1
 through 3, it can only produce three distinct values, so it cannot fill 200 rows. In that case
 `generate_dataset()` raises a `ValueError` saying it could not generate 200 unique values and only
-managed 3. To fix it, widen the range or ask for fewer rows.
+managed 3. To fix it, widen the range or ask for fewer rows. The `unique` setting works with presets
+too, so `string_field(preset="email", unique=True)` gives a column of distinct email addresses,
+which suits a fixture for a plan that checks a key column with `rows_distinct()`.
 
 ## Profiling a real table into a schema
 
