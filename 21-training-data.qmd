@@ -320,6 +320,11 @@ Validate.col_vals_not_outlier(
 )
 ```
 
+By default, the normal range is the median plus or minus 3 scaled median absolute deviations of the
+whole column. With `window=`, each value is compared with the range of the values just before it,
+in the order of `order_by=`, which suits a metric that trends during a run. The plan below compares
+each gradient norm with the 20 values before it, and `k=10` makes the range wide enough that only a
+spike fails.
 
 ```{python}
 run_check = (
