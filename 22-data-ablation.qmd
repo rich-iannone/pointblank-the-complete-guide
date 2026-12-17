@@ -44,6 +44,11 @@ difference. Each variant gets a verdict of helps, hurts, or inconclusive. The p-
 verdicts are adjusted for the number of variants, so that testing many checks does not produce a
 clear verdict by chance.
 
+Pointblank never trains a model itself. You give it a function that takes a training table and a
+seed, trains the model, and returns a score measured on a fixed holdout set, and the ablation calls
+the function for each version of the table. This keeps the ablation independent of the learning
+library. The same approach works for a scikit-learn model, a network trained with PyTorch, or a
+model trained by another team on another system, as a later section shows.
 
 ## Setting up the experiment
 
