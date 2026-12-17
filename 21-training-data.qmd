@@ -286,6 +286,16 @@ Validate.col_vals_within_runs(
 )
 ```
 
+The `runs=` argument takes a list of at least 2 reference runs, as tables, file paths, or functions
+that return a table, and `keys=` names the columns that line up the rows of the runs, here the step.
+For each key, the check finds a band around the mean of the reference values. The noise of a metric
+like the loss is usually about the same share of its value throughout a run, so by default the check
+pools a single standard deviation, as a share of the mean, from all the keys. The band is the mean
+plus or minus 5 of these standard deviations, widened a little because the mean of 3 runs is only an
+estimate, and a run like the reference runs almost never has a value outside it. With
+`spread="key"`, each band comes from the values at its key alone, and `atol=` and `rtol=` widen
+every band by an absolute or a relative amount.
+
 
 ```{.python filename="Method signature"}
 Validate.col_vals_not_outlier(
