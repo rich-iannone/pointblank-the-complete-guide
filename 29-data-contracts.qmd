@@ -327,13 +327,15 @@ it, who relies on it, and where it applies.
 
 ## Summary
 
-A data contract turns a validation plan into a versioned agreement you can share, by describing it as
-data: a schema, a list of `pb.Step` definitions, and ownership information, all in a `pb.Contract`.
-You run a contract with `validate()` or `to_validate()`, which builds an ordinary `Validate` object.
-If the contract has a schema, it becomes a strict `col_schema_match` step before the other checks.
-You can save a contract with `to_yaml()` or `to_dict()` and rebuild it with `from_yaml()` or
-`from_dict()`, so it can live in version control where the producer and consumers of the data can
-all find it.
+A data contract turns a validation plan into a versioned agreement you can share, by describing it
+as data: a schema, a list of `pb.Step` definitions, and ownership information, all in a
+`pb.Contract`. You run a contract with `validate()` or `to_validate()`, which builds an ordinary
+`Validate` object. If the contract has a schema, it becomes a strict `col_schema_match` step before
+the other checks. You can save a contract with `to_yaml()` or `to_dict()` and rebuild it with
+`from_yaml()` or `from_dict()`, so it can live in version control where the producer and consumers
+of the data can all find it. A contract file with a `defaults` list is composed with Hydra, so
+contracts can share check collections and threshold presets, and `overrides=` changes the
+composition for one use.
 
 Adapters connect contracts to other formats. The `import_contract()` function reads a dbt,
 Frictionless, JSON Schema, or ODCS description into a `ContractImport`, which reports its coverage
