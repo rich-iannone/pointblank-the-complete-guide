@@ -176,6 +176,11 @@ leave the database are the failing ones collected for the extracts of @sec-repor
 data, `interrogate(collect_extracts=False)` keeps every row in the database.
 :::
 
+Since the failing rows are collected, the extracts and step reports of @sec-reports-extracts work
+for database tables just as they do for DataFrames, and the rows arrive as a Polars DataFrame. The
+one difference is in the row numbers. A DataFrame has a row order, but a database table has none of
+its own, so Pointblank numbers the rows of a database table in the order of its first column.
+Comparing the first few failing rows from the two versions of `game_revenue` shows the effect.
 
 ```{python}
 def first_failing_rows(tbl):
