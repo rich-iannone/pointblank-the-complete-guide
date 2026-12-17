@@ -269,6 +269,14 @@ checked = (
 checked.calibrate_prompt(i=1, labels="on_topic")
 ```
 
+The result is a dictionary. It gives the number of labeled rows (`n_labeled`), the share of them on
+which the step agreed with the labels (`agreement`), and Cohen's kappa (`kappa`), which measures the
+agreement beyond what chance alone would give. It also counts the 4 kinds of outcome: rows the step
+passed that should pass (`true_pass`), passed but should fail (`false_pass`), failed but should pass
+(`false_fail`), and failed that should fail (`true_fail`). With several judges, a `judges` entry
+gives the same measures for each model, which shows whether one of them is pulling the results the
+wrong way. The calibration is also added to the step as a note, so it appears in the report.
+
 ## Summary
 
 Semantic validation lets Pointblank check things that are hard to express in code, such as whether
