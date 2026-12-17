@@ -330,5 +330,39 @@ Validate.to_data_card(
 ```
 
 
+```{python}
+clean_train = flags.filter(pl.col("pb_n_failed_") == 0).select(train.columns)
+
+released = (
+    pb.Validate(
+        data=clean_train,
+        tbl_name="flights_air_time",
+        label="Air time training data",
+        owner="Flight Analytics",
+        consumers="Air time model",
+        version="1.0",
+    )
+    .col_vals_between(
+        columns="air_time", left=20, right=700, brief="Air time is between 20 and 700 minutes"
+    )
+    .col_vals_gt(columns="distance", value=0, brief="Distance is greater than zero")
+    .interrogate()
+)
+
+card = released.to_data_card(
+    description="Flights out of New York City in 2013, for training a model of air time.",
+    license="cc0-1.0",
+    language="en",
+    source="The nycflights13 data, from the US Bureau of Transportation Statistics.",
+    column_descriptions={
+        "air_time": "Minutes in the air.",
+        "distance": "Miles between the airports.",
+    },
+)
+
+print(card)
+```
+
+
 ## Summary
 
