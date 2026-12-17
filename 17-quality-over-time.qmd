@@ -485,3 +485,10 @@ step key, with `values="measure"` for the measures. The roll-up methods give ver
 set, the scoring methods and the scorecard follow the quality dimensions over time, and
 `get_dataframe()` gives all of it as data.
 
+The history also feeds back into the checks through the `history=` argument of `Validate`. The
+`pb.baseline()` marker takes an expected value from earlier runs, `pb.anomaly()` takes a range of
+normal values, and `pb.trend()` in the thresholds reaches a level when a step fails more often than
+it usually does. Together, they let a plan say what normal looks like for a table without fixing
+the numbers in advance, and they separate a new problem from one the team already knows about. The
+next chapter, @sec-notifications-observability, covers telling people and systems about the
+results, whether a step has just reached a level or a whole run has finished.
