@@ -21,6 +21,11 @@ failed like this for weeks? Is tonight's row count normal for this table? Did th
 drop, and if so, when? A single report cannot answer any of these, since it knows nothing about the
 runs that came before it.
 
+This chapter covers what Pointblank offers for working with many runs. It starts with saving the
+results of a run to a file, then collects a series of those files and reports on them together,
+following each step and each quality score from run to run. The last part of the chapter feeds the
+history back into the checks, with expected values taken from earlier runs, ranges of normal values,
+and thresholds that respond when a step fails more often than it usually does.
 
 ## A nightly check
 
