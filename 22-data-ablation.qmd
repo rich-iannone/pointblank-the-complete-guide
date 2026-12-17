@@ -366,6 +366,15 @@ the Shapley values differ much more from the separate effects, and they are the 
 
 ### Other combinations
 
+A few more strategies round out the set. The `drop_steps()` method adds a single variant that
+removes the rows failing any of the given steps, under a name of your choosing, as in
+`drop_steps([2, 3], name="Distance checks")` for the 2 checks on the distance. The `drop_groups()`
+method removes rows by the value of a column instead of by a check, with a variant for each value,
+such as each airport of origin. It finds the parts of the data that help or hurt a model, and a part
+that hurts deserves a closer look for a problem that no check has found yet.
+
+For our plan, every strategy tells the same story. The air time check helps, the zero-distance check
+makes no clear difference to this model, and the distance limit should go.
 
 ## Sweeping the bounds of a check
 
