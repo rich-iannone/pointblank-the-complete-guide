@@ -244,6 +244,13 @@ Ablation.sweep_step(
 )
 ```
 
+The report has a row for each limit and a plot of the MAE across the limits below the table. A
+limit of 1 minute removes only 16 rows, the air times in hours of flights shorter than an hour, and
+makes no clear difference. Limits of 3 and 5 minutes remove more of them, and a limit of 10 removes
+all 80, for an MAE of 7.946. A limit of 20 removes the same 80 rows, so it is not evaluated again,
+and the report says so. A limit of 40 removes 268 rows, 188 of them real flights of under 40
+minutes, and the MAE rises to 8.111.
+
 
 ## Measuring what a defect costs
 
