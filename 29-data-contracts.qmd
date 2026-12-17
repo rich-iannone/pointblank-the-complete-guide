@@ -126,6 +126,81 @@ The rebuilt contract has the same name and both steps, so a contract can be save
 rebuilt without losing anything. This is what lets the producer and the consumers of a dataset all
 refer to the same versioned contract.
 
+## Composing contracts from shared parts
+
+
+```{python}
+#| include: false
+import os
+import tempfile
+from pathlib import Path
+
+book_dir = os.getcwd()
+project = Path(tempfile.mkdtemp())
+(project / "conf" / "pointblank" / "checks").mkdir(parents=True)
+os.chdir(project)
+
+Path("conf/pointblank/checks/order_keys.yaml").write_text("""\
+# @package checks.order_keys
+steps:
+- col_vals_not_null:
+    columns: [order_id, amount_cents]
+- rows_distinct:
+    columns_subset: [order_id]
+""")
+
+Path("conf/orders_contract.yaml").write_text("""\
+defaults:
+- override /pointblank/thresholds: standard
+- override /pointblank/checks:
+  - order_keys
+- _self_
+name: raw_orders
+version: 1.1.0
+owner: data-platform
+consumers: [Analytics, Finance]
+schema:
+  order_id: String
+  amount_cents: Int64
+  currency: String
+steps:
+- col_vals_in_set:
+    columns: currency
+    set: [USD, EUR, GBP]
+""")
+```
+
+
+```{.yaml filename="conf/pointblank/checks/order_keys.yaml"}
+# @package checks.order_keys
+steps:
+- col_vals_not_null:
+    columns: [order_id, amount_cents]
+- rows_distinct:
+    columns_subset: [order_id]
+```
+
+
+```{.yaml filename="conf/orders_contract.yaml"}
+defaults:
+- override /pointblank/thresholds: standard
+- override /pointblank/checks:
+  - order_keys
+- _self_
+name: raw_orders
+version: 1.1.0
+owner: data-platform
+consumers: [Analytics, Finance]
+schema:
+  order_id: String
+  amount_cents: Int64
+  currency: String
+steps:
+- col_vals_in_set:
+    columns: currency
+    set: [USD, EUR, GBP]
+```
+
 ## Importing and exporting other formats
 
 Other tools describe data with their own schema and contract formats, and Pointblank can read and
