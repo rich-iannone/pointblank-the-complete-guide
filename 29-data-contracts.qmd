@@ -188,6 +188,9 @@ steps:
     columns_subset: [order_id]
 ```
 
+The contract file selects that collection and the `standard` thresholds preset in its `defaults`
+list. Unlike a file written by `to_yaml()`, a composed contract has its fields at the top level,
+with no `contract` key. Its own `steps` list adds a rule that only this table needs.
 
 ```{.yaml filename="conf/orders_contract.yaml"}
 defaults:
