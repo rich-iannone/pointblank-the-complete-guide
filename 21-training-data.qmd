@@ -365,6 +365,17 @@ generated = pb.generate_dataset(pb.schema_from_tbl(seed), n=4000, seed=1)
 pb.check_synthetic(generated, seed)
 ```
 
+The report finds 2 major changes. The schema keeps the range of each column but not how the values
+are spread over it, so the generated distances are spread evenly from 94 to 4,983 miles. Most real
+flights out of New York are short, with half of them under 940 miles, while half of the generated
+flights are over 2,500 miles. The air times have the same problem. The hours have a moderate change,
+since the generator uses each hour from 5 to 23 about equally often, while few real flights leave
+before 6 in the morning or after 9 at night. The months and the airports are spread evenly enough in
+the seed that the generator matches them. There are no copies and no repeated rows, which is no
+surprise for random values.
+
+The second generator works the other way. It samples rows of the seed, with replacement, and adds a
+few minutes of noise to each air time, so every value comes from a real flight.
 
 ```{python}
 import numpy as np
