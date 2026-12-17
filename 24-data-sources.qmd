@@ -143,9 +143,8 @@ print(type(arrow_validation.get_data_extracts(i=1)[1]).__name__)
 
 ## Databases and query pushdown
 
-Validating a database table works the same way. The built-in dataset loaded with
-`tbl_type="duckdb"` is a real database table (an Ibis table backed by DuckDB) that you can validate
-directly.
+Validating a database table works the same way. The built-in dataset loaded with `tbl_type="duckdb"`
+is a real database table (an Ibis table backed by DuckDB) that you can validate directly.
 
 ```{python}
 (
