@@ -152,9 +152,9 @@ report.summary()
 ```
 
 This requires the CDISC rules engine to be installed separately, so it is not run here. When it is
-available, it returns the same kind of `ConformanceReport` as the built-in catalog, so you can review
-and share the results the same way. Which one to use depends on how complete and official a rule set
-you need at a given stage of your work.
+available, it returns the same kind of `ConformanceReport` as the built-in catalog, so you can
+review and share the results the same way. Which one to use depends on how complete and official a
+rule set you need at a given stage of your work.
 
 ## Summary
 
