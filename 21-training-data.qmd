@@ -135,6 +135,13 @@ checks. Weighting the rows helps less, with an error of 8.28 minutes. A row that
 still counts half as much as a good row, so an air time of 2.5, a flight of 150 minutes recorded in
 hours, still pulls down the predictions for its distance.
 
+For errors like these, which are plainly wrong, dropping the rows is the better choice. Weighting
+suits checks whose failures are only suspect. A flight that took far longer than others of the same
+distance may be a data error, or it may be a real flight that waited out a storm, and a weight lets
+the model learn something from it without trusting it fully. When some checks matter more than
+others, the `dimension_weights=` option of `pb.config()` makes failures in some dimensions count for
+more in the row score, as it does in the health score of @sec-quality-scoring.
+
 
 ## Checking the splits
 
