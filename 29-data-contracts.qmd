@@ -201,6 +201,8 @@ steps:
     set: [USD, EUR, GBP]
 ```
 
+Reading the file composes the parts into one contract, which we can apply to the orders table.
+
 ```{python}
 composed = pb.Contract.from_yaml("conf/orders_contract.yaml")
 
