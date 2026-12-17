@@ -61,6 +61,9 @@ already shows one of the planted errors, a flight to Rochester with a distance o
 hour, and distance go into the model. The other columns identify each flight, which matters later in
 the chapter, when we check the splits.
 
+The plan has a check for each kind of error. Air times from 20 to 700 minutes cover every real
+flight out of New York, from the shortest hops to the flights to Hawaii, and every distance should
+be greater than 0.
 
 ```{python}
 validation = (
