@@ -108,6 +108,7 @@ the verdicts based on the one named by `metric=`. If the function also accepts a
 argument, the ablation passes it a description of the version being trained, with its name, its
 strategy, and the number of rows removed, which is useful for logging runs or naming saved models.
 
+The `Ablation` class takes an interrogated validation and the settings of the experiment.
 
 ```{.python filename="Class signature"}
 Ablation(
