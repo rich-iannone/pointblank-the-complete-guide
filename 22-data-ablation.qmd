@@ -189,6 +189,12 @@ Calling `run()` trains the 45 models. Afterward, the `Ablation` object displays 
 ablation.run()
 ```
 
+The header gives the MAE of the full table, 9.122 minutes, with its standard deviation across the 5
+repeats, and the health scores of the training table and the holdout. Each row of the report is a
+variant, with the number and share of rows it removed, its mean MAE across the repeats, and its
+difference from the full table. The last column is its difference from the control, with a 95
+percent interval, a bar that draws the interval around 0, and the verdict.
+
 
 ```{python}
 ablation.get_effects().select(
