@@ -224,9 +224,10 @@ the built-in dataset.
 
 ```{python}
 csv_path = pb.get_data_path(dataset="game_revenue", file_type="csv")
-from_csv = pl.read_csv(csv_path)
 
-pb.Validate(data=from_csv).col_vals_lt("session_duration", 40).interrogate().n_failed()
+pb.Validate(data=csv_path).col_vals_lt("session_duration", 40).interrogate().n_failed()
+```
+
 ```
 
 The result is the same 74 failures, since it is the same data. Parquet works the same way with
