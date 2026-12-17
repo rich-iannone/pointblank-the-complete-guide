@@ -173,5 +173,6 @@ tables, AI-assisted suggestions, and documentation.
 
 Prompts and templates help an assistant get to a working validation quickly, and limits on file
 paths, file types, file size, and IDs protect the operations the server performs. The next part of
-the book covers data contracts, starting with @sec-data-contracts, which turns a validation plan into
-an agreement that can be shared and enforced across teams.
+the book is about checks that outlive a single plan. It starts with @sec-steps-and-standards, which
+writes rules once and applies them to every table of a kind, and goes on to data contracts and
+pipelines.
