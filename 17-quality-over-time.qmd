@@ -384,6 +384,21 @@ checked
 ## Keeping the history going
 
 
+```{python}
+pb.write_results(checked, "orders_13", path="results", metadata={"job": "nightly"})
+```
+
+```{python}
+#| include: false
+set_night(pathlib.Path("results/orders_13.json"), 13)
+```
+
+
+```{python}
+pb.MultiValidate.from_files("results").get_scorecard()
+```
+
+
 ### From the command line
 
 
