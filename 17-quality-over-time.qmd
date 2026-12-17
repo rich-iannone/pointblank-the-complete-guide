@@ -299,6 +299,10 @@ single validation.
 )
 ```
 
+Not every step of every run passed, at least one run reached the warning level, and none reached the
+error level. The `assert_passing()` and `assert_below_threshold()` methods raise an `AssertionError`
+instead of returning `False`, with a message that lists the offending steps grouped by run. That is
+how a scheduled job or a CI check fails on a whole set of runs with a single call.
 
 ## Following each step across runs
 
