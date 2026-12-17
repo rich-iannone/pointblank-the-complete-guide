@@ -168,6 +168,11 @@ runs, and a pickle is for picking up a single validation where you left off.
 
 ## Twelve nights of results
 
+A history is the same steps repeated: run the check, write the results, and do it again the next
+night. The loop below plays the part of the nightly job for 12 nights, writing a file for each one
+(the first night's file is written again, replacing the one from the previous section). The row
+counts vary a little from night to night. From the ninth night on, a growing share of orders loses
+its payment method: 0.4 percent, then 1.1, 2.2, and 3.6 percent.
 
 ```{python}
 sizes = [3012, 2987, 3040, 2961, 3005, 2978, 3021, 2994, 3033, 2969, 3008, 2990]
