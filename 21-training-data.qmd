@@ -329,6 +329,14 @@ run_check = (
 run_check
 ```
 
+The report has a step for each of the 3 metrics compared with the reference runs and one for the
+gradient norm. The memory is within its band at every step. The loss fails at 41 of the 200 steps.
+One of them is a missing value, a NaN at step 1,210, and the other 40 come from step 1,590 on, where
+the loss drifts above the reference runs and ends about 10 percent higher. The throughput fails at
+175 steps, because the fourth run is about 7 percent slower than the others, a loss of speed that a
+look at the loss alone would never show. The gradient norm has 1 outlier, a spike to 25 at step
+1,200, just before the missing loss, which is the usual sign of an unstable step.
+
 
 ## Documenting the data with a data card
 
