@@ -19,6 +19,64 @@ and text of this kind does harm in each of these uses.
 ## A small help center
 
 
+```{python}
+import datetime
+
+import polars as pl
+
+articles = pl.DataFrame(
+    {
+        "doc_id": [
+            "sync", "export", "share", "billing", "password",
+            "menu", "promo", "ticket", "sync-copy", "trash",
+        ],
+        "lang": ["en", "en", "en", "en", "fr", "en", "en", "en", "en", "en"],
+        "acl": ["all", "all", "all", "billing", "all", None, "all", None, "all", "all"],
+        "updated": [
+            datetime.date(2026, 10, 2), datetime.date(2026, 9, 14),
+            datetime.date(2026, 11, 20), datetime.date(2026, 6, 30),
+            datetime.date(2026, 8, 5), datetime.date(2026, 11, 28),
+            datetime.date(2026, 11, 28), datetime.date(2026, 7, 19),
+            datetime.date(2026, 10, 2), datetime.date(2024, 3, 11),
+        ],
+        "text": [
+            "Notes sync between your devices whenever you are signed in to the same account. "
+            "If a note does not appear on another device, check that both devices are online, "
+            "then open the menu and choose Sync now. Changes made offline are kept and sent "
+            "the next time the device connects.",
+            "You can export a notebook as a PDF, as Markdown, or as plain text. Open the "
+            "notebook, choose Export from the menu, and pick a format. Images and attachments "
+            "are part of a PDF export, and with the other formats they are saved to a folder "
+            "next to the exported notes.",
+            "To share a note with someone, open it and choose Share. Enter the email address "
+            "of the person you want to share it with, and choose whether they can edit the "
+            "note or only read it. You can stop sharing at any time from the same menu.",
+            "Your subscription renews each month on the day that you first subscribed. To "
+            "change the plan, open Account, choose Billing, and pick a new plan. The change "
+            "takes effect at once, and the price of the rest of the month is adjusted to match.",
+            "Pour changer votre mot de passe, ouvrez les réglages et choisissez Sécurité. "
+            "Saisissez votre mot de passe actuel, puis le nouveau mot de passe deux fois. "
+            "Le nouveau mot de passe doit contenir au moins dix caractères et un chiffre.",
+            "Home\nPricing\nHelp\nSign in\nHome\nPricing\nHelp\nSign in\nDownload the app",
+            "#notes #productivity #app #free ... Get the app today ... #sale #deal #today "
+            "#download ... the best app for notes ... #best #notes",
+            "Customer wrote: I can't sign in since the update and I need my notes for work. "
+            "Please call me on (555) 201-3344 or write to dana.ortiz@example.com today. "
+            "Agent reply: Reset the password from the sign-in page and the account will be "
+            "unlocked within a few minutes.",
+            "Notes sync between your devices whenever you are signed in to the same account. "
+            "If a note does not appear on another device, check that both devices are online, "
+            "then open the menu and choose Sync now. Changes made offline are kept and sent "
+            "the next time the device connects. Was this article helpful?",
+            "Um eine Notiz zu löschen, öffnen Sie die Notiz und wählen Sie im Menü Löschen. "
+            "Gelöschte Notizen bleiben dreißig Tage im Papierkorb und können dort mit einem "
+            "Klick wiederhergestellt werden, bevor sie endgültig entfernt werden.",
+        ],
+    }
+)
+```
+
+
 ## Checking the form of text
 
 
