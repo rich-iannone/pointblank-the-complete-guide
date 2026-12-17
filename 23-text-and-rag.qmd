@@ -187,6 +187,26 @@ Validate.col_vals_in_language(
 ```
 
 
+```{python}
+(
+    pb.Validate(data=articles, tbl_name="articles", label="Help center articles")
+    .col_vals_in_language(columns="text", expected="en")
+    .interrogate()
+)
+```
+
+
+```{python}
+validation = (
+    pb.Validate(data=articles, tbl_name="articles", label="Help center articles")
+    .col_vals_in_language(columns="text", expected_column="lang")
+    .interrogate()
+)
+
+validation.get_data_extracts(i=1, frame=True).select("doc_id", "lang", "pb_score_")
+```
+
+
 ## Finding personal information
 
 
