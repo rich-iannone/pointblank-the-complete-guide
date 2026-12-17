@@ -264,6 +264,13 @@ the number of judges.
 
 ## Checking the model against your own labels
 
+Whether there is one judge or several, a semantic check is only as good as its judgments, and the
+way to find out how good they are is to compare them with a person's. Label some of the rows by hand
+with whether each one should pass, run the check, and then call `calibrate_prompt()` with the number
+of the `prompt()` step and the labels. The labels can be a column of the table, with `True`,
+`False`, or a null for a row that wasn't labeled, or a list with one label for each row. A column of
+labels must not be sent to the model, since the model would then see the answers, so it has to be
+left out of `columns_subset=`.
 
 ```{python}
 #| eval: false
