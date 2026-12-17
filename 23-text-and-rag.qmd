@@ -147,6 +147,22 @@ Validate.col_vals_token_len(
 ```
 
 
+```{python}
+import re
+
+
+def tokenize(text):
+    return re.findall(r"\w+|[^\w\s]", text)
+
+
+(
+    pb.Validate(data=articles, tbl_name="articles", label="Help center articles")
+    .col_vals_token_len(columns="text", tokenizer=tokenize, min_val=20, max_val=60)
+    .interrogate()
+)
+```
+
+
 ## Checking the language
 
 
