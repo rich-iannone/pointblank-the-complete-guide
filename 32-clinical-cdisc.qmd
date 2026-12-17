@@ -137,10 +137,11 @@ the `SAFFL` values were `"X"`, the plan would fail. As with SDTM, the checks com
 ## Extending a generated plan
 
 The generated plans check structure, the domain value, character lengths, and date formats, but they
-do not check every controlled terminology list that a standard defines. For example, a `SEX` value of
-`"Z"`, which the CDISC terminology does not allow, passes the default DM plan, because the template
-does not include a check of allowed values for `SEX`. The full terminology is large and changes
-between versions, so a submission-ready validation usually adds the allowed-value checks it needs.
+do not check every controlled terminology list that a standard defines. For example, a `SEX` value
+of `"Z"`, which the CDISC terminology does not allow, passes the default DM plan, because the
+template does not include a check of allowed values for `SEX`. The full terminology is large and
+changes between versions, so a submission-ready validation usually adds the allowed-value checks it
+needs.
 
 Because `validate_sdtm()` returns an ordinary `Validate` object before interrogation, you can add
 checks by chaining more methods, such as a `col_vals_in_set()` for the allowed sex codes, before
