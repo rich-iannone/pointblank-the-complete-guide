@@ -88,6 +88,10 @@ runs of another.
 
 ## Saving the results of a run
 
+The validation object holding the first night's results lives only as long as the session that made
+it. When the job ends, the results are gone, and the next night starts with nothing to compare
+against. The `pb.write_results()` function keeps them, writing the results of an interrogated
+validation to a JSON file.
 
 ```{.python filename="Function signature"}
 pb.write_results(
