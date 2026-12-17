@@ -220,6 +220,104 @@ Like a contract, a pipeline can be saved. The `to_yaml()` method writes the whol
 including both contracts, as YAML, and `from_yaml()` reads it back from a file. That way the
 pipeline definition can be kept in version control.
 
+```{python}
+#| include: false
+import os
+import tempfile
+from pathlib import Path
+
+book_dir = os.getcwd()
+project = Path(tempfile.mkdtemp())
+(project / "conf" / "pointblank" / "checks").mkdir(parents=True)
+os.chdir(project)
+
+Path("conf/pointblank/checks/order_keys.yaml").write_text("""\
+# @package checks.order_keys
+steps:
+- col_vals_not_null:
+    columns: order_id
+- rows_distinct:
+    columns_subset: [order_id]
+""")
+
+Path("conf/orders_pipeline.yaml").write_text("""\
+defaults:
+- override /pointblank/thresholds: standard
+- override /pointblank/checks:
+  - order_keys
+- _self_
+pipeline:
+  label: Orders
+source:
+  name: raw_orders
+  checks: [order_keys]
+  schema:
+    order_id: String
+    amount_cents: Int64
+    currency: String
+target:
+  name: clean_orders
+  checks: [order_keys]
+  steps:
+  - col_vals_gt:
+      columns: amount
+      value: 0
+""")
+```
+
+```{.yaml filename="conf/pointblank/checks/order_keys.yaml"}
+# @package checks.order_keys
+steps:
+- col_vals_not_null:
+    columns: order_id
+- rows_distinct:
+    columns_subset: [order_id]
+```
+
+
+```{.yaml filename="conf/orders_pipeline.yaml"}
+defaults:
+- override /pointblank/thresholds: standard
+- override /pointblank/checks:
+  - order_keys
+- _self_
+pipeline:
+  label: Orders
+source:
+  name: raw_orders
+  checks: [order_keys]
+  schema:
+    order_id: String
+    amount_cents: Int64
+    currency: String
+target:
+  name: clean_orders
+  checks: [order_keys]
+  steps:
+  - col_vals_gt:
+      columns: amount
+      value: 0
+```
+
+
+```{python}
+composed = pb.Pipeline.from_yaml("conf/orders_pipeline.yaml")
+
+result = composed.run(data=raw_orders(with_duplicate=False), transform=to_clean)
+
+print("source steps:", [step.method for step in composed.source.steps])
+print("target steps:", [step.method for step in composed.target.steps])
+print("thresholds:", result.target_validation.thresholds)
+print("labels:", result.source_validation.label, "|", result.target_validation.label)
+print("overall passed:", result.passed)
+```
+
+
+```{python}
+#| include: false
+os.chdir(book_dir)
+```
+
 ## Summary
 
 A validation pipeline checks data quality on both sides of a transformation, checking the input
