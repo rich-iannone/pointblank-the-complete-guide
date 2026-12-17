@@ -217,6 +217,8 @@ flight_id = ["month", "day", "carrier", "flight", "origin"]
 pb.check_splits(train=train, test=holdout, columns=flight_id, label="air_time").ok
 ```
 
+With the flights identified properly, nothing overlaps. The `ok` property is `True` only when the
+check found no issues, so it confirms that the holdout is independent of the training rows.
 
 ### Finding a leak
 
