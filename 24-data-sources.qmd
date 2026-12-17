@@ -165,11 +165,10 @@ own query engine does the work.
 ::: {.callout-note}
 ## What crosses the wire
 When you validate a database table, Pointblank sends each check to the database as a SQL query, and
-what comes back is a small result: the counts of passing and failing test units for each step. The
-rows themselves stay in the database. That is why a check on a very large warehouse table can finish
-quickly without using much memory on your machine. One consequence is that failing-row extracts are
-not currently collected for database tables, so `get_data_extracts()` returns `None` for their
-steps. To look at failing rows, query the table directly or validate a local sample.
+what comes back is the counts of passing and failing test units for each step. The only rows that
+leave the database are the failing ones collected for the extracts of @sec-reports-extracts, at most
+500 per step unless `interrogate()` is given another `extract_limit=`. For a table with private
+data, `interrogate(collect_extracts=False)` keeps every row in the database.
 :::
 
 When the data is in a database file or server, you can connect to it with `connect_to_table()`,
