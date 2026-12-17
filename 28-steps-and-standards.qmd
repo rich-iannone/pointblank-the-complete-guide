@@ -278,16 +278,156 @@ key_standard.apply(tables).failing_tables()
 ### Choosing the tables
 
 
+```{python}
+import ibis
+
+warehouse = ibis.duckdb.connect()
+warehouse.raw_sql("CREATE SCHEMA marts")
+
+raw_tables = {
+    "raw_orders": pl.DataFrame({"order_id": [5001, 5002, 5002], "payload": ["{}"] * 3}),
+    "raw_customers": pl.DataFrame({"customer_id": [101, 102], "payload": ["{}"] * 2}),
+}
+
+mart_tables = {
+    "dim_customers": pl.DataFrame({
+        "customer_id": [101, 102, 103, 104],
+        "email": ["ana@example.com", "bo@example.org", "cy@example.net", None],
+        "region": ["west", "east", "east", "north"],
+    }),
+    "dim_products": pl.DataFrame({
+        "product_id": [1, 2, 3],
+        "name": ["Notebook", "Pen", "Lamp"],
+        "category": ["paper", "paper", "home"],
+    }),
+    "fct_orders": pl.DataFrame({
+        "order_id": [5001, 5002, 5003],
+        "customer_id": [101, 102, 102],
+        "product_id": [1, 2, 4],
+        "order_amount": [42.5, 18.0, -3.0],
+    }),
+    "fct_orders_tmp": pl.DataFrame({"order_id": [1]}),
+}
+
+for name, table in raw_tables.items():
+    warehouse.create_table(name, table)
+
+for name, table in mart_tables.items():
+    warehouse.create_table(name, table, database="marts")
+
+warehouse.list_tables(), warehouse.list_tables(database="marts")
+```
+
+
+```{python}
+dim_standard = pb.Standard(
+    name="dimension-tables",
+    version="2.1.0",
+    steps=[
+        pb.Step("rows_distinct"),
+        pb.Step("col_vals_not_null", columns=pb.everything()),
+    ],
+    applies_to=pb.in_schema("marts") & pb.tbl_starts_with("dim_"),
+)
+
+dim_standard.find_tables(warehouse)
+```
+
+
+```{python}
+print(dim_standard.apply(warehouse))
+```
+
+
+```{python}
+dim_standard.apply(warehouse, applies_to=pb.tbl_starts_with("raw_")).failing_tables()
+```
+
+
+```{python}
+fact_tables = pb.in_schema("marts") & pb.tbl_starts_with("fct_") - pb.tbl_ends_with("_tmp")
+
+print(fact_tables)
+print(dim_standard.find_tables(warehouse, applies_to=fact_tables))
+```
+
+
 ## Standards as files
 
 
 ### Writing a standard to YAML
 
 
+```{python}
+print(email_standard.to_yaml())
+```
+
+
+```{python}
+import tempfile
+from pathlib import Path
+
+standards_dir = Path(tempfile.mkdtemp()) / "standards"
+
+email_standard.to_yaml(standards_dir / "email-fields.yaml")
+
+pb.Standard.from_yaml(standards_dir / "email-fields.yaml") == email_standard
+```
+
+
 ### A registry of standards
 
 
+```{python}
+pb.Standard(
+    name="id-columns",
+    version="1.0.0",
+    owner="data-platform",
+    steps=[pb.Step("col_vals_not_null", columns=pb.ends_with("_id"))],
+).to_yaml(standards_dir / "id-columns.yaml")
+
+pb.Standard(
+    name="amount-columns",
+    version="1.0.0",
+    owner="finance",
+    steps=[pb.Step("col_vals_ge", columns=pb.ends_with("_amount"), value=0)],
+    applies_to=pb.tbl_starts_with("orders") | pb.tbl_starts_with("refunds"),
+).to_yaml(standards_dir / "finance" / "amount-columns.yaml")
+
+registry = pb.StandardsRegistry(standards_dir)
+
+registry.list_standards()
+```
+
+
+```{python}
+registry.find_tables(tables)
+```
+
+
+```{python}
+results = registry.apply_all(tables)
+
+{name: result.failing_tables() for name, result in results.items()}
+```
+
+
 ### From the command line
+
+
+```bash
+pb standard list standards/
+```
+
+
+```bash
+pb standard tables standards/ --source landing/
+```
+
+
+```bash
+pb standard apply standards/ --source landing/ --fail-on error
+```
 
 
 ## Steps, standards, and contracts
