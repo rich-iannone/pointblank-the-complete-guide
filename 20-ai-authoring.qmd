@@ -94,6 +94,14 @@ pb.DraftValidation(
 )
 ```
 
+Where a reference file gives an expectation, such as a range, a set of allowed values, or a required
+column, the draft uses it even when the data disagrees, since a disagreement between the data and
+its specification is exactly what a validation should catch. Each step that comes from a reference
+file gets a comment saying so, which helps the review, because those steps state an intent rather
+than an observation. The column types in the drafted schema still come from the table's profile. A
+column that a file requires but the table lacks is added to the schema by name, so the schema check
+fails and points to the gap.
+
 ## Editing a plan with `EditValidation`
 
 Once you have a plan, `EditValidation` revises it based on a plain-language instruction. This is
