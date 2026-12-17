@@ -32,7 +32,7 @@ against your own judgments. We use a small table of product reviews for the exam
 ```{python}
 reviews = pl.DataFrame({
     "review_id": [1, 2, 3, 4],
-    "product": ["wireless mouse", "desk lamp", "coffee mug", "usb cable"],
+    "product": ["wireless mouse", "coffee mug", "desk lamp", "usb cable"],
     "review_text": [
         "Works great, very responsive and comfortable to use all day.",
         "asdkjfh lorem ipsum dolor sit amet",
