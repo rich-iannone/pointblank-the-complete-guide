@@ -195,8 +195,10 @@ have. A generation schema uses the field helpers (`int_field()`, `float_field()`
 presets, regular expression patterns, uniqueness, and nullability. The `profile_fields()` function
 adds a set of person columns in one step. The `generate_dataset()` function turns a schema into rows
 that follow every constraint, uses presets for realistic values that go together within a row, and
-supports different countries through `country=`. A generated table makes a good test fixture, since
-you know it is valid, and a modified copy lets you test that a plan rejects bad data.
+supports different countries through `country=`. A seed gives the same rows in every session, and
+each column has its own random sequence, so a schema can gain columns without changing the others. A
+generated table makes a good test fixture, since you know it is valid, and a modified copy lets you
+test that a plan rejects bad data.
 
 To imitate existing data, `schema_from_tbl()` builds a field schema from a table's ranges, values,
 and null rates, and `generate_dataset()` then produces a lookalike. No rows are copied, but columns
