@@ -174,6 +174,11 @@ set of text.
 
 ### Splits that are meant to differ
 
+A random split should give splits that look alike, so drift in one of them is a warning sign. A
+split by time is different. A model that will be used on future data is often tested on data from
+later than its training data, and the check of drift then measures how far the later data has moved
+from the earlier. Here the 6,000 flights are split into those through October and those of November
+and December.
 
 ```{python}
 early = flights.filter(pl.col("month") <= 10)
