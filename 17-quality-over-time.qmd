@@ -406,6 +406,9 @@ the row count step now uses a normal range instead of a fixed count.
 
 ### From the command line
 
+In production, a scheduler usually runs this loop, and the command line covers both halves of it. A
+YAML plan, as in @sec-yaml-workflows, takes the same `history` key, the same markers, and a `trend`
+entry in its thresholds. Here is the nightly plan, reading tonight's extract from a Parquet file.
 
 ```{.yaml filename="orders.yaml"}
 tbl: orders.parquet
