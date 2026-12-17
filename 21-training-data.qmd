@@ -1,0 +1,8 @@
+# Validating Training Data {#sec-training-data}
+
+```{python}
+#| include: false
+import pointblank as pb
+pb.config(report_incl_header=False, report_incl_footer_timings=False)
+```
+
