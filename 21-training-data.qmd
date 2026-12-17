@@ -320,6 +320,12 @@ training text against the questions of a benchmark.
 
 ## Checking synthetic data
 
+When real data is scarce, or too private to share, synthetic data made from it can take its place.
+The real data that a generator learns from is called its seed, and a good generator makes rows that
+are distributed like the seed's rows without being copies of them. A generator can fail in 3 ways.
+Its rows can be distributed differently from the seed's (a failure of fidelity), it can collapse to
+a few kinds of rows that repeat (a failure of diversity), and it can copy rows of the seed outright,
+which leaks the real data. The `check_synthetic()` function checks all 3.
 
 ```{.python filename="Function signature"}
 check_synthetic(
