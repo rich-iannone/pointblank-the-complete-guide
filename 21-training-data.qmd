@@ -96,6 +96,24 @@ def holdout_mae(table, weight=None):
 ## Checking the splits
 
 
+```{.python filename="Function signature"}
+check_splits(
+    train=None,
+    valid=None,
+    test=None,
+    *,
+    splits=None,
+    columns=None,
+    label=None,
+    near=False,
+    threshold=0.8,
+    ngram=5,
+    num_perm=128,
+    drift_columns=None
+)
+```
+
+
 ### Choosing the columns that identify a row
 
 
