@@ -269,6 +269,10 @@ csv_path = pb.get_data_path(dataset="game_revenue", file_type="csv")
 pb.Validate(data=csv_path).col_vals_lt("session_duration", 40).interrogate().n_failed()
 ```
 
+The result is the same 74 failures, since it is the same data. Reading the file yourself with
+`pl.read_csv()` and passing the DataFrame gives the same answer, and that is the way to go when the
+file needs reading options, such as a different separator or explicit column types.
+
 
 ```{python}
 import pathlib
