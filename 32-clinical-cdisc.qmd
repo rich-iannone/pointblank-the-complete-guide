@@ -213,8 +213,8 @@ terminology list, so you add checks such as a `col_vals_in_set()` on the sex cod
 traceability variables. Pointblank has templates for eight SDTM domains and four ADaM datasets.
 
 Behind these functions is a general metadata model of variables, codelists, and missing-value codes.
-`sdtm_to_metadata()` and `adam_to_metadata()` build it from templates, and `import_metadata()` builds
-it from external sources like Define-XML and SAS transport files. Coded missing values connect to
-@sec-missing-data through `MissingSpec.from_cdisc()`. The next chapter, @sec-cdisc-conformance,
-moves from a single dataset to a whole submission, checking a study's datasets together against the
-rules a regulator applies.
+`sdtm_to_metadata()` and `adam_to_metadata()` build it from templates, and `import_metadata()`
+builds it from external sources like Define-XML and SAS transport files. Coded missing values
+connect to @sec-missing-data through `MissingSpec.from_cdisc()`. The next chapter,
+@sec-cdisc-conformance, moves from a single dataset to a whole submission, checking a study's
+datasets together against the rules a regulator applies.
