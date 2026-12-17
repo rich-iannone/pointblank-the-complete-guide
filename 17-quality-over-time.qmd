@@ -146,6 +146,31 @@ for night, path in enumerate(sorted(pathlib.Path("results").glob("orders_*.json"
 ## Collecting runs with MultiValidate
 
 
+```{python}
+nights = pb.MultiValidate.from_files("results")
+len(nights)
+```
+
+
+```{.python filename="Method signature"}
+MultiValidate.get_tabular_report(
+    mode="long",
+    title=":default:",
+    lang=None,
+    locale=None,
+    expand="failing",
+    incl_header=None,
+    incl_footer=None,
+    incl_footer_timings=None,
+    incl_footer_notes=None,
+    incl_dimensions=None,
+    max_runs=20,
+    by=None,
+    values="fraction"
+)
+```
+
+
 ### The long report
 
 
