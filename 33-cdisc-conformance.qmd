@@ -8,11 +8,11 @@ pb.config(report_incl_header=False, report_incl_footer=False)
 ```
 
 Validating one dataset against its domain template, as in the previous chapter, is only part of the
-job. A regulatory submission is a set of related datasets that have to be consistent with each other.
-For example, every subject in the adverse events table should also be in the demographics table, and
-every analysis dataset should trace back to the collected data it comes from. This chapter covers
-checking those relationships, and checking each dataset against the full set of conformance rules
-that regulators apply.
+job. A regulatory submission is a set of related datasets that have to be consistent with each
+other. For example, every subject in the adverse events table should also be in the demographics
+table, and every analysis dataset should trace back to the collected data it comes from. This
+chapter covers checking those relationships, and checking each dataset against the full set of
+conformance rules that regulators apply.
 
 Pointblank does this in two ways. It includes a built-in catalog of conformance rules that needs
 nothing else installed, and it can also run the official CDISC rules engine if you have it. We build
