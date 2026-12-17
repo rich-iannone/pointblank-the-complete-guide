@@ -6,3 +6,13 @@ import pointblank as pb
 pb.config(report_incl_header=False, report_incl_footer_timings=False)
 ```
 
+Every validation plan in this book so far has been written for one table. We look at the table,
+decide what it should hold, and chain the methods that check it. That is the right way to begin, but
+an organization rarely has just one table. It has a CRM, a billing system, and a support desk that
+each keep a table of customers, a warehouse with dozens of dimension and fact tables, and a landing
+directory that gains a few files every week. Many of the rules for these tables are the same. Every
+customer ID has to be present, every email address has to look like an address, and no amount can be
+negative, whatever the table and whatever the column is called in it. When each plan writes these
+rules out again, the copies drift apart. One team tightens the email pattern, another never hears
+about it, and a new table arrives with no plan at all.
+
