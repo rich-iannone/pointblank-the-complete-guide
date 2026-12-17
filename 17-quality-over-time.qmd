@@ -155,6 +155,10 @@ for night, path in enumerate(sorted(pathlib.Path("results").glob("orders_*.json"
 
 ## Collecting runs with MultiValidate
 
+The `pb.MultiValidate` class holds a set of interrogated validations, called the runs, and reports
+on all of them at once. It can be given validation objects directly, but for a history on disk, the
+`MultiValidate.from_files()` method reads a directory of results files, a glob pattern such as
+`"results/orders_*.json"`, or a list of paths.
 
 ```{python}
 nights = pb.MultiValidate.from_files("results")
