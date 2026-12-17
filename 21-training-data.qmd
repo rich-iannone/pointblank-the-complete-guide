@@ -175,6 +175,13 @@ check_splits(
 )
 ```
 
+The splits are given as `train=`, `valid=`, and `test=`, or in a dictionary as `splits=` when they
+have other names, and the first split is the one the others are compared with. The `columns=`
+argument names the columns that identify a row, for the check of overlap. The `label=` argument
+names the column that the model predicts, and `drift_columns=` names the columns whose distributions
+are compared. The remaining arguments find rows of text that are nearly the same, and
+@sec-text-and-rag covers them. We start with the columns of overlap, since their default needs some
+care.
 
 ### Choosing the columns that identify a row
 
