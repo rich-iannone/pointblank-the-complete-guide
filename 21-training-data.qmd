@@ -15,3 +15,33 @@ that a check of a single table cannot answer: whether the rows a model is tested
 from the rows it learned from, whether synthetic rows resemble the real ones without copying them,
 and whether a training run behaved like the runs before it.
 
+
+## A table for training a model
+
+
+## Dropping or weighting the failing rows
+
+
+## Checking the splits
+
+
+### Choosing the columns that identify a row
+
+
+### Finding a leak
+
+
+### Splits that are meant to differ
+
+
+## Checking synthetic data
+
+
+## Checking training runs
+
+
+## Documenting the data with a data card
+
+
+## Summary
+
