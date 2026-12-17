@@ -9,3 +9,24 @@ from datetime import datetime, timedelta
 pb.config(report_incl_header=True, report_incl_footer=False)
 ```
 
+
+## Building the telemetry
+
+
+## The data and the stakes
+
+
+## Locating out-of-range readings by device
+
+
+## Detecting a stuck sensor
+
+
+## Day two: a sensor freezes
+
+
+## What to watch for
+
+
+## Summary
+
