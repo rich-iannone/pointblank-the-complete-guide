@@ -271,4 +271,9 @@ connect with `connect_to_table()` or a connection string given to `Validate`, or
 directly, and an Ibis expression lets you validate a filtered or joined view as easily as a stored
 table.
 
+You can validate a CSV or Parquet file by giving its path to `Validate`, and a Parquet path can be a
+glob pattern or a directory that covers many files. For collections too large for memory, DuckDB can
+read the files where they are. Because the validation methods do not change with the backend, a plan
+developed against a local sample runs unchanged against production. Differences in types, nulls, and
+regular expressions are the reason to test against a sample from the real backend. The next chapter,
 @sec-yaml-workflows, moves validation plans out of Python code and into YAML configuration files.
