@@ -305,6 +305,10 @@ records a real problem in the data that the next model may not tolerate.
 
 ## Testing combinations of checks
 
+Checks interact. Two checks can fail mostly the same rows, so that each looks useful on its own
+while either makes the other unnecessary, and the effect of removing the rows of 2 checks is not
+always the sum of their separate effects. The `drop_each()` and `drop_all()` variants test each
+check alone and all of them together. The strategies of this section test what lies between.
 
 ### Leaving one check out
 
