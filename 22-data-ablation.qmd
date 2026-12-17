@@ -141,6 +141,11 @@ variants, and whether the intervals come from a t-test or a bootstrap. The `dupl
 most of its rows says more about size than about quality. The other arguments come up later in the
 chapter.
 
+An ablation is built the way a validation is, by chaining methods. Strategy methods such as
+`drop_each()` and `drop_all()` add variants, and nothing is trained until `run()` is called. We add
+a variant for each check with `drop_each()`, and a variant without the rows that fail any check with
+`drop_all()`. The `holdout=` argument takes the holdout set, which the ablation checks with the same
+steps, for a reason the report makes clear.
 
 ```{python}
 ablation = (
@@ -159,6 +164,16 @@ ablation = (
 ablation.plan()
 ```
 
+The plan is a dry run. It finds the rows each variant removes, without training anything, and lists
+the full table, the 4 variants, and a control for each variant. The variants remove different
+numbers of rows (80, 122, 182, and 380), so each needs its own control. With 9 versions of the table
+and 5 repeats, the run will make 45 evaluations, which is worth knowing before starting an ablation
+of a model that takes an hour to train.
+
+The paired comparisons rely on the seed controlling all of the randomness in training. If the
+function forgot to pass the seed to the model, 2 evaluations of the same table with the same seed
+would differ, and the pairing would cancel nothing. The `check_determinism()` method evaluates the
+full table twice with the same seed and warns if the results differ.
 
 ```{python}
 ablation.check_determinism()
