@@ -1,0 +1,8 @@
+# Reusable Steps and Data Standards {#sec-steps-and-standards}
+
+```{python}
+#| include: false
+import pointblank as pb
+pb.config(report_incl_header=False, report_incl_footer_timings=False)
+```
+
