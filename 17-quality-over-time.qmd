@@ -387,6 +387,13 @@ warning and the error level, and the note below the report gives both rates. The
 outside its normal range, and since the step has a single test unit, its failing fraction is 1,
 which reaches the error and critical levels.
 
+Had these thresholds been in place from the start, the history would read differently as well.
+Replaying the 12 nights with each night's earlier runs as its history, the quantity step never
+warns, and the payment method step warns first on December 10, when its rate rose from 0 to 1.1
+percent, and reaches the error level on December 12. A level reached through a trend counts like
+any other. It runs the actions for that level, counts in `assert_below_threshold()`, and shows in
+the reports of `MultiValidate` and the `pb report` command. Adding a trend to the thresholds does
+not change any step's key, so the steps keep their history when you switch.
 
 ## Keeping the history going
 
