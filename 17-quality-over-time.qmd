@@ -196,6 +196,13 @@ closes, and the sections of runs with failing steps start open, which here would
 
 ### The summary report
 
+The summary report condenses the page into one table, with a row for each run and the runs that
+most need attention first.
+
+```{python}
+nights.get_tabular_report(mode="summary")
+```
+
 
 ```{python}
 (
