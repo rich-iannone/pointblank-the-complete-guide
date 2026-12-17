@@ -323,9 +323,8 @@ report from `contract.validate(orders)` earlier, the table name is `raw_orders` 
 data going into a transformation or coming out of it. `on_violation` is `"warn"` (the default),
 `"raise"`, or `"log"`, and sets what happens when the contract is not met. Both fields are used by
 pipelines, the subject of @sec-pipelines. Running a contract on its own with `validate()`, as we did
-above, ignores `on_violation`. Together, this
-information means anyone who opens the contract file can see not only what it checks but who owns
-it, who relies on it, and where it applies.
+above, ignores `on_violation`. Together, this information means anyone who opens the contract file
+can see not only what it checks but who owns it, who relies on it, and where it applies.
 
 ## Summary
 
