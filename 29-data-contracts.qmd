@@ -170,6 +170,8 @@ steps:
 """)
 ```
 
+The shared rules go into a check collection, a file in a `pointblank/checks` directory with a
+`# @package` comment that names it. This one holds the 2 rules about order keys.
 
 ```{.yaml filename="conf/pointblank/checks/order_keys.yaml"}
 # @package checks.order_keys
