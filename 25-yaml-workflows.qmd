@@ -112,6 +112,26 @@ expressions in `col_vals_expr()`, `conjointly()`, and `specially()`, along with 
 step `actions=`, do not survive the conversion to YAML. Plans built from the other built-in checks
 convert cleanly in both directions.
 
+```{python}
+import textwrap
+import warnings
+import polars as pl
+
+mixed = (
+    pb.Validate(data=small_table, tbl_name="small_table")
+    .col_vals_le(columns="d", value=3000, pre=pb.where("f = 'high'"))
+    .col_vals_le(columns="d", value=3000, pre=lambda df: df.filter(pl.col("f") == "high"))
+)
+
+with warnings.catch_warnings(record=True) as caught:
+    warnings.simplefilter("always")
+    print(mixed.to_yaml())
+
+for line in str(caught[0].message).splitlines():
+    print(textwrap.fill(line, width=88, subsequent_indent="  "))
+```
+
+
 ## Running a plan against data
 
 A YAML plan always names a default table in its `tbl` field, but the `set_tbl=` argument of
@@ -238,6 +258,105 @@ keep a planned or suspended check without deleting it. Note that `label` is only
 top level of the plan. Steps do not accept it, just as step methods in Python do not have a
 `label=` argument, and a step with `label:` raises a `TypeError`.
 
+```{python}
+helpers = """
+tbl: small_table
+tbl_name: small_table
+steps:
+- col_vals_lt:
+    columns: a
+    value: pb.col("c")
+    na_pass: true
+- col_vals_le:
+    columns: d
+    value: 3000
+    pre: pb.where("f = 'high'")
+- col_vals_not_null:
+    columns: e
+    active: pb.has_columns("e")
+"""
+
+pb.yaml_interrogate(helpers)
+```
+
+
+```{python}
+survey = pl.DataFrame({
+    "respondent_id": list(range(1, 11)),
+    "age": [34, -98, 41, None, 29, -99, 55, 38, -97, 45],
+})
+
+coded_ages = """
+tbl: small_table
+tbl_name: survey
+missing_specs:
+  age_codes:
+    reasons:
+      -99: not_asked
+      -98: refused
+      -97: dont_know
+    categories:
+      item_nonresponse: [refused, dont_know]
+steps:
+- col_vals_between:
+    columns: age
+    left: 0
+    right: 120
+    missing: age_codes
+- col_pct_missing:
+    columns: age
+    missing: age_codes
+    max_pct: 0.5
+- col_missing_coded:
+    columns: age
+    missing: age_codes
+"""
+
+pb.yaml_interrogate(coded_ages, set_tbl=survey).n_failed()
+```
+
+
+```{python}
+with_code = """
+tbl: small_table
+tbl_name: small_table
+steps:
+- col_vals_le:
+    columns: d
+    value: 3000
+    pre: |
+      lambda df: df.filter(pl.col("f") == "high")
+- col_vals_expr:
+    expr: pl.col("e") | (pl.col("d") < 3000)
+"""
+
+try:
+    pb.yaml_interrogate(with_code)
+except Exception as e:
+    print(textwrap.fill(f"{type(e).__name__}: {e}", width=88))
+```
+
+
+```{python}
+pb.yaml_interrogate(with_code, allow_python=True)
+```
+
+
+```{python}
+dated = """
+tbl: small_table
+tbl_name: small_table
+steps:
+- col_vals_ge:
+    columns: date
+    value:
+      python: datetime.date(2016, 1, 1)
+"""
+
+pb.yaml_interrogate(dated).n_failed()
+```
+
+
 ## Reducing repetition with anchors
 
 A YAML plan is ordinary YAML, so you can use YAML's own features. The most useful one here is the
@@ -274,6 +393,181 @@ as the first without repeating the numbers. The report shows the effect. The nul
 `c` fails on 2 of 13 rows, a rate of about 0.15, which reaches the critical level of the strict
 thresholds. The third step does not use the anchor, so it gets the global warning threshold of 0.1.
 If you later change the strict thresholds, you only need to change them in one place.
+
+```bash
+pip install "pointblank[hydra]"
+```
+
+
+```{python}
+#| include: false
+import os
+import tempfile
+from pathlib import Path
+
+book_dir = os.getcwd()
+project = Path(tempfile.mkdtemp())
+(project / "conf" / "pointblank" / "checks").mkdir(parents=True)
+os.chdir(project)
+
+Path("conf/revenue_checks.yaml").write_text("""\
+defaults:
+- override /pointblank/tbl: game_revenue
+- override /pointblank/thresholds: standard
+- _self_
+tbl_name: revenue_checks
+steps:
+- col_vals_not_null:
+    columns: [player_id, session_id]
+- col_vals_lt:
+    columns: session_duration
+    value: 40
+""")
+
+Path("conf/pointblank/checks/ids.yaml").write_text("""\
+# @package checks.ids
+steps:
+- col_vals_not_null:
+    columns: ${vars.ids}
+""")
+
+Path("conf/pointblank/checks/revenue.yaml").write_text("""\
+# @package checks.revenue
+steps:
+- col_vals_gt:
+    columns: item_revenue
+    value: 0
+- col_vals_lt:
+    columns: session_duration
+    value: ${vars.max_session}
+""")
+
+Path("conf/nightly.yaml").write_text("""\
+defaults:
+- override /pointblank/tbl: game_revenue
+- override /pointblank/thresholds: standard
+- override /pointblank/checks:
+  - ids
+  - revenue
+- _self_
+vars:
+  ids: [player_id, session_id]
+  max_session: 40
+tbl_name: game_revenue
+label: Nightly checks
+steps:
+- col_vals_in_set:
+    columns: item_type
+    set: [iap, ad]
+""")
+```
+
+
+```{.yaml filename="conf/revenue_checks.yaml"}
+defaults:
+- override /pointblank/tbl: game_revenue
+- override /pointblank/thresholds: standard
+- _self_
+tbl_name: revenue_checks
+steps:
+- col_vals_not_null:
+    columns: [player_id, session_id]
+- col_vals_lt:
+    columns: session_duration
+    value: 40
+```
+
+
+```{python}
+import yaml
+
+composed = pb.hydra_compose("conf/revenue_checks.yaml")
+print(yaml.safe_dump(composed, sort_keys=False))
+```
+
+The result is a plain YAML plan, the kind that `yaml_interrogate()` runs, with `tbl: game_revenue`
+and the 3 standard thresholds filled in from the groups. The `hydra_interrogate()` function composes
+and runs a plan in one call, and its `overrides=` argument changes the selection without editing the
+file. Let's run the plan with its standard thresholds and then with the strict ones.
+
+```{python}
+standard_run = pb.hydra_interrogate("conf/revenue_checks.yaml")
+strict_run = pb.hydra_interrogate(
+    "conf/revenue_checks.yaml", overrides=["pointblank/thresholds=strict"]
+)
+
+print("failures:", standard_run.n_failed())
+print("standard warnings:", standard_run.warning())
+print("strict warnings:", strict_run.warning())
+```
+
+
+```{.yaml filename="conf/pointblank/checks/ids.yaml"}
+# @package checks.ids
+steps:
+- col_vals_not_null:
+    columns: ${vars.ids}
+```
+
+```{.yaml filename="conf/pointblank/checks/revenue.yaml"}
+# @package checks.revenue
+steps:
+- col_vals_gt:
+    columns: item_revenue
+    value: 0
+- col_vals_lt:
+    columns: session_duration
+    value: ${vars.max_session}
+```
+
+
+```{.yaml filename="conf/nightly.yaml"}
+defaults:
+- override /pointblank/tbl: game_revenue
+- override /pointblank/thresholds: standard
+- override /pointblank/checks:
+  - ids
+  - revenue
+- _self_
+vars:
+  ids: [player_id, session_id]
+  max_session: 40
+tbl_name: game_revenue
+label: Nightly checks
+steps:
+- col_vals_in_set:
+    columns: item_type
+    set: [iap, ad]
+```
+
+
+```{python}
+print(yaml.safe_dump(pb.hydra_compose("conf/nightly.yaml"), sort_keys=False))
+```
+
+
+```{python}
+nightly = pb.hydra_interrogate("conf/nightly.yaml")
+relaxed = pb.hydra_interrogate("conf/nightly.yaml", overrides=["vars.max_session=60"])
+ids_only = pb.hydra_interrogate("conf/nightly.yaml", overrides=["pointblank/checks=[ids]"])
+
+print("nightly:", nightly.n_failed())
+print("relaxed:", relaxed.n_failed())
+print("ids only:", ids_only.n_failed())
+```
+
+
+```{python}
+revenue_steps = pb.hydra_steps("revenue", vars={"max_session": 40}, config_dir="conf")
+
+(
+    pb.Validate(data=pb.load_dataset("game_revenue"), tbl_name="game_revenue")
+    .add_steps(revenue_steps)
+    .col_vals_not_null(columns="player_id")
+    .interrogate()
+)
+```
+
 
 ## Checking and organizing YAML files
 
