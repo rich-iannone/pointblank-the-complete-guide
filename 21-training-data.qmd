@@ -142,6 +142,15 @@ the model learn something from it without trusting it fully. When some checks ma
 others, the `dimension_weights=` option of `pb.config()` makes failures in some dimensions count for
 more in the row score, as it does in the health score of @sec-quality-scoring.
 
+The row flags cover every step that checks rows or cells down a column. A step with a `pre=`
+function is left out, since the function could change the rows, unless the function is a
+`pb.where()` filter or is marked with `pb.row_preserving()` (@sec-advanced-validation). Marking it
+is what lets a check on a derived value, such as a speed computed from the distance and the air
+time, flag the rows of the original table.
+
+Here, dropping the failing rows helped, but a check can just as well remove rows that a model
+needed. @sec-data-ablation shows how to measure the effect of each check on a model, and finds a
+check that makes this same model worse.
 
 ## Checking the splits
 
