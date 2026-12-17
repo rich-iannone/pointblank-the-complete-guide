@@ -7,3 +7,30 @@ import polars as pl
 pb.config(report_incl_header=True, report_incl_footer=False)
 ```
 
+
+## Building the study
+
+
+## The data and the stakes
+
+
+## Per-domain structural validation
+
+
+## Coded missingness
+
+
+## Traceability across domains
+
+
+## Submission conformance
+
+
+## Day two: a controlled-terminology regression
+
+
+## Automation and what to watch for
+
+
+## Summary
+
