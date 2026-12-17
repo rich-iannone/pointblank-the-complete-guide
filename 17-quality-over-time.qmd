@@ -488,6 +488,17 @@ about 1.4 percent of rows, warns every night, and so does any new problem above 
 that sees the same warning every night learns to ignore it, and a new warning beside it is easy to
 miss. Raising the warning level to quiet the quantity step would hide the payment problem as well.
 
+The `pb.trend()` function gives the thresholds a second way to reach a level: a rise in a step's
+fraction of failing test units above its usual rate. It goes in the `trend=` argument of
+`Thresholds`, and its `warning=`, `error=`, and `critical=` arguments are rises in fraction points,
+so `0.01` is a rise of 1 percentage point. The usual rate is the median of the step's failing
+fractions over the last seven runs, and `stat=` and `window=` change that. With fewer than three
+earlier runs (the `min_runs=` default), only the fixed levels apply.
+
+Here is the nightly plan with its fixed warning level replaced by a trend. A step still reaches the
+error level when 5 percent of its test units fail and the critical level at 10 percent, but it now
+warns when its failure rate rises a point above its usual rate and reaches the error level at a rise
+of three points. The row count step uses `pb.anomaly()`.
 
 ```{python}
 checked = (
