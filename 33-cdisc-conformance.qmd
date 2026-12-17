@@ -54,12 +54,13 @@ print("all passed:", summary["all_passed"])
 The catalog runs 362 rules against the two datasets. Of these, 340 pass, 10 fail, and 12 are marked
 not applicable. A rule is not applicable when it concerns a domain or variable that the submission
 does not have, so it could not be checked at all. Counting those rules as passes would make the
-results look better than they are. The rules cover much more than a single-domain template, including
-variable metadata, dataset structure, controlled terminology, and whether expected domains are
-present. All 11 failures here come from this small study leaving out things a complete submission
-would include, such as variables the rules require and whole domains, as the next section shows.
-The catalog comes with a controlled terminology package (the summary lists it as
-`sdtm-ct-2024-09-27`), so you can check conformance without installing a separate tool.
+results look better than they are. The rules cover much more than a single-domain template,
+including variable metadata, dataset structure, controlled terminology, and whether expected domains
+are present. All 10 failures here come from this small study leaving out things a complete
+submission would include, such as variables the rules require and whole domains, as the next section
+shows. The catalog comes with the codelists of the official CDISC controlled terminology of
+September 2024 (the summary lists the package as `sdtm-ct-2024-09-27`), so you can check coded
+values without installing a separate tool.
 
 ## Reading the conformance report
 
