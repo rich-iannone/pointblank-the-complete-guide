@@ -293,6 +293,19 @@ parts = pb.Validate(data=lake / "sales_*.parquet").col_vals_lt("session_duration
 print(parts.n(), parts.n_failed())
 ```
 
+The 2 files together hold all 2,000 rows, and the same 74 fail. A file given as a path is read into
+memory, which is fine for most exports. For files too large to fit in memory, DuckDB can read them
+where they are. Its `read_parquet()` function, called through an Ibis connection, takes the same
+kind of pattern and returns a database table, so the checks run in DuckDB and only the counts (and
+the failing rows) come back.
+
+```{python}
+import ibis
+
+con = ibis.duckdb.connect()
+lake_tbl = con.read_parquet(str(lake / "sales_*.parquet"))
+
+pb.Validate(data=lake_tbl).col_vals_lt("session_duration", 40).interrogate().n_failed()
 ```
 
 The result matches, but the files were never loaded into Python. This is a good approach for a data
