@@ -247,6 +247,10 @@ Ablation.sweep_step(
 
 ## Measuring what a defect costs
 
+The strategies so far remove rows that already failed a check. The `inject()` method turns the
+experiment around. It takes rows that pass every check, gives them a defect at a few rates, and
+measures how much worse the model gets as the defect becomes more common. That answers a question
+behind every threshold: how many bad rows can this model tolerate?
 
 ```{.python filename="Method signature"}
 Ablation.inject(
