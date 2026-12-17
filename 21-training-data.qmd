@@ -118,6 +118,8 @@ def holdout_mae(table, weight=None):
     return round(mean(errors), 2)
 ```
 
+Now we train 3 models: one on every row, one on the rows that passed both checks, and one on every
+row weighted by its row score.
 
 ```{python}
 {
