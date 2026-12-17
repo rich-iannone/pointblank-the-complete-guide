@@ -283,6 +283,11 @@ costs.suggest_thresholds(tolerance=0.5)
 
 ## Training the models elsewhere
 
+A random forest on 4,000 rows trains in a fraction of a second, so the ablations of this chapter
+run in seconds. A real model may train for hours on a cluster, or be trained by another team with
+other tools. Pointblank helps in 2 ways, by making a long run easy to resume and spread out, and by
+splitting the ablation into an export of the tables and an import of the results.
+
 
 ```{python}
 import tempfile
