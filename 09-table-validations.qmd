@@ -502,6 +502,11 @@ missing-data tools. Most of the methods in this chapter (all except `col_exists(
 `pre=` argument, which transforms or filters the table before the check runs. This is occasionally
 useful when a structural expectation applies only to part of the table.
 
+The `tbl_match()` method answers whether two tables agree. When they do not, the next question is
+how they differ, and that is the subject of the next chapter. Its `pb.compare()` function reports
+the differences between two tables outside a validation plan, and its `tbl_reconcile()` step
+checks that totals and counts agree between a source table and a target built from it.
+
 ## Summary
 
 Table-level checks confirm that you are working with the right table before you look at what is in
