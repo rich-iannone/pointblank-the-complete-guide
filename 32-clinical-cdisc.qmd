@@ -174,8 +174,8 @@ controlled terminology and study-specific rules your submission needs.
 
 ## The metadata layer
 
-Behind the domain functions is a general metadata model that any standard can be mapped into. It
-is built from `VariableMetadata` for columns, `Codelist` for lists of allowed values, and
+Behind the domain functions is a general metadata model that any standard can be mapped into. It is
+built from `VariableMetadata` for columns, `Codelist` for lists of allowed values, and
 `MissingValueCode` for coded missing values. This model is what turns a template into a validation
 plan, and the `sdtm_to_metadata()` function lets you see it by converting a domain template into a
 metadata object.
