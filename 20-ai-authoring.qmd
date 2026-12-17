@@ -257,6 +257,10 @@ edit-based tools return a proposal that you inspect with `diff()`, `changed_step
 and apply with `accept()`, so nothing changes without your approval. The `assistant()` function
 offers a conversational way to explore what a table needs.
 
+A draft describes the data as it is, so every range and set in it needs a review. Attaching a data
+dictionary or specification with `attachments=` lets the draft follow what the data should be
+instead, with a comment on each step that came from a file. When a model returns code that doesn't
+parse or names a method that doesn't exist, it is asked again, up to `max_reprompts=` times.
 
 In all cases, the model works from a `DataScan` profile with summary statistics and a small sample
 of values from each column, not the full table. The edit tools share the export limits described in
