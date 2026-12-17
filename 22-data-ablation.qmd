@@ -14,6 +14,16 @@ hold a check that looks sensible and still makes a model worse, by removing rows
 validation cannot settle these questions by itself, since a check knows whether a row meets its rule
 but not whether the row matters to a model.
 
+An ablation settles them by experiment. The term comes from machine learning research, where the
+parts of a system are taken out one at a time to see what each contributes. Here the parts are the
+checks of a validation. The model is trained again without the rows that fail each check, and the
+result is compared with a model trained on the full table and with one trained on a table that has
+the same number of rows removed at random. This chapter runs an ablation of the flight model with
+the `Ablation` class and reads its report. It then tests combinations of checks, sweeps the bounds
+of a check, and plants defects in clean rows to find what they cost and to set thresholds from the
+cost. It closes with ways to train the models elsewhere, to describe an ablation in YAML, and to
+record its results in a validation report and a data card. As in @sec-training-data, the models are
+trained with scikit-learn.
 
 ## How an ablation works
 
