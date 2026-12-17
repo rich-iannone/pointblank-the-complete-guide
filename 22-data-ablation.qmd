@@ -312,6 +312,10 @@ check alone and all of them together. The strategies of this section test what l
 
 ### Leaving one check out
 
+The `drop_all_but_each()` method adds a variant for each check that removes the rows of every other
+check, and judges the left-out check by what its rows add on top of the others. It needs the variant
+that removes the rows of every check for this, and adds it if `drop_all()` has not. We run it with
+`drop_each()`, so that each check is judged both alone and on top of the others.
 
 ```{python}
 (
