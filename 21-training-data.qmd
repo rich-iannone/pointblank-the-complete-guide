@@ -399,6 +399,10 @@ got no noise at all. As with `get_overlap()`, the copies are available as a tabl
 synthetic_check.get_copies().head(3)
 ```
 
+Each copy has its row number in the seed and in the synthetic data, and the values that match. A
+report on the data is only half of the test, though, since synthetic training data is meant to train
+models. The other half is to train a model on it and measure the error on real data, which is what
+the holdout is for.
 
 ```{python}
 {
