@@ -729,3 +729,6 @@ where a bound belongs, and `inject()` with `suggest_thresholds()` turns the cost
 thresholds. The results go into the validation report with `annotate()` and into a data card with
 `to_data_card(ablation=)`, and the whole experiment can be described in YAML.
 
+The checks in this chapter tested numbers. The next chapter, @sec-text-and-rag, turns to text data,
+with checks of language, quality, and personal information, and with checks that use a model to
+score each row.
