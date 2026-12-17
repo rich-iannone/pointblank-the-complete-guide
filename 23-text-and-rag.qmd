@@ -641,7 +641,39 @@ answerable = pb.scorers.embedding_similarity(
 ### The score cache
 
 
+```{python}
+import textwrap
+
+validation = (
+    pb.Validate(data=queries, tbl_name="queries", label="Evaluation questions")
+    .col_vals_scored(columns="query", scorer=answerable, min_val=0.15)
+    .interrogate()
+)
+
+print(textwrap.fill(validation.get_note(i=1, key="scores", format="text"), width=90))
+```
+
+
 ### Writing a scorer
+
+
+```{python}
+def passage_similarity(rows):
+    questions = embed([row["query"] for row in rows])
+    passages = embed([row["passage"] for row in rows])
+    return (questions * passages).sum(axis=1).tolist()
+
+
+relevance = pb.scorers.from_function(passage_similarity, name="passage_relevance", version="1")
+
+validation = (
+    pb.Validate(data=queries, tbl_name="queries", label="Evaluation questions")
+    .col_vals_scored(columns=["query", "passage"], scorer=relevance, min_val=0.1)
+    .interrogate()
+)
+
+validation
+```
 
 
 ## Checking a RAG system
@@ -650,7 +682,97 @@ answerable = pb.scorers.embedding_similarity(
 ### The corpus
 
 
+```{.python filename="Function signature"}
+rag.corpus_checks(
+    text,
+    chunk_id=None,
+    metadata=None,
+    min_tokens=None,
+    max_tokens=None,
+    tokenizer="whitespace",
+    near_duplicates=True,
+    updated_at=None,
+    max_age=None,
+    reference_time=None,
+    pre=None,
+    segments=None,
+    thresholds=None,
+    actions=None,
+    active=True
+)
+```
+
+
+```{python}
+corpus_steps = pb.rag.corpus_checks(
+    "text",
+    chunk_id="doc_id",
+    metadata="acl",
+    min_tokens=20,
+    max_tokens=200,
+    updated_at="updated",
+    max_age="365 days",
+    reference_time=datetime.date(2026, 12, 1),
+)
+
+corpus_steps
+```
+
+
+```{python}
+(
+    pb.Validate(data=articles, tbl_name="articles", label="Help center articles")
+    .add_steps(corpus_steps)
+    .interrogate()
+)
+```
+
+
 ### The evaluation set
+
+
+```{.python filename="Function signature"}
+rag.eval_checks(
+    query,
+    gold_doc_id=None,
+    corpus=None,
+    corpus_id=None,
+    passage=None,
+    scorer=None,
+    min_relevance=None,
+    near_duplicates=True,
+    pre=None,
+    thresholds=None,
+    actions=None,
+    active=True
+)
+```
+
+
+```{python}
+(
+    pb.Validate(data=queries, tbl_name="queries", label="Evaluation questions")
+    .add_steps(
+        pb.rag.eval_checks(
+            "query",
+            gold_doc_id="doc_id",
+            corpus=articles,
+            passage="passage",
+            scorer=relevance,
+            min_relevance=0.1,
+        )
+    )
+    .interrogate()
+)
+```
+
+
+```{python}
+#| eval: false
+reranker = pb.scorers.reranker(
+    provider="cohere", model="rerank-v3.5", query="query", document="passage"
+)
+```
 
 
 ### RAG checks in YAML
