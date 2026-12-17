@@ -139,6 +139,10 @@ and column count checks, `col_pct_null()`, and the aggregate checks of @sec-aggr
 The `step_key` and `measure_key` fields identify the step and its measure across runs, and both come
 up again later in the chapter.
 
+What the file leaves out matters as much as what it holds. It has no rows of the table and no
+extracts of failing rows, so it can be kept for years without becoming a second copy of the data.
+Reading it runs no code, so a results file is safe to read from any source. The `pb.read_results()`
+function turns one back into a validation object.
 
 ```{python}
 restored = pb.read_results("results/orders_01.json")
