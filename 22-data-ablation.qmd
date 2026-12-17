@@ -363,6 +363,13 @@ from_yaml.run().get_effects().equals(ablation.get_effects())
 
 ## Recording what the ablation found
 
+An ablation's results are worth keeping with the validation they describe, so that the next person
+to read the plan knows which checks were measured and what they did for the model. Pointblank
+records them in 3 places: in the validation report, in a data card, and as JSON.
+
+The ablation told us to drop the distance limit, so the final plan has the first 2 checks. We run
+an ablation of it with the holdout, and `annotate()` adds the result for each check to the
+validation as a note.
 
 ```{python}
 final = (
