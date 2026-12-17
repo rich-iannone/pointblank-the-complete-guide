@@ -7,3 +7,27 @@ import polars as pl
 pb.config(report_incl_header=True, report_incl_footer=False)
 ```
 
+
+## The data and the stakes
+
+
+## The validation plan
+
+
+## Reading the findings
+
+
+## Segmenting to locate the problem
+
+
+## Day two: a region breaks
+
+
+## Scoring, freshness, and referential integrity
+
+
+## Automation and what to watch for
+
+
+## Summary
+
