@@ -63,7 +63,7 @@ sending data it does not need.
     .prompt(
         prompt="The review_text should be a coherent, on-topic comment about the product.",
         columns_subset=["product", "review_text"],
-        model="openai:gpt-4o-mini",
+        model="anthropic:claude-haiku-4-5",
     )
     .interrogate()
 )
