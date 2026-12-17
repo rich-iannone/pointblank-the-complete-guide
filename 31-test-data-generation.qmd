@@ -168,6 +168,11 @@ instead, in the order the codes are given. The `output=` argument chooses the ty
 which can be `"polars"` (the default), `"pandas"`, or `"dict"`. The `GeneratorConfig` class holds
 these same settings plus some finer controls for advanced use.
 
+A seed makes generation repeatable. With the same seed, `generate_dataset()` gives the same rows in
+every session, including rows mixed from several countries. Each column draws from its own random
+sequence, which depends on the column's name, so adding a column to a schema leaves the values in
+the other columns as they were (renaming a column, though, gives it new values). A test fixture can
+therefore grow a column at a time without its existing values changing.
 
 Pointblank also includes a pytest fixture called `generate_dataset`. It works like the
 `generate_dataset()` function, but if you do not give it a seed, it creates one from the test's
