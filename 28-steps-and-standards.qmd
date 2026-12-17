@@ -16,3 +16,47 @@ negative, whatever the table and whatever the column is called in it. When each 
 rules out again, the copies drift apart. One team tightens the email pattern, another never hears
 about it, and a new table arrives with no plan at all.
 
+
+## Collections of steps
+
+
+### Recording steps
+
+
+### Adding steps to a validation
+
+
+### Steps as data
+
+
+## Standards for kinds of tables
+
+
+### Writing a standard
+
+
+### Trying it on one table
+
+
+### Applying a standard
+
+
+### Choosing the tables
+
+
+## Standards as files
+
+
+### Writing a standard to YAML
+
+
+### A registry of standards
+
+
+### From the command line
+
+
+## Steps, standards, and contracts
+
+
+## Summary
