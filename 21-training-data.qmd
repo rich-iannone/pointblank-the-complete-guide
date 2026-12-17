@@ -19,6 +19,41 @@ and whether a training run behaved like the runs before it.
 ## A table for training a model
 
 
+```{python}
+import polars as pl
+
+flights = (
+    pb.load_dataset(dataset="nycflights", tbl_type="polars")
+    .drop_nulls("air_time")
+    .select("month", "day", "carrier", "flight", "origin", "dest", "hour", "distance", "air_time")
+    .sample(n=6000, seed=23)
+)
+holdout = flights.tail(2000)
+
+row = pl.int_range(pl.len())
+train = flights.head(4000).with_columns(
+    air_time=pl.when(row % 50 == 7).then(pl.col("air_time") / 60).otherwise(pl.col("air_time")),
+    distance=pl.when(row % 33 == 4).then(0).otherwise(pl.col("distance")),
+)
+
+pb.preview(train)
+```
+
+
+```{python}
+validation = (
+    pb.Validate(data=train, tbl_name="flights_train", label="Air time training data")
+    .col_vals_between(
+        columns="air_time", left=20, right=700, brief="Air time is between 20 and 700 minutes"
+    )
+    .col_vals_gt(columns="distance", value=0, brief="Distance is greater than zero")
+    .interrogate()
+)
+
+validation
+```
+
+
 ## Dropping or weighting the failing rows
 
 
