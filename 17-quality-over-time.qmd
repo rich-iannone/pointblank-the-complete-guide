@@ -177,7 +177,21 @@ MultiValidate.get_tabular_report(
 ### The summary report
 
 
+```{python}
+(
+    nights.all_passed(),
+    nights.above_threshold(level="warning"),
+    nights.above_threshold(level="error"),
+)
+```
+
+
 ## Following each step across runs
+
+
+```{python}
+nights.get_tabular_report(mode="wide", max_runs=6)
+```
 
 
 ### How steps are matched
