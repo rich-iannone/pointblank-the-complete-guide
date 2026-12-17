@@ -478,6 +478,13 @@ threshold.
 costs.suggest_thresholds(tolerance=0.5)
 ```
 
+If the model may lose half a minute of accuracy, step 1 should raise an error when 0.5 percent of
+its rows fail and a warning at 0.25 percent. Our training table, with 2 percent of its air times in
+hours, is 4 times over the error threshold. The result is a `Thresholds` object of the kind
+described in @sec-thresholds-actions, ready for the `thresholds=` of the step, and it replaces a
+threshold picked by feel with one measured against the model. It is only as good as the planted
+defect is realistic, though, since a defect planted in random rows can cost more or less than the
+same defect in the rows where it really occurs.
 
 ## Training the models elsewhere
 
