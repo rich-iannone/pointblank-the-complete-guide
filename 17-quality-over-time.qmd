@@ -462,6 +462,15 @@ method uses the quartiles and the `"zscore"` method the mean and standard deviat
 aggregate checks it takes only the `_eq` ones, since the range already says what is too high and
 what is too low.
 
+Both markers depend on a few things. The validation needs a `tbl_name=`, since the earlier runs are
+found by table name, and only runs that ended before this one started count. A step is matched to
+its earlier values by its measure key, which depends on what is measured (the row count, or the sum
+of a column) and not on what it is compared with. That is why the fixed `count=3000` of the earlier
+nights supplied the history for both new checks. With too few earlier runs, as in the first nights
+of a new job, there is nothing to compare with, so the step passes and a note says so. A baseline
+needs one earlier run by default and an anomaly check needs five, since a spread cannot be found
+from one or two values, and `min_runs=` changes either number.
+
 
 ## Thresholds that follow the usual rate
 
