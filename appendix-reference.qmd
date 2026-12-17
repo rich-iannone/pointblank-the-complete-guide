@@ -170,6 +170,10 @@ These methods present the results of an interrogated validation, for people and 
 | require minimum quality scores | `assert_dimension_scores()` | @sec-quality-scoring |
 | save a validation to reload later | `pb.write_file()` | @sec-reports-extracts |
 
+## Tracking quality across runs
+
+These tools keep the results of each run and use them to judge the next one.
+
 
 ## Working with language models
 
