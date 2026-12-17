@@ -285,6 +285,12 @@ nights.get_scorecard()
 
 ## Results as data
 
+Everything in these reports is also available as a data frame, for a dashboard, a database of
+results, or an analysis of your own. The `get_dataframe()` method stacks the step results of every
+run in one table, with a row for each step of each run. Its columns are those of
+`get_dataframe_report()` from @sec-reports-extracts, with the run number, table name, label, end
+time, and step key in front, and the measure and baseline columns at the end. Filtering on the
+payment method step gives the last six nights of its history.
 
 ```{python}
 results = nights.get_dataframe()
