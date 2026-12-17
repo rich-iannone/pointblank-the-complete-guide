@@ -345,6 +345,11 @@ actions of @sec-thresholds-actions deciding whether a run is good enough to keep
 
 ## Documenting the data with a data card
 
+A training set outlives the notebook that made it. Other people train on it, often months later,
+and they need to know what it contains, where it came from, how good it is, and whom to ask about
+it. A data card is the usual way to record this, and the Hugging Face Hub asks for one with every
+dataset. The `to_data_card()` method of a validation writes one in Markdown from what the
+validation knows.
 
 ```{.python filename="Method signature"}
 Validate.to_data_card(
