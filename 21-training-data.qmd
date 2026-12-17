@@ -238,6 +238,12 @@ synthetic_check.get_copies().head(3)
 }
 ```
 
+The model trained on the seed is off by 8.01 minutes, as before. The generated rows give an error
+of 186 minutes, a useless model, since their distances and air times have nothing to do with each
+other. The resampled rows train a model as good as the seed's, with an error of 7.95 minutes, so a
+test of the model alone would pass them. Only the check of copies shows that they cannot be shared
+in place of the real data, because much of them is the real data.
+
 
 ## Checking training runs
 
