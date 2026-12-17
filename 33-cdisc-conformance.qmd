@@ -85,6 +85,14 @@ implementation guide, but it does not check that every `AE` subject exists in `D
 cross-dataset checks covered in the next section.
 
 
+```{python}
+dm_codes = dm.with_columns(pl.Series("SEX", ["M", "INTERSEX", "Z"]))
+
+coded = pb.validate_sdtmig({"DM": dm_codes, "AE": ae})
+coded.findings_df().select("rule_id", "dataset", "usubjid", "checked_column", "checked_value")
+```
+
+
 ## Checking relationships across datasets
 
 Some requirements only make sense across datasets, and the `SubmissionPackage` object handles them.
