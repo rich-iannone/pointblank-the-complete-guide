@@ -233,6 +233,12 @@ up to the model to reject it. This is the general pattern for keeping semantic v
 affordable: let regular checks catch the obvious problems and save the model for the rows only a
 judgment about meaning can settle.
 
+## Several judges
+
+A model can be wrong about a row, and different models tend to be wrong about different rows. When a
+check matters enough, you can ask more than one model and combine their verdicts. Passing a list of
+models to `model=` makes each of them a judge of every row, and the `aggregate=` argument decides
+how their verdicts become the row's result.
 
 ```{python}
 #| eval: false
