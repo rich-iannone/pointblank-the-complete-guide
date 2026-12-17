@@ -405,6 +405,10 @@ minutes, and the zero-distance check is inconclusive. These are ordinary step no
 same steps, such as the validation of next month's training data, `annotate()` adds the notes to
 that validation instead.
 
+The datasheet format of `to_data_card()` (@sec-training-data) asks whether the data was cleaned and
+whether the effect of the cleaning was measured. Given the ablation, it answers with a table of the
+variants, their changes in the metric, and their verdicts. The card is long, so we print only its
+section on preprocessing, with its long lines wrapped to fit the page.
 
 ```{python}
 import textwrap
