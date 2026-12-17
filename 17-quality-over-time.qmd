@@ -422,5 +422,10 @@ pb report results --by tbl_name --fail-on error
 ### Many tables and many jobs
 
 
+```{python}
+#| include: false
+os.chdir(book_dir)
+```
+
 ## Summary
 
