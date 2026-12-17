@@ -170,7 +170,9 @@ print("plan with codelist passes:", extended_passes)
 We fixed the date so that `SEX` is the only problem. The template plan passes even though one
 subject has a sex of `"Z"`, while the extended plan fails because of the added check. This is the
 general approach for CDISC data: start from the plan `validate_sdtm()` builds, then add the
-controlled terminology and study-specific rules your submission needs.
+controlled terminology and study-specific rules your submission needs. The rule catalog of
+@sec-cdisc-conformance takes the other approach to terminology. It checks values against the CDISC
+codelists that come with Pointblank, so it catches the `"Z"` without any added check.
 
 ## The metadata layer
 
