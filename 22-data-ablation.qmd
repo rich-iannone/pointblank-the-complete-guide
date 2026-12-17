@@ -355,6 +355,15 @@ from_yaml = pb.yaml_ablation(yaml_config, evaluate=evaluate, set_tbl=train, hold
 print(from_yaml)
 ```
 
+The `yaml_ablation()` function interrogates the validation and builds the ablation, ready to run.
+The `set_tbl=` table replaces the `tbl:` of the configuration, as it does for `yaml_interrogate()`,
+and the `evaluate=` function comes from Python. A configuration can also name the function itself,
+as in `evaluate: models.training:evaluate` (a module, a colon, and the name of a function), but that
+means importing and running Python code, so `yaml_ablation()` allows it only with
+`allow_python=True`. The block can set `evaluate_version:`, `cache:`, a `holdout:` data source, and
+a stratified `control:`, and each strategy can take its arguments as a mapping, such as a
+`drop_steps:` entry with `steps: [2, 3]` and a `name:`.
+
 
 ```{python}
 from_yaml.run().get_effects().equals(ablation.get_effects())
