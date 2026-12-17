@@ -99,8 +99,8 @@ The contract does not pass, because the schema step fails on the missing `region
 not-null step still passes). This is what you want from a contract, since a producer dropping a
 column without warning is exactly the kind of change a contract should catch. It also means the
 schema is a commitment. Every column it names must be present with the right type, and the table
-must not have extra columns, so the schema needs to be updated whenever the data's structure
-changes on purpose.
+must not have extra columns, so the schema needs to be updated whenever the data's structure changes
+on purpose.
 
 ## Serializing a contract
 
