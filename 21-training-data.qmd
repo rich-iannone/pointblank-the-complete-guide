@@ -418,6 +418,11 @@ other. The resampled rows train a model as good as the seed's, with an error of 
 test of the model alone would pass them. Only the check of copies shows that they cannot be shared
 in place of the real data, because much of them is the real data.
 
+Two limits of `check_synthetic()` are worth knowing. Fidelity is measured one column at a time, so
+synthetic data could match the seed in every column and still pair short distances with long air
+times. Training on the synthetic data and testing on real data, as above, is the way to check the
+relationships between columns. And a copy is an exact match on `columns=`, so a resampled row whose
+air time is a minute off a real flight's is not counted, though it gives the flight away as plainly.
 
 ## Checking training runs
 
