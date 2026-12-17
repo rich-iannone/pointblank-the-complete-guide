@@ -301,6 +301,15 @@ passed that should pass (`true_pass`), passed but should fail (`false_pass`), fa
 gives the same measures for each model, which shows whether one of them is pulling the results the
 wrong way. The calibration is also added to the step as a note, so it appears in the report.
 
+Kappa is 1 for complete agreement and 0 for agreement no better than chance. As a rough guide, a
+kappa above 0.8 is strong agreement, 0.6 to 0.8 is substantial, and below 0.4 is weak. Kappa matters
+because agreement alone can mislead when most rows pass. A step that passes every row agrees with
+the labels on all the rows that should pass, yet its kappa is 0. A few labels, like the 3 here, only
+show the form of the result. To learn much from a calibration, label a few dozen rows at least,
+including some that should fail. If the calibration is poor, a sharper prompt, a different model, or
+a different `aggregate=` can trade false passes for false fails, and calibrating again shows whether
+the change helped.
+
 ## Summary
 
 Semantic validation lets Pointblank check things that are hard to express in code, such as whether
