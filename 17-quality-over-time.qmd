@@ -136,6 +136,22 @@ restored = pb.read_results("results/orders_01.json")
 restored
 ```
 
+The report is the first night's report again, except that the EXT column has no download buttons,
+since the file has no extracts. The verdict and count methods from @sec-validation-workflow work on
+the restored object as they did on the original, so `restored.all_passed()` and
+`restored.n_failed()` give the same answers. The methods that need the table raise an error instead.
+There is nothing to interrogate again, and `get_data_extracts()`, `get_sundered_data()`,
+`get_row_flags()`, and `get_step_report()` have no rows to give back.
+
+::: {.callout-note}
+## Results files and saved validations
+
+@sec-reports-extracts introduced `pb.write_file()`, which saves the validation object itself as a
+Python pickle, with the table and the extracts if you ask for them. A pickle can only be read by
+Python, may not load in a later version of Pointblank, and can run code when it is read, so it
+should only be read from a source you trust. A results file is the format for keeping a history of
+runs, and a pickle is for picking up a single validation where you left off.
+:::
 
 ## Twelve nights of results
 
