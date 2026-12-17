@@ -7,3 +7,24 @@ import polars as pl
 pb.config(report_incl_header=True, report_incl_footer=False)
 ```
 
+
+## Building the microdata
+
+
+## The data and the stakes
+
+
+## Coded categories and edit rules
+
+
+## Disclosure control through cell sizes
+
+
+## Day two: a routing change breaks an edit rule
+
+
+## What to watch for
+
+
+## Summary
+
