@@ -256,6 +256,9 @@ limit that removes real flights does better than leaving the air times in hours 
 choose a limit, compare the points with each other, as the plot does. The MAE is lowest from 10 to
 20 minutes and the same throughout that range, so the 20 minutes of the plan is a sound choice.
 
+For a step that scores each row, such as the `col_vals_scored()` steps of @sec-text-and-rag,
+`sweep_score()` does the same for the cutoff of the score. The cutoffs can be given as shares of the
+lowest-scoring rows to remove or as values of the score.
 
 ## Measuring what a defect costs
 
