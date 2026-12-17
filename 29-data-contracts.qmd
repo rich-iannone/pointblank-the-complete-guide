@@ -340,6 +340,6 @@ Frictionless, JSON Schema, or ODCS description into a `ContractImport`, which re
 and can be converted to a validation, a contract, Python code, or YAML. The `export_contract()`
 function writes back out to those formats, and `list_adapters()` and `register_adapter()` show and
 extend the available formats. The owner, consumer, and version fields describe who is responsible
-for the contract, and the `direction` and `on_violation` fields prepare it for use in a pipeline. The
-next chapter, @sec-pipelines, uses contracts to check the data going into and coming out of a
+for the contract, and the `direction` and `on_violation` fields prepare it for use in a pipeline.
+The next chapter, @sec-pipelines, uses contracts to check the data going into and coming out of a
 transformation.
