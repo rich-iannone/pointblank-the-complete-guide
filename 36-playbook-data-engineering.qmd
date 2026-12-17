@@ -7,3 +7,24 @@ import polars as pl
 pb.config(report_incl_header=True, report_incl_footer=False)
 ```
 
+
+## Validating at scale
+
+
+## Regression-testing the schema
+
+
+## Enforcing quality at boundaries
+
+
+## Day two: a partial load
+
+
+## Freshness, observability, and automation
+
+
+## What to watch for
+
+
+## Summary
+
