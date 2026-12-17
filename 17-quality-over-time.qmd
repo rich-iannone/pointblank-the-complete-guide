@@ -380,6 +380,13 @@ checked = (
 checked
 ```
 
+The quantity step fails on 1.8 percent of tonight's rows, close to its usual rate, so it no longer
+warns. The payment method step fails on 4.4 percent. That is below the fixed error level of 5
+percent, but it is 4 points above the step's usual rate of 0.4 percent, so the step reaches both the
+warning and the error level, and the note below the report gives both rates. The row count is
+outside its normal range, and since the step has a single test unit, its failing fraction is 1,
+which reaches the error and critical levels.
+
 
 ## Keeping the history going
 
