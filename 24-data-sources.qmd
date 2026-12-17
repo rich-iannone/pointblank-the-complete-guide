@@ -141,6 +141,11 @@ print(arrow_validation.n_failed())
 print(type(arrow_validation.get_data_extracts(i=1)[1]).__name__)
 ```
 
+Each step again has one failing row. The failing rows come back as an Arrow `Table`, the same kind
+of table that went in, and this holds for the other DataFrame types too, so a Pandas DataFrame gives
+Pandas extracts. A Polars LazyFrame is accepted as well, so a query built with `pl.scan_parquet()`
+can be passed in as it is, and its failing rows come back as a Polars DataFrame.
+
 ## Databases and query pushdown
 
 Validating a database table works the same way. The built-in dataset loaded with `tbl_type="duckdb"`
