@@ -165,6 +165,12 @@ A pipeline can test `split_check.ok` before it trains anything, and stop with th
 reason when it is `False`. The results are also available as plain values from `to_dict()`, which
 can be written as JSON and kept with the model.
 
+For a classification model, the check of the labels does more. With a label such as a category of
+delay, `check_splits()` counts the labels in each split and reports any label of the training split
+that another split lacks, so the model is never tested on it. It also reports any label of another
+split that the training split lacks, which the model never learns, and it compares the shares of the
+labels with a population stability index (PSI). @sec-text-and-rag shows these checks on a labeled
+set of text.
 
 ### Splits that are meant to differ
 
