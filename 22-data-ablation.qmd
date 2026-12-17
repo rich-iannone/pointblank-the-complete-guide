@@ -138,6 +138,11 @@ ablation.check_determinism()
 
 
 ```{python}
+ablation.run()
+```
+
+
+```{python}
 ablation.get_effects().select(
     "variant", "n_removed", "mean", "delta_vs_control", "p_adj_vs_control", "verdict"
 )
