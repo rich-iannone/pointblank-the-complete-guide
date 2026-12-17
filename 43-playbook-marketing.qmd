@@ -8,3 +8,24 @@ from datetime import datetime, timedelta
 pb.config(report_incl_header=True, report_incl_footer=False)
 ```
 
+
+## Building the clickstream
+
+
+## The data and the stakes
+
+
+## The validation plan
+
+
+## Detecting bots by session shape
+
+
+## Day two: a tag double-fires
+
+
+## What to watch for
+
+
+## Summary
+
