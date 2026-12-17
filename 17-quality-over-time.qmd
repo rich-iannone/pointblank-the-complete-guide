@@ -353,6 +353,9 @@ measure, and later in the chapter, that range becomes the expected value of a ch
 
 ## Quality scores over time
 
+The scores of @sec-quality-scoring work across runs too. The `get_health_score()` and
+`get_dimension_scores()` methods of a `MultiValidate` object give scores computed over the test
+units of all runs, and with `by="run"`, a dictionary of scores for each run, keyed by run number.
 
 ```{python}
 nights.get_health_score(by="run")
