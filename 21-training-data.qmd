@@ -57,6 +57,33 @@ validation
 ## Dropping or weighting the failing rows
 
 
+```{python}
+flags = validation.get_row_flags()
+
+flags["pb_row_score_"].value_counts().sort("pb_row_score_")
+```
+
+
+```{python}
+from statistics import mean
+
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.metrics import mean_absolute_error
+
+features = ["month", "hour", "distance"]
+
+
+def holdout_mae(table, weight=None):
+    errors = []
+    for seed in range(5):
+        model = RandomForestRegressor(n_estimators=50, min_samples_leaf=5, random_state=seed)
+        model.fit(table.select(features), table["air_time"], sample_weight=weight)
+        predicted = model.predict(holdout.select(features))
+        errors.append(mean_absolute_error(holdout["air_time"], predicted))
+    return round(mean(errors), 2)
+```
+
+
 ## Checking the splits
 
 
