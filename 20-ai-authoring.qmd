@@ -265,5 +265,5 @@ parse or names a method that doesn't exist, it is asked again, up to `max_reprom
 In all cases, the model works from a `DataScan` profile with summary statistics and a small sample
 of values from each column, not the full table. The edit tools share the export limits described in
 @sec-advanced-validation, so custom Python logic has to be added back after an edit. The next part
-covers the practical setup around validation, starting with @sec-data-sources and the kinds of data
-Pointblank can validate.
+turns to the data of machine learning, starting with @sec-training-data and the checks of training
+data, its splits, and its training runs.
