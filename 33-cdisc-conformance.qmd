@@ -96,6 +96,15 @@ coded = pb.validate_sdtmig({"DM": dm_codes, "AE": ae})
 coded.findings_df().select("rule_id", "dataset", "usubjid", "checked_column", "checked_value")
 ```
 
+There is one finding, for subject `S1-003`, whose `Z` fails rule SDTM-007, the check of `SEX`
+against the codelist. The `INTERSEX` code passes, because the 2024 terminology lists 4 sex codes:
+`M`, `F`, `U`, and `INTERSEX`. This is the bad code that the DM template of @sec-clinical-cdisc let
+through until we added a check for it. Each finding names the subject, the variable, and the value,
+which is what someone fixing the data needs.
+
+As well as `issues()` and `findings_df()`, the report has `get_tabular_report()`, which shows the
+results as a color-coded table, and `to_excel()`, which writes a spreadsheet for a submission team
+that works in Excel.
 
 ## Checking relationships across datasets
 
