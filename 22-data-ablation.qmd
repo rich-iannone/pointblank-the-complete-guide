@@ -364,6 +364,8 @@ means importing and running Python code, so `yaml_ablation()` allows it only wit
 a stratified `control:`, and each strategy can take its arguments as a mapping, such as a
 `drop_steps:` entry with `steps: [2, 3]` and a `name:`.
 
+Running the ablation from YAML gives the same results as the one built in Python, since its
+settings and seeds are the same.
 
 ```{python}
 from_yaml.run().get_effects().equals(ablation.get_effects())
