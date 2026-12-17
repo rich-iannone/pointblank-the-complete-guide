@@ -288,6 +288,14 @@ run in seconds. A real model may train for hours on a cluster, or be trained by 
 other tools. Pointblank helps in 2 ways, by making a long run easy to resume and spread out, and by
 splitting the ablation into an export of the tables and an import of the results.
 
+The `cache=` argument of `Ablation` names a directory that keeps the result of each evaluation as
+soon as it is made. Each result is stored under a key built from the data, the rows removed, the
+seed, and the `evaluate_version=`. A run that stops partway can be started again without repeating
+any work, and adding a variant to an ablation evaluates only what is new. The function itself is
+not part of the key, so change `evaluate_version=` whenever the model or its training changes. The
+`max_workers=` argument of `run()` makes several evaluations at once, in threads by default or in
+separate processes with `executor="process"`, and the results are the same either way.
+
 
 ```{python}
 import tempfile
