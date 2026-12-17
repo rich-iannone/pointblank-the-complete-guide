@@ -555,6 +555,11 @@ numbers of the rows to keep instead of a table, by setting `pass_as="row_index"`
 
 ## Ablations in YAML
 
+The YAML configurations of @sec-yaml-workflows describe a validation in a file. They can describe
+its ablation as well, in an `ablation:` block with the arguments of `Ablation` and a list of
+strategies, so the validation of a training set and the measurement of what its checks do for a
+model can be kept together, next to the model's training code. The `yaml_interrogate()` function
+ignores the block, so the same file still validates the data on its own.
 
 ```{python}
 yaml_config = """
