@@ -623,3 +623,15 @@ multilingual dataset.
 
 ## Summary
 
+Training data can be validated like any other table, and the results feed straight into training.
+The `get_row_flags()` method marks the rows that each check failed, so a model can be trained
+without them, or with each row weighted by its row score. Dropping suits plain errors, and weighting
+suits failures that are only suspect. The `check_splits()` function checks that the splits of a
+dataset share no rows, that each has the labels the others have, and that they are distributed
+alike, and it works best when `columns=` names the columns that identify a record rather than the
+features. The `check_synthetic()` function checks synthetic data against its seed for fidelity,
+diversity, and copies, though training on the synthetic data and testing on real data is still the
+check of how its columns relate. For training runs, `col_vals_within_runs()` compares a run with
+reference runs step by step, and `col_vals_not_outlier()` finds spikes. The `to_data_card()` method
+writes a data card from a validation, ready to publish with the dataset.
+
