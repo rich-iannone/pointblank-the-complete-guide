@@ -272,6 +272,8 @@ by the twelfth, and the number of failing steps goes from two to three on the ni
 changed, but the levels cannot say what, since every run's highest level is a warning, whether it
 came from the familiar quantity failures or from something new.
 
+For a job that checks the whole set in code, `MultiValidate` has the same kinds of verdicts as a
+single validation.
 
 ```{python}
 (
