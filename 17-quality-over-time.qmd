@@ -104,6 +104,7 @@ pb.write_results(
 pb.write_results(first_night, "orders_01", path="results", metadata={"job": "nightly"})
 ```
 
+The file is plain JSON, so any tool can read it. Here are a few of its top-level fields.
 
 ```{python}
 import json
