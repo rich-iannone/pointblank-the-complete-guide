@@ -224,6 +224,11 @@ synthetic_check = pb.check_synthetic(resampled, seed)
 synthetic_check
 ```
 
+Every column is now stable, since the rows are real flights with a little noise. The other 2
+checks fail. Of the 4,000 rows, 7.4 percent repeat an earlier row, against 1.2 percent in the seed,
+because sampling with replacement draws some flights more than once. And 616 rows, 15.4 percent of
+them, are exact copies of seed rows. The noise is a whole number from -3 to 3, so about 1 row in 7
+got no noise at all. As with `get_overlap()`, the copies are available as a table.
 
 ```{python}
 synthetic_check.get_copies().head(3)
