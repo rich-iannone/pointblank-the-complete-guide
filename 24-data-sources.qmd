@@ -129,6 +129,10 @@ a number. This is different from a validation failure, since the check could not
 validation behaves strangely on a Pandas DataFrame, check the column's dtype first. Converting the
 column to a single type, or reading the source file with stricter type settings, fixes the problem.
 
+PyArrow tables are the third kind of in-memory table. Arrow is the column format that many data
+tools use to hand data to each other, so a table often arrives in this form from a file reader, a
+database driver, or another library. Converting the sales frame to Arrow and running the same checks
+shows that nothing changes.
 
 ```{python}
 sales_arrow = sales.to_arrow()
