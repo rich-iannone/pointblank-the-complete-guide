@@ -778,6 +778,28 @@ reranker = pb.scorers.reranker(
 ### RAG checks in YAML
 
 
+```{python}
+plan = """
+tbl: help_articles.parquet
+tbl_name: articles
+steps:
+- col_vals_in_language:
+    columns: text
+    expected_column: lang
+- col_vals_no_pii:
+    columns: text
+- rag.corpus_checks:
+    text: text
+    chunk_id: doc_id
+    metadata: acl
+    min_tokens: 20
+    max_tokens: 200
+"""
+
+pb.yaml_interrogate(plan, set_tbl=articles).n_failed()
+```
+
+
 ## Text checks on large tables
 
 
