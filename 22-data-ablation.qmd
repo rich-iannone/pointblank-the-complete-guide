@@ -256,6 +256,17 @@ ablation.sklearn_evaluator(
 )
 ```
 
+The returned function selects the `features=` (by default, every usable column but the `target=`),
+encodes text columns as integer codes, trains a copy of the `estimator=` with its `random_state` set
+to the seed, and scores it on the `holdout=`. Without an `estimator=`, the model is a gradient
+boosting model, `HistGradientBoostingRegressor` or `HistGradientBoostingClassifier` as the `task=`
+decides. The `scoring=` takes the names of scikit-learn scorers, R² or accuracy by default. These
+scorers are arranged so that higher is better, which is why an error is given as a negative MAE,
+and why the default `higher_is_better=True` suits them.
+
+To see whether another kind of model agrees with the forest, we try a nearest-neighbors model. It
+predicts the air time of a flight from the 10 training flights closest to it in month, hour, and
+distance, after a scaler puts the 3 columns on the same scale.
 
 ```{python}
 from sklearn.neighbors import KNeighborsRegressor
