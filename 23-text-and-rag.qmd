@@ -6,3 +6,12 @@ import pointblank as pb
 pb.config(report_incl_header=False, report_incl_footer_timings=False)
 ```
 
+Most of the checks in this book test a value against a rule that can be read off the value itself:
+a number is in a range, a date comes before another, a string matches a pattern. Text doesn't lend
+itself to rules of that kind. A document can be a valid string with no missing values and still be
+of no use, because it is a site's navigation menu saved along with the page, an article in the wrong
+language, a support ticket with a customer's phone number in it, or the same article saved twice.
+Problems like these matter more than they used to. Language models are trained on large collections
+of text, fine-tuned on conversations, and asked to answer questions from a company's own documents,
+and text of this kind does harm in each of these uses.
+
