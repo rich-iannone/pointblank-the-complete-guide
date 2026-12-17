@@ -165,7 +165,78 @@ split_check.issues
 ### Splits that are meant to differ
 
 
+```{python}
+early = flights.filter(pl.col("month") <= 10)
+late = flights.filter(pl.col("month") >= 11)
+
+pb.check_splits(
+    train=early,
+    test=late,
+    columns=flight_id,
+    label="air_time",
+    drift_columns=["hour", "distance", "origin", "dest"],
+)
+```
+
+
 ## Checking synthetic data
+
+
+```{.python filename="Function signature"}
+check_synthetic(
+    synthetic,
+    seed,
+    *,
+    columns=None,
+    text=None,
+    near=True,
+    threshold=0.8,
+    ngram=5,
+    num_perm=128,
+    fidelity_columns=None
+)
+```
+
+
+```{python}
+seed = flags.filter(pl.col("pb_n_failed_") == 0).select(
+    "month", "hour", "origin", "distance", "air_time"
+)
+```
+
+
+```{python}
+generated = pb.generate_dataset(pb.schema_from_tbl(seed), n=4000, seed=1)
+
+pb.check_synthetic(generated, seed)
+```
+
+
+```{python}
+import numpy as np
+
+rng = np.random.default_rng(5)
+resampled = seed.sample(n=4000, with_replacement=True, seed=5).with_columns(
+    air_time=pl.col("air_time") + rng.integers(-3, 4, size=4000)
+)
+
+synthetic_check = pb.check_synthetic(resampled, seed)
+synthetic_check
+```
+
+
+```{python}
+synthetic_check.get_copies().head(3)
+```
+
+
+```{python}
+{
+    "seed": holdout_mae(seed),
+    "generated": holdout_mae(generated),
+    "resampled": holdout_mae(resampled),
+}
+```
 
 
 ## Checking training runs
