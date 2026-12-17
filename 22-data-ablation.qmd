@@ -37,6 +37,9 @@ and its control is the effect of the failing rows themselves.
 
 ## Setting up the experiment
 
+We use the training data of @sec-training-data again: 6,000 flights out of New York City, with
+4,000 for training and 2,000 held out. The training rows have the same planted errors, with 1 row in
+50 having its air time in hours and 1 row in 33 having a distance of 0.
 
 ```{python}
 import polars as pl
