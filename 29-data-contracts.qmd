@@ -201,6 +201,30 @@ steps:
     set: [USD, EUR, GBP]
 ```
 
+```{python}
+composed = pb.Contract.from_yaml("conf/orders_contract.yaml")
+
+print(composed.name, composed.version, "with", len(composed.steps), "steps")
+print(composed.thresholds)
+
+composed.validate(orders)
+```
+
+
+```{python}
+lenient = pb.Contract.from_yaml(
+    "conf/orders_contract.yaml", overrides=["pointblank/thresholds=lenient"]
+)
+
+print(lenient.thresholds)
+```
+
+
+```{python}
+#| include: false
+os.chdir(book_dir)
+```
+
 ## Importing and exporting other formats
 
 Other tools describe data with their own schema and contract formats, and Pointblank can read and
