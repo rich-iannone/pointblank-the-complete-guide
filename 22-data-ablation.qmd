@@ -77,6 +77,16 @@ validation = (
 validation
 ```
 
+The first 2 checks fail on the same 80 and 122 rows as in the previous chapter. The new check fails
+on 182 rows, 4.5 percent of the table. Nothing in the report says whether those rows are errors, and
+a failing check tends to be read as a check that has found something. Whether removing them helps
+the model is the question the ablation answers.
+
+Next comes the function that trains and scores the model. It is the model of @sec-training-data, a
+random forest that predicts the air time from the month, the hour, and the distance, scored by its
+mean absolute error (MAE) on the holdout. The ablation calls it as `evaluate(train, seed=seed)`, so
+the function passes the seed to the forest's `random_state=` and leaves the averaging over seeds to
+the ablation.
 
 ```{python}
 from sklearn.ensemble import RandomForestRegressor
