@@ -156,7 +156,7 @@ base_passes = pb.validate_sdtm(dm_badsex, domain="DM").interrogate().all_passed(
 
 extended_passes = (
     pb.validate_sdtm(dm_badsex, domain="DM")
-    .col_vals_in_set(columns="SEX", set=["M", "F", "U"])
+    .col_vals_in_set(columns="SEX", set=["M", "F", "U", "INTERSEX"])
     .interrogate()
     .all_passed()
 )
