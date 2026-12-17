@@ -165,6 +165,8 @@ nights = pb.MultiValidate.from_files("results")
 len(nights)
 ```
 
+The object has the 12 runs, ordered by the time each one ended, and indexing it, as in `nights[0]`,
+gives the validation object of a single run. Its reports come from one method with three modes.
 
 ```{.python filename="Method signature"}
 MultiValidate.get_tabular_report(
