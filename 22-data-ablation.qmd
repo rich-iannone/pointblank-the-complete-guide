@@ -102,6 +102,12 @@ def evaluate(train, *, seed):
     return mean_absolute_error(holdout["air_time"], predicted)
 ```
 
+The function returns a single number, the MAE in minutes. It could also return a dictionary of
+several metrics, such as the MAE and the R², and the ablation would compute effects for each, with
+the verdicts based on the one named by `metric=`. If the function also accepts a `variant=`
+argument, the ablation passes it a description of the version being trained, with its name, its
+strategy, and the number of rows removed, which is useful for logging runs or naming saved models.
+
 
 ```{.python filename="Class signature"}
 Ablation(
