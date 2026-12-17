@@ -275,6 +275,12 @@ costs = (
 costs
 ```
 
+Each rate is compared with the full table rather than with a control, since no rows are removed.
+Putting the defect into 1 percent of the rows, 40 of them, raises the MAE by 0.77 minutes. At 5
+percent it rises by 4.46, and at 10 percent by 10.20, more than doubling the error of the full
+table. The corrupted rows are drawn from rows that pass every check, so the curve shows the effect
+of the defect alone.
+
 
 ```{python}
 costs.suggest_thresholds(tolerance=0.5)
