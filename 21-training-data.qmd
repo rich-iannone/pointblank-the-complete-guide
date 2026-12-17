@@ -379,6 +379,13 @@ Validate.to_data_card(
 )
 ```
 
+The structure of the table, the results of the checks, and the scores come from the validation,
+which needs to have been interrogated. The description, license, language, source, and citation come
+from the arguments, and the curator, the uses, and the version come from the `owner=`,
+`consumers=`, and `version=` arguments of `Validate`. Anything the card cannot know is marked
+"[More Information Needed]", as in the Hugging Face template, so that someone can fill it in later.
+Here we validate the cleaned training set, the 3,800 rows that passed both checks, with an owner, a
+consumer, and a version, and write its card.
 
 ```{python}
 clean_train = flags.filter(pl.col("pb_n_failed_") == 0).select(train.columns)
