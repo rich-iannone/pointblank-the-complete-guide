@@ -340,6 +340,15 @@ measure that should stay close to a recent value, where you can say how far is t
 
 ### Anomaly checks
 
+The `pb.anomaly()` marker has no tolerance to choose. It finds the range from the spread of the
+earlier values, so a measure that varies a lot from night to night gets a wider range than one that
+hardly moves. The default `method="mad"` is the median plus or minus `k=` scaled median absolute
+deviations (3 by default), which a few unusual nights in the history do not move much. The `"iqr"`
+method uses the quartiles and the `"zscore"` method the mean and standard deviation, and a larger
+`k=` makes the range wider. It works in the same places as `pb.baseline()`, except that among the
+aggregate checks it takes only the `_eq` ones, since the range already says what is too high and
+what is too low.
+
 
 ## Thresholds that follow the usual rate
 
