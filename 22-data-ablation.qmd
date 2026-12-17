@@ -359,5 +359,48 @@ from_yaml.run().get_effects().equals(ablation.get_effects())
 ## Recording what the ablation found
 
 
+```{python}
+final = (
+    pb.Validate(data=train, tbl_name="flights_train", label="Air time training data")
+    .col_vals_between(
+        columns="air_time", left=20, right=700, brief="Air time is between 20 and 700 minutes"
+    )
+    .col_vals_gt(columns="distance", value=0, brief="Distance is greater than zero")
+    .interrogate()
+)
+
+final_ablation = (
+    pb.Ablation(
+        final,
+        evaluate=evaluate,
+        metric="mae",
+        higher_is_better=False,
+        label="Air time model",
+        holdout=holdout,
+    )
+    .drop_each()
+    .drop_all()
+    .run()
+)
+
+final_ablation.annotate()
+```
+
+
+```{python}
+import textwrap
+
+datasheet = final.to_data_card(
+    format="datasheet",
+    ablation=final_ablation,
+    description="Flights out of New York City in 2013, for training a model of air time.",
+)
+
+section = datasheet[datasheet.index("## Preprocessing") : datasheet.index("## Uses")]
+
+print("\n".join(textwrap.fill(line, width=90) for line in section.splitlines()))
+```
+
+
 ## Summary
 
