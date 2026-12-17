@@ -254,6 +254,13 @@ panel = (
 )
 ```
 
+With the default `aggregate="majority"`, a row passes when more than half of the models pass it, so
+with these 3 judges a row needs 2 votes. The other choices are `"all"`, where every model has to
+pass the row, and `"any"`, where one is enough. Requiring every judge to agree makes the check
+stricter, which suits a rule where letting a bad row through is costly, while `"any"` is more
+forgiving. The rows go to each model in turn, so the cost and the running time of the step grow with
+the number of judges.
+
 
 ## Checking the model against your own labels
 
