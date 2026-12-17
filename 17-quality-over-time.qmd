@@ -200,7 +200,22 @@ nights.get_tabular_report(mode="wide", max_runs=6)
 ### Measures across runs
 
 
+```{python}
+nights.get_tabular_report(mode="wide", values="measure", max_runs=6)
+```
+
+
 ## Quality scores over time
+
+
+```{python}
+nights.get_health_score(by="run")
+```
+
+
+```{python}
+nights.get_scorecard()
+```
 
 
 ## Results as data
