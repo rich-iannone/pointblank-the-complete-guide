@@ -68,6 +68,47 @@ first_night
 ## Saving the results of a run
 
 
+```{.python filename="Function signature"}
+pb.write_results(
+    validation,
+    filename,
+    path=None,
+    metadata=None,
+    run_id=None
+)
+```
+
+
+```{python}
+pb.write_results(first_night, "orders_01", path="results", metadata={"job": "nightly"})
+```
+
+
+```{python}
+import json
+
+with open("results/orders_01.json") as f:
+    record = json.load(f)
+
+fields = ["format", "format_version", "pointblank_version", "tbl_name", "label", "metadata"]
+{key: record[key] for key in fields}
+```
+
+
+```{python}
+step = record["steps"][4]
+
+fields = ["assertion_type", "n_failed", "measure", "step_key", "measure_key"]
+{key: step[key] for key in fields}
+```
+
+
+```{python}
+restored = pb.read_results("results/orders_01.json")
+restored
+```
+
+
 ## Twelve nights of results
 
 
