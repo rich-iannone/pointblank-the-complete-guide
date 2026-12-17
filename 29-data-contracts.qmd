@@ -16,10 +16,11 @@ system to another. A contract turns a validation from one team's script into an 
 teams. Where a standard from the previous chapter covers every table of a kind, a contract is about
 one particular table, the one that a producer hands to its consumers.
 
-This chapter covers building a contract, running it, saving it, and converting between Pointblank
-contracts and other contract formats. A contract still runs as the `Validate` object from
-@sec-validation-workflow, so it adds structure and ownership information on top of validation rather
-than replacing it. Our example is a small orders table with one deliberate duplicate.
+This chapter covers building a contract, running it, saving it, composing it from shared parts, and
+converting between Pointblank contracts and other contract formats. A contract still runs as the
+`Validate` object from @sec-validation-workflow, so it adds structure and ownership information on
+top of validation rather than replacing it. Our example is a small orders table with one deliberate
+duplicate.
 
 ```{python}
 orders = pl.DataFrame({
