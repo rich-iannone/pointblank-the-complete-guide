@@ -15,6 +15,14 @@ that a check of a single table cannot answer: whether the rows a model is tested
 from the rows it learned from, whether synthetic rows resemble the real ones without copying them,
 and whether a training run behaved like the runs before it.
 
+This chapter is the first of 3 on validating data for machine learning. It trains a small model on
+flight data with errors planted in it, and uses the results of a validation to drop or weight the
+bad rows. It then checks the splits of the data with `check_splits()`, synthetic data with
+`check_synthetic()`, and the logged metrics of training runs with `col_vals_within_runs()` and
+`col_vals_not_outlier()`. It ends by writing a data card, a document that describes a training set
+for the people who use it. @sec-data-ablation measures whether each check makes a model better, and
+@sec-text-and-rag covers text data and the checks that use a model to score it. The models in this
+chapter are trained with scikit-learn, which the `ml` extra installs.
 
 ## A table for training a model
 
