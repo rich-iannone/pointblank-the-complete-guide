@@ -259,9 +259,9 @@ result of a join this way without saving it anywhere first.
 
 ## Validating files
 
-Pointblank validates tables rather than files, but you can validate a file by reading it into a
-table first. For a CSV, read it into a DataFrame and validate that. Here we use the CSV version of
-the built-in dataset.
+Pointblank validates tables, but it can read a file into a table for you. Given the path to a CSV or
+Parquet file, `Validate` loads the file with Polars (or with Pandas, if Polars isn't installed) and
+validates the result. Here we use the CSV version of the built-in dataset.
 
 ```{python}
 csv_path = pb.get_data_path(dataset="game_revenue", file_type="csv")
