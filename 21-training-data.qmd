@@ -161,6 +161,10 @@ split_check.get_overlap("train", "valid").head()
 split_check.issues
 ```
 
+A pipeline can test `split_check.ok` before it trains anything, and stop with the issues as the
+reason when it is `False`. The results are also available as plain values from `to_dict()`, which
+can be written as JSON and kept with the model.
+
 
 ### Splits that are meant to differ
 
