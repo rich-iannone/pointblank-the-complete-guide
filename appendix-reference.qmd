@@ -98,6 +98,18 @@ These tools compare one table with another, either on their own or as steps in a
 
 ## Missing values
 
+These tools tell missing values apart from bad ones, including the placeholder codes that a null
+check cannot see.
+
+| To... | Use | See |
+|---|---|---|
+| describe a column's missing-value codes | `pb.MissingSpec` | @sec-missing-data |
+| build a spec from SAS, SPSS, or CDISC conventions | `MissingSpec.from_sas()`, `.from_spss()`, `.from_cdisc()` | @sec-missing-data |
+| read the codes that an SPSS, Stata, or Frictionless file declares | `pb.import_metadata()` and its `missing_specs()` | @sec-missing-data |
+| keep coded missing values from failing other checks | `missing=` on a `col_vals_*` method | @sec-missing-data |
+| require every missing value to use a documented code | `col_missing_coded()` | @sec-missing-data |
+| catch undocumented codes and invalid values | `col_missing_only_coded()` | @sec-missing-data |
+| check a skip pattern across related columns | `col_missing_consistent()` | @sec-missing-data |
 
 ## Custom rules and groups
 
