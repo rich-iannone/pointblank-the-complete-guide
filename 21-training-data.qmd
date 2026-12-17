@@ -55,6 +55,12 @@ train = flights.head(4000).with_columns(
 pb.preview(train)
 ```
 
+Each flight has its date (the month and day), its carrier and flight number, the airports it flew
+from and to, the hour it left, the distance in miles, and the air time in minutes. The fifth row
+already shows one of the planted errors, a flight to Rochester with a distance of 0. Only the month,
+hour, and distance go into the model. The other columns identify each flight, which matters later in
+the chapter, when we check the splits.
+
 
 ```{python}
 validation = (
