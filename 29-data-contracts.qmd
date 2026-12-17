@@ -13,7 +13,8 @@ steps, and information such as an owner and a version number into a single objec
 contract is data, it can be saved to a file, kept in version control, shared between the team that
 produces a dataset and the teams that use it, and checked wherever the dataset is handed from one
 system to another. A contract turns a validation from one team's script into an agreement between
-teams.
+teams. Where a standard from the previous chapter covers every table of a kind, a contract is about
+one particular table, the one that a producer hands to its consumers.
 
 This chapter covers building a contract, running it, saving it, and converting between Pointblank
 contracts and other contract formats. A contract still runs as the `Validate` object from
