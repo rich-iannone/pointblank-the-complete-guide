@@ -295,6 +295,15 @@ directory = remote.export(tempfile.mkdtemp())
 pl.read_csv(directory / "results_template.csv").head()
 ```
 
+The directory holds 3 things. A `manifest.json` has the settings and a list of the evaluations. A
+`tables/` folder has a Parquet file for each variant and one for each repeat of each control, since
+a control's random rows change from repeat to repeat. And a `results_template.csv` has a row for
+each of the 45 evaluations, with the name of the version, the repeat, the seed, and an empty `mae`
+column. With `format="indices"`, the tables are written as lists of the numbers of the removed rows
+instead, which is much smaller for a large table that the training job can read for itself.
+Whoever trains the models fills in the metric for each version and seed and saves the template as
+`results.csv`. Here we do the training in the same session, reading each table that the manifest
+names.
 
 ```{python}
 import json
