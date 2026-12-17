@@ -306,6 +306,17 @@ splits completely different, which the check would report as a major change. Of 
 the destination has a moderate change, with a PSI of 0.12. The report shows it with its own badge,
 though a moderate change is not counted as an issue (only a PSI of 0.2 or more is).
 
+The air time is the more interesting result. Its PSI of 0.07 counts as stable, but its
+Kolmogorov-Smirnov (KS) test has a p-value near 0, and the late flights are in the air 12 minutes
+longer on average. The 2 measures answer different questions. The KS test asks whether the
+distributions differ at all, and with a thousand rows or more it finds even small differences. The
+PSI measures how large the difference is, and its levels say whether it is large enough to act on.
+An error measured on the late flights is the one that matters for a model meant to predict the
+coming months, and the check says how different that test is from the training data.
+
+For text data, `check_splits(near=True)` also finds rows whose text is nearly the same, which
+catches the copies that exact matching misses. @sec-text-and-rag covers it, along with a check of
+training text against the questions of a benchmark.
 
 ## Checking synthetic data
 
