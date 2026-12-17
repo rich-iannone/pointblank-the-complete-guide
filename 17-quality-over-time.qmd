@@ -227,6 +227,10 @@ Displaying a `MultiValidate` object shows the long report. Each run is in a sect
 closes, and the sections of runs with failing steps start open, which here would be all 12. With
 `expand="none"`, every section starts closed and the page shows only the line that sums up each run.
 
+```{python}
+nights.get_tabular_report(expand="none")
+```
+
 
 ### The summary report
 
