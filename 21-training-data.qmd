@@ -355,6 +355,9 @@ seed = flags.filter(pl.col("pb_n_failed_") == 0).select(
 )
 ```
 
+The first generator is the simplest one. The `schema_from_tbl()` function of
+@sec-test-data-generation records the type of each column of the seed, with its range or its set of
+values, and `generate_dataset()` makes new rows from that schema.
 
 ```{python}
 generated = pb.generate_dataset(pb.schema_from_tbl(seed), n=4000, seed=1)
