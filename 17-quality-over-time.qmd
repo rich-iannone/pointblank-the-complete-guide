@@ -124,6 +124,12 @@ fields = ["assertion_type", "n_failed", "measure", "step_key", "measure_key"]
 {key: step[key] for key in fields}
 ```
 
+The `measure` field is the value the step measured, 3,012 rows, which the passing and failing counts
+alone would not tell you. Every step that measures something about the table records it: the row
+and column count checks, `col_pct_null()`, and the aggregate checks of @sec-aggregate-validations.
+The `step_key` and `measure_key` fields identify the step and its measure across runs, and both come
+up again later in the chapter.
+
 
 ```{python}
 restored = pb.read_results("results/orders_01.json")
