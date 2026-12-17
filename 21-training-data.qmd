@@ -440,6 +440,11 @@ run_4 = training_runs.filter(pl.col("run") == "run_4")
 pb.preview(run_4, n_head=3, n_tail=3)
 ```
 
+Each row has the run, the step, the loss, the gradient norm, the throughput in tokens per second,
+and the memory in gigabytes. No 2 runs give the same numbers, since the order of the data, the
+random seeds, and the computation itself all add noise. The question is whether the values of the
+fourth run are within the spread of the reference runs, which is what `col_vals_within_runs()`
+checks.
 
 ```{.python filename="Method signature"}
 Validate.col_vals_within_runs(
