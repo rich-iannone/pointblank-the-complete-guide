@@ -370,6 +370,12 @@ dimension.
 nights.get_scorecard()
 ```
 
+Each dimension's row has its score in the latest run, a chart of the score over all runs, and the
+change from the run before. Completeness, which covers the two null checks, is 97.88 percent on the
+last night, down 0.56 points from the night before. Validity, from the quantity and price checks,
+has barely moved. The charts run from 100 percent down only as far as they need to, so a drop of a
+point or two stands out. A scorecard like this is a good regular summary for the people responsible
+for a table, since it shows both how good the data is and whether that is normal for it.
 
 ## Results as data
 
