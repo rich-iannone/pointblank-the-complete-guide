@@ -75,17 +75,15 @@ for item in issues[:3]:
 ```
 
 The first three issues are all about the `DM` dataset. Rule SDTM-032 wants the demographic variables
-`RACE` and `ETHNIC`, SDTM-033 wants the reference start and end dates, and SDTM-034 wants `AGE` and
-`AGEU`. Our `DM` table has all nine variables the DM template from @sec-clinical-cdisc requires, but
-the conformance rules ask for more. The other failures are similar: variables missing from `AE`, and
-the `TS` and `TA` domains missing from the study entirely. Notice that none of the 11 issues is about
-the orphaned subject `S1-099`. The rule catalog checks each dataset against the implementation guide,
-but it does not check that every `AE` subject exists in `DM`. That takes the cross-dataset checks
-covered in the next section.
+`SEX`, `RACE`, and `COUNTRY`, and our table has no `RACE`. SDTM-033 wants the reference start and
+end dates, and SDTM-034 wants `SITEID`, `AGE`, and `AGEU`, of which our table has only `SITEID`. Our
+`DM` table has all nine variables the DM template from @sec-clinical-cdisc requires, but the
+conformance rules ask for more. The other failures are similar: more variables missing from `DM` and
+`AE`, and the `TS` and `TA` domains missing from the study entirely. Notice that none of the 10
+issues is about the orphaned subject `S1-099`. The rule catalog checks each dataset against the
+implementation guide, but it does not check that every `AE` subject exists in `DM`. That takes the
+cross-dataset checks covered in the next section.
 
-As well as `issues()`, the report has `findings_df()`, which returns the results as a data frame,
-`get_tabular_report()`, which shows them as a color-coded table, and `to_excel()`, which writes a
-spreadsheet for a submission team that works in Excel.
 
 ## Checking relationships across datasets
 
