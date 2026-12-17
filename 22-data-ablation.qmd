@@ -137,7 +137,47 @@ ablation.check_determinism()
 ## Reading the report
 
 
+```{python}
+ablation.get_effects().select(
+    "variant", "n_removed", "mean", "delta_vs_control", "p_adj_vs_control", "verdict"
+)
+```
+
+
 ### Another model, another verdict
+
+
+```{.python filename="Function signature"}
+ablation.sklearn_evaluator(
+    holdout,
+    target,
+    features=None,
+    estimator=None,
+    task="auto",
+    scoring=None
+)
+```
+
+
+```{python}
+from sklearn.neighbors import KNeighborsRegressor
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+nearest_neighbors = pb.ablation.sklearn_evaluator(
+    holdout,
+    target="air_time",
+    features=features,
+    estimator=make_pipeline(StandardScaler(), KNeighborsRegressor(n_neighbors=10)),
+    scoring="neg_mean_absolute_error",
+)
+
+(
+    pb.Ablation(validation, evaluate=nearest_neighbors, label="Nearest neighbors model")
+    .drop_each()
+    .run()
+)
+```
 
 
 ## Testing combinations of checks
