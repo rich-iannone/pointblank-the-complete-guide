@@ -154,6 +154,32 @@ example steps. The example steps refer to placeholder columns such as `column1` 
 template before you run it. If a plan refers to a column that does not exist in the data, `pb run`
 currently stops with an error message instead of printing a report.
 
+```bash
+pb run revenue_checks.yaml
+```
+
+
+```yaml
+defaults:
+- override /pointblank/tbl: game_revenue
+- override /pointblank/thresholds: standard
+- _self_
+tbl_name: revenue_checks
+steps:
+- col_vals_not_null:
+    columns: [player_id, session_id]
+- col_vals_lt:
+    columns: session_duration
+    value: 40
+```
+
+
+```bash
+pb run composed_config.yaml pointblank/thresholds=strict --fail-on warning
+pb compose composed_config.yaml pointblank/thresholds=strict
+```
+
+
 ## Exit codes for automation
 
 For automation, the most important thing to know is how the commands signal success and failure.
@@ -194,6 +220,34 @@ fi
 ```
 
 The script runs `transform.py` if no step reaches the error level, and stops otherwise.
+
+
+```bash
+pb run revenue_checks.yaml --data game_revenue --write-results results
+```
+
+
+```bash
+pb report results
+pb report results --by tbl_name --fail-on warning
+```
+
+
+```bash
+pb compare orders_old.csv orders_new.csv --key order_id
+```
+
+
+```bash
+pb compare orders_old.csv orders_new.csv --key order_id \
+  --tolerance amount=0.05 --normalize country=strip
+```
+
+
+```bash
+pb standard tables standards/ --source landing/
+pb standard apply standards/ --source landing/ --fail-on error
+```
 
 ## Polars expressions with `pb pl`
 
