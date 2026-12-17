@@ -405,6 +405,14 @@ library.
 
 ## Comparing a run with its history
 
+So far the history has been something to look at, but it can also feed back into the checks. The
+nightly plan compares the row count with a fixed 3,000 and a 10 percent tolerance, numbers someone
+had to choose and will have to revise as the business grows. The `history=` argument of `Validate`
+gives a validation its earlier runs, as a directory or glob pattern of results files, a list of
+paths, or a `MultiValidate` object. Two markers then use those runs for the expected value of a
+step: `pb.baseline()` takes a single value from the earlier runs, and `pb.anomaly()` takes a range
+of normal values.
+
 
 ```{python}
 tonight = nightly_orders(night=13, n_rows=2820, missing_payment=0.044)
