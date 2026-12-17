@@ -59,6 +59,9 @@ train = flights.head(4000).with_columns(
 )
 ```
 
+The plan now has a third check. Suppose a colleague, picturing a flight from coast to coast as the
+longest a domestic flight can be, adds a rule that no distance is more than 2,500 miles. The rule
+sounds reasonable, and when the validation runs, it finds rows that break it.
 
 ```{python}
 validation = (
