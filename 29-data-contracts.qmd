@@ -128,6 +128,12 @@ refer to the same versioned contract.
 
 ## Composing contracts from shared parts
 
+A team that keeps many contracts soon finds the same rules in all of them. Every table of orders
+needs its order IDs present and unique, and every contract owned by one team uses the same
+thresholds. The Hydra composition of @sec-yaml-workflows solves this for contracts as it does for
+plans. When a contract file starts with a `defaults` list, `from_yaml()` composes it first, so the
+contract can take its steps from check collections and its thresholds from a preset. This needs the
+`hydra` extra.
 
 ```{python}
 #| include: false
