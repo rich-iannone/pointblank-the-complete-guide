@@ -240,6 +240,10 @@ lenient = pb.Contract.from_yaml(
 print(lenient.thresholds)
 ```
 
+The override swaps in the `lenient` preset, with levels of 0.1, 0.25, and 0.35. A composed contract
+is an ordinary `Contract`, so its `to_yaml()` output is the complete contract with every step and
+threshold written out. That is a convenient form to hand to a consumer who doesn't use Hydra, since
+the file then stands on its own. The pipelines of the next chapter can be composed in the same way.
 
 ```{python}
 #| include: false
