@@ -23,10 +23,117 @@ about it, and a new table arrives with no plan at all.
 ### Recording steps
 
 
+```{python}
+import polars as pl
+
+id_checks = (
+    pb.Steps()
+    .col_vals_not_null(columns="customer_id")
+    .rows_distinct(columns_subset="customer_id")
+)
+
+contact_checks = (
+    pb.Steps()
+    .col_vals_regex(columns="email", pattern=r"^[^@\s]+@[^@\s]+\.[a-z]+$")
+    .col_vals_in_set(columns="country", set=["CA", "MX", "US"])
+)
+
+print(contact_checks)
+```
+
+
 ### Adding steps to a validation
 
 
+```{.python filename="Method signature"}
+Validate.add_steps(
+    *steps,
+    active=None,
+    thresholds=None,
+    exclude=None,
+    columns_map=None
+)
+```
+
+
+```{python}
+crm_customers = pl.DataFrame({
+    "customer_id": [101, 102, 103, 103, 105],
+    "email": [
+        "ana@example.com", "bo@example.org", "cy-at-example.net", "cy@example.net",
+        "di@example.com",
+    ],
+    "country": ["US", "CA", "US", "US", "BR"],
+})
+
+(
+    pb.Validate(data=crm_customers, tbl_name="crm_customers", label="CRM customers")
+    .add_steps(id_checks, contact_checks)
+    .interrogate()
+)
+```
+
+
+```{python}
+billing_accounts = pl.DataFrame({
+    "cust_id": [101, 102, None, 105],
+    "billing_email": [
+        "ana@example.com", "billing@bo-design.ca", "cy@example.net", "di@example",
+    ],
+    "country": ["US", "CA", "US", "US"],
+})
+
+(
+    pb.Validate(data=billing_accounts, tbl_name="billing_accounts", label="Billing accounts")
+    .add_steps(
+        id_checks,
+        contact_checks,
+        columns_map={"customer_id": "cust_id", "email": "billing_email"},
+        thresholds=pb.Thresholds(warning=1),
+    )
+    .interrogate()
+)
+```
+
+
+```{python}
+support_tickets = pl.DataFrame({
+    "ticket_id": [1, 2, 3, 4],
+    "customer_id": [101, 103, 103, 105],
+    "email": ["ana@example.com", "cy@example.net", "cy@example.net", "di@example.com"],
+})
+
+(
+    pb.Validate(data=support_tickets, tbl_name="support_tickets", label="Support tickets")
+    .add_steps(id_checks, contact_checks, exclude=["rows_distinct", "col_vals_in_set"])
+    .rows_distinct(columns_subset="ticket_id")
+    .interrogate()
+)
+```
+
+
 ### Steps as data
+
+
+```{.python filename="Class signature"}
+pb.Step(
+    method,
+    /,
+    **kwargs
+)
+```
+
+
+```{python}
+rules = [
+    ("col_vals_not_null", {"columns": "customer_id"}),
+    ("col_vals_between", {"columns": "customer_id", "left": 100, "right": 999}),
+]
+
+customer_rules = pb.Steps([pb.Step(method, **args) for method, args in rules])
+
+print(customer_rules)
+```
 
 
 ## Standards for kinds of tables
@@ -35,10 +142,137 @@ about it, and a new table arrives with no plan at all.
 ### Writing a standard
 
 
+```{.python filename="Class signature"}
+pb.Standard(
+    name,
+    steps=[],
+    applies_to=None,
+    version=None,
+    owner=None,
+    consumers=None,
+    description=None,
+    thresholds=None
+)
+```
+
+
+```{python}
+email_standard = pb.Standard(
+    name="email-fields",
+    version="1.0.0",
+    owner="data-governance",
+    consumers=["marketing", "support"],
+    steps=[
+        pb.Step("col_vals_not_null", columns=pb.matches("email")),
+        pb.Step(
+            "col_vals_regex",
+            columns=pb.matches("email"),
+            pattern=r"^[^@\s]+@[^@\s]+\.[a-z]+$",
+        ),
+    ],
+    thresholds=pb.Thresholds(warning=1, error=0.25),
+)
+
+email_standard
+```
+
+
 ### Trying it on one table
 
 
+```{python}
+customers = pl.DataFrame({
+    "customer_id": [101, 102, 103, 104],
+    "email": ["ana@example.com", "bo@example.org", "cy@example.net", "di@example.com"],
+    "region": ["west", "east", "east", "north"],
+})
+
+orders = pl.DataFrame({
+    "order_id": [5001, 5002, 5003, 5004, 5005],
+    "customer_id": [101, 102, 102, None, 104],
+    "customer_email": ["ana@example.com", "bo@example.org", None, "cy@example.net", "di@example"],
+    "order_amount": [42.5, 18.0, 23.75, 61.0, 12.0],
+})
+
+refunds = pl.DataFrame({
+    "refund_id": [1, 2],
+    "order_id": [5002, 5003],
+    "refund_amount": [18.0, -23.75],
+    "contact_email": ["bo@example.org", "bo at example.org"],
+})
+
+regions = pl.DataFrame({
+    "region": ["east", "west", "north"],
+    "manager": ["Ines", "Tom", "Kai"],
+})
+```
+
+
+```{python}
+(
+    email_standard
+    .validate(orders, tbl_name="orders")
+    .get_tabular_report(incl_header=True)
+)
+```
+
+
+```{python}
+(
+    email_standard
+    .to_validate(refunds, tbl_name="refunds")
+    .col_vals_ge(columns="refund_amount", value=0)
+    .interrogate()
+)
+```
+
+
 ### Applying a standard
+
+
+```{.python filename="Method signature"}
+Standard.apply(
+    source,
+    applies_to=None
+)
+```
+
+
+```{python}
+tables = {"customers": customers, "orders": orders, "refunds": refunds, "regions": regions}
+
+result = email_standard.apply(tables)
+
+result
+```
+
+
+```{python}
+print(result)
+```
+
+
+```{python}
+print(result.passed)
+print(result.failing_tables())
+print(result.not_applicable_tables())
+print(result.above_threshold(level="error"))
+```
+
+
+```{python}
+result.get_health_score(by="tbl_name")
+```
+
+
+```{python}
+key_standard = pb.Standard(
+    name="customer-keys",
+    steps=[pb.Step("col_vals_not_null", columns="customer_id")],
+)
+
+key_standard.apply(tables).failing_tables()
+```
 
 
 ### Choosing the tables
