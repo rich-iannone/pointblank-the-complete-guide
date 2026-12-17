@@ -51,7 +51,7 @@ print("status counts:", summary["status_counts"])
 print("all passed:", summary["all_passed"])
 ```
 
-The catalog runs 426 rules against the two datasets. Of these, 403 pass, 11 fail, and 12 are marked
+The catalog runs 362 rules against the two datasets. Of these, 340 pass, 10 fail, and 12 are marked
 not applicable. A rule is not applicable when it concerns a domain or variable that the submission
 does not have, so it could not be checked at all. Counting those rules as passes would make the
 results look better than they are. The rules cover much more than a single-domain template, including
