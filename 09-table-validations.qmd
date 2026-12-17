@@ -523,8 +523,9 @@ catch tables that have too few rows or that gained or lost columns. Both support
 and `row_count_match()` also takes a `tol=`.
 
 For recency, `data_freshness()` checks that the newest timestamp in a column is within a maximum
-age. For exact agreement, `tbl_match()` compares a table against a reference and passes only if
-they match completely, which makes it the right tool for regression testing. Putting these checks
-at the top of a plan makes structural problems easy to spot in the report. The next chapter,
-@sec-missing-data, looks closely at missing values, including placeholder codes that a plain null
-check cannot see.
+age, and fails a timestamp from the future unless `allow_future=` allows for it. For exact
+agreement, `tbl_match()` compares a table against an expected one row by row, with each row a test
+unit, which makes it the right tool for regression testing. Putting these checks at the top of a
+plan makes structural problems easy to spot in the report, and `active=pb.has_columns()` skips a
+step on an optional column when that column is absent. The next chapter, @sec-comparing-tables,
+picks up where `tbl_match()` leaves off and shows how to find out exactly how two tables differ.
