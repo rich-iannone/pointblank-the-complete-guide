@@ -6,3 +6,11 @@ import pointblank as pb
 pb.config(report_incl_header=False, report_incl_footer_timings=False)
 ```
 
+The previous chapter trained a model of air time on flights with 2 kinds of planted error, and
+dropping the rows that failed the 2 checks brought the model's error down from 9.12 minutes to 8.01.
+That result measures the plan as a whole. It does not say whether each check played a part, and it
+does not separate the effect of which rows were removed from the effect of how many. A plan can also
+hold a check that looks sensible and still makes a model worse, by removing rows the model needed. A
+validation cannot settle these questions by itself, since a check knows whether a row meets its rule
+but not whether the row matters to a model.
+
