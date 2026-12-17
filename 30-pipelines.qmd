@@ -128,6 +128,25 @@ does come through when you check one contract with the pipeline's `validate_sour
 `validate_target()` methods, which raise a `RuntimeError`. After `run()`, check `result.passed` and
 raise an error yourself if you want the program to stop.
 
+```{python}
+guarded = pb.Pipeline(
+    source=pb.Contract(
+        name="raw_orders", direction="source",
+        schema=source.schema, steps=source.steps, on_violation="raise",
+    ),
+    target=target,
+)
+
+try:
+    guarded.run(data=raw_orders(with_duplicate=True), transform=to_clean)
+    print("published")
+except pb.ContractViolationError as e:
+    print(e)
+    print("failures:", e.validation.n_failed())
+    print("transform ran:", e.result.transform_output is not None)
+```
+
+
 Short-circuiting is controlled by the `short_circuit=` argument of `pb.Pipeline`, which defaults to
 `True`. If you turn it off, the transformation runs even when the source contract fails, and both
 contracts are checked. This is useful when you are investigating a failure and want to see what the
