@@ -317,6 +317,45 @@ remote.get_effects().equals(ablation.get_effects())
 ## Ablations in YAML
 
 
+```{python}
+yaml_config = """
+tbl: flights_train.parquet
+tbl_name: flights_train
+label: Air time training data
+steps:
+- col_vals_between:
+    columns: air_time
+    left: 20
+    right: 700
+    brief: Air time is between 20 and 700 minutes
+- col_vals_gt:
+    columns: distance
+    value: 0
+    brief: Distance is greater than zero
+- col_vals_le:
+    columns: distance
+    value: 2500
+    brief: Distance is at most 2,500 miles
+ablation:
+  metric: mae
+  higher_is_better: false
+  label: Air time model
+  strategies:
+    - drop_each
+    - drop_all
+"""
+
+from_yaml = pb.yaml_ablation(yaml_config, evaluate=evaluate, set_tbl=train, holdout=holdout)
+
+print(from_yaml)
+```
+
+
+```{python}
+from_yaml.run().get_effects().equals(ablation.get_effects())
+```
+
+
 ## Recording what the ablation found
 
 
