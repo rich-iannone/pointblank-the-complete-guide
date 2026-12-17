@@ -471,6 +471,14 @@ of a new job, there is nothing to compare with, so the step passes and a note sa
 needs one earlier run by default and an anomaly check needs five, since a spread cannot be found
 from one or two values, and `min_runs=` changes either number.
 
+::: {.callout-tip}
+## Reading and writing the same directory
+
+A job can read its history from the same directory it writes its results to. A directory that does
+not exist yet counts as an empty history, so the first run works, and each later run sees the runs
+before it. The history is only read, never written, so the job still calls `write_results()` at the
+end of each run.
+:::
 
 ## Thresholds that follow the usual rate
 
