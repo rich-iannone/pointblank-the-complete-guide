@@ -251,11 +251,12 @@ an edit.
 
 AI-assisted authoring helps you write validation plans without starting from nothing, while leaving
 the final decision to you. `DraftValidation` proposes a complete plan from a table's profile,
-`EditValidation` revises a plan from a plain-language instruction, `from_prompt()` builds a plan from
-a description, and `suggest_improvements()` proposes additions to an existing plan. The edit-based
-tools return a proposal that you inspect with `diff()`, `changed_steps()`, or `review()` and apply
-with `accept()`, so nothing changes without your approval. The `assistant()` function offers a
-conversational way to explore what a table needs.
+`EditValidation` revises a plan from a plain-language instruction, `from_prompt()` builds a plan
+from a description, and `suggest_improvements()` proposes additions to an existing plan. The
+edit-based tools return a proposal that you inspect with `diff()`, `changed_steps()`, or `review()`
+and apply with `accept()`, so nothing changes without your approval. The `assistant()` function
+offers a conversational way to explore what a table needs.
+
 
 In all cases, the model works from a `DataScan` profile with summary statistics and a small sample
 of values from each column, not the full table. The edit tools share the export limits described in
