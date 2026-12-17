@@ -273,6 +273,11 @@ The result is the same 74 failures, since it is the same data. Reading the file 
 `pl.read_csv()` and passing the DataFrame gives the same answer, and that is the way to go when the
 file needs reading options, such as a different separator or explicit column types.
 
+Data often arrives as several files rather than one, such as a nightly export split into parts. A
+Parquet path can be a glob pattern, a directory of Parquet files, or a partitioned dataset, and the
+files are read as a single table. To try this, we write `game_revenue` to two Parquet files in a
+temporary directory, one for the in-app purchases and one for the ad views, and then validate them
+with a pattern that matches both.
 
 ```{python}
 import pathlib
