@@ -34,6 +34,16 @@ since removing rows changes a model for 2 reasons: the removed rows may be bad, 
 rows left to learn from. A control has only the second effect, so the difference between a variant
 and its control is the effect of the failing rows themselves.
 
+Training is often random as well. A random forest draws a different sample of rows for each tree,
+and a neural network starts from random weights, so 2 models trained on the same table can score
+differently. An ablation therefore evaluates every version of the table several times, each time
+with a different seed, and every version gets the same seeds: the first evaluation of each uses
+seed 0, the second seed 1, and so on. The versions are then compared seed by seed, which cancels
+much of the noise of training, and a paired t-test across the repeats gives an interval for each
+difference. Each variant gets a verdict of helps, hurts, or inconclusive. The p-values behind the
+verdicts are adjusted for the number of variants, so that testing many checks does not produce a
+clear verdict by chance.
+
 
 ## Setting up the experiment
 
