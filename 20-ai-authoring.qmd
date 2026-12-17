@@ -102,6 +102,11 @@ than an observation. The column types in the drafted schema still come from the 
 column that a file requires but the table lacks is added to the schema by name, so the schema check
 fails and points to the gap.
 
+Not every model reads images and PDFs (many local models run through Ollama read neither), so choose
+one that does. The files are sent with the request, and sent again with each retry, so large files
+add to the cost. For a dictionary that runs to many pages, attaching only the pages for the table at
+hand keeps the request small.
+
 ## Editing a plan with `EditValidation`
 
 Once you have a plan, `EditValidation` revises it based on a plain-language instruction. This is
