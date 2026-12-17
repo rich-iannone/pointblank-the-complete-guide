@@ -15,3 +15,75 @@ Problems like these matter more than they used to. Language models are trained o
 of text, fine-tuned on conversations, and asked to answer questions from a company's own documents,
 and text of this kind does harm in each of these uses.
 
+
+## A small help center
+
+
+## Checking the form of text
+
+
+### Statistics of quality
+
+
+### Length in tokens
+
+
+## Checking the language
+
+
+## Finding personal information
+
+
+## Finding near duplicates
+
+
+## Conversations for fine-tuning
+
+
+### The structure of a conversation
+
+
+### Personal information in messages
+
+
+### Contamination with test questions
+
+
+## Splits and synthetic text
+
+
+### Leaks between splits
+
+
+### Synthetic text
+
+
+## Scoring rows with a model
+
+
+### Scorers for common models
+
+
+### The score cache
+
+
+### Writing a scorer
+
+
+## Checking a RAG system
+
+
+### The corpus
+
+
+### The evaluation set
+
+
+### RAG checks in YAML
+
+
+## Text checks on large tables
+
+
+## Summary
+
