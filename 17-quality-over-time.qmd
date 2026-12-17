@@ -359,6 +359,28 @@ that sees the same warning every night learns to ignore it, and a new warning be
 miss. Raising the warning level to quiet the quantity step would hide the payment problem as well.
 
 
+```{python}
+checked = (
+    pb.Validate(
+        data=tonight,
+        tbl_name="orders",
+        label="Nightly orders check",
+        history="results",
+        thresholds=pb.Thresholds(
+            error=0.05, critical=0.10, trend=pb.trend(warning=0.01, error=0.03)
+        ),
+    )
+    .col_vals_not_null(columns=["customer_id", "payment_method"])
+    .col_vals_between(columns="quantity", left=1, right=100)
+    .col_vals_gt(columns="price", value=0)
+    .row_count_match(count=pb.anomaly())
+    .interrogate()
+)
+
+checked
+```
+
+
 ## Keeping the history going
 
 
