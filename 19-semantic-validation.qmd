@@ -248,6 +248,27 @@ panel = (
 )
 ```
 
+
+## Checking the model against your own labels
+
+
+```{python}
+#| eval: false
+labeled = reviews.with_columns(on_topic=pl.Series([True, False, True, None]))
+
+checked = (
+    pb.Validate(data=labeled)
+    .prompt(
+        prompt="The review_text should be a coherent, on-topic comment about the product.",
+        columns_subset=["product", "review_text"],
+        model="anthropic:claude-haiku-4-5",
+    )
+    .interrogate()
+)
+
+checked.calibrate_prompt(i=1, labels="on_topic")
+```
+
 ## Summary
 
 Semantic validation lets Pointblank check things that are hard to express in code, such as whether
