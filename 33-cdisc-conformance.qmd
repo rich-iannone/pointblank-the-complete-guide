@@ -16,8 +16,8 @@ conformance rules that regulators apply.
 
 Pointblank does this in two ways. It includes a built-in catalog of conformance rules that needs
 nothing else installed, and it can also run the official CDISC rules engine if you have it. We build
-a small study with two domains to show the built-in approach, which is the one most readers will use.
-One subject in the adverse events table deliberately has no matching demographics record.
+a small study with two domains to show the built-in approach, which is the one most readers will
+use. One subject in the adverse events table deliberately has no matching demographics record.
 
 ```{python}
 dm = pl.DataFrame({
