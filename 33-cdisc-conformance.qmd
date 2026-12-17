@@ -84,6 +84,10 @@ issues is about the orphaned subject `S1-099`. The rule catalog checks each data
 implementation guide, but it does not check that every `AE` subject exists in `DM`. That takes the
 cross-dataset checks covered in the next section.
 
+These issues are about whole variables and domains. A rule that checks values also reports each
+record that fails it, and the report's `findings_df()` method returns those records as a data frame.
+Our study has none yet, so to see some we give 2 subjects new sex codes: `INTERSEX`, which is in the
+CDISC codelist for sex, and `Z`, which is not.
 
 ```{python}
 dm_codes = dm.with_columns(pl.Series("SEX", ["M", "INTERSEX", "Z"]))
