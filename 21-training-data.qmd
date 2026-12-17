@@ -242,6 +242,72 @@ synthetic_check.get_copies().head(3)
 ## Checking training runs
 
 
+```{python}
+training_runs = pb.load_dataset(dataset="training_runs", tbl_type="polars")
+
+reference_runs = [training_runs.filter(pl.col("run") == f"run_{i}") for i in (1, 2, 3)]
+run_4 = training_runs.filter(pl.col("run") == "run_4")
+
+pb.preview(run_4, n_head=3, n_tail=3)
+```
+
+
+```{.python filename="Method signature"}
+Validate.col_vals_within_runs(
+    columns,
+    runs,
+    keys,
+    method="zscore",
+    k=None,
+    spread=None,
+    atol=0,
+    rtol=0,
+    min_runs=2,
+    na_pass=False,
+    pre=None,
+    segments=None,
+    thresholds=None,
+    actions=None,
+    brief=None,
+    active=True,
+    dimension=None
+)
+```
+
+
+```{.python filename="Method signature"}
+Validate.col_vals_not_outlier(
+    columns,
+    method="mad",
+    k=None,
+    window=None,
+    order_by=None,
+    na_pass=False,
+    pre=None,
+    segments=None,
+    thresholds=None,
+    actions=None,
+    brief=None,
+    active=True,
+    dimension=None
+)
+```
+
+
+```{python}
+run_check = (
+    pb.Validate(data=run_4, tbl_name="run_4", label="Run 4 against runs 1 to 3")
+    .col_vals_within_runs(
+        columns=["loss", "tokens_per_sec", "mem_gb"], runs=reference_runs, keys="step"
+    )
+    .col_vals_not_outlier(columns="grad_norm", window=20, k=10, order_by="step")
+    .interrogate()
+)
+
+run_check
+```
+
+
 ## Documenting the data with a data card
 
 
