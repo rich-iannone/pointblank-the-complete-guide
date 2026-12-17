@@ -468,6 +468,11 @@ percent it rises by 4.46, and at 10 percent by 10.20, more than doubling the err
 table. The corrupted rows are drawn from rows that pass every check, so the curve shows the effect
 of the defect alone.
 
+The costs can be turned into thresholds. The `suggest_thresholds()` method takes a tolerance, the
+amount by which the model may get worse, in the units of the metric. From the rates, it fits the
+cost of each failing row of the step, and returns as an error threshold the share of failing rows
+at which the model would be worse by the tolerance, with half of that share as the warning
+threshold.
 
 ```{python}
 costs.suggest_thresholds(tolerance=0.5)
