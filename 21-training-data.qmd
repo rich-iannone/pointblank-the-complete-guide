@@ -261,6 +261,9 @@ the later split.
 split_check.get_overlap("train", "valid").head()
 ```
 
+Each row is a row of the later split that is also in the earlier one, with its row number in each
+split (counting from 1), the kind of overlap, and its values of the identifying columns. The
+`issues` attribute lists the problems as messages.
 
 ```{python}
 split_check.issues
