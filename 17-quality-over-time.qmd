@@ -306,6 +306,9 @@ how a scheduled job or a CI check fails on a whole set of runs with a single cal
 
 ## Following each step across runs
 
+To find out which step changed, the wide report turns the history around, with a row for each step
+and a column for each run. A column for each of 12 runs makes a table too wide for this page, so
+`max_runs=6` keeps the columns of the last 6 nights.
 
 ```{python}
 nights.get_tabular_report(mode="wide", max_runs=6)
