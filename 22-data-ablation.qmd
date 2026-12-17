@@ -720,3 +720,12 @@ seeds, and each variant gets a verdict of helps, hurts, or inconclusive. Pointbl
 model itself. It calls an `evaluate=` function that you write or that `sklearn_evaluator()` writes
 for you, and `export()` and `load_results()` move the training elsewhere when it has to run there.
 
+The flight model showed what an ablation can find. A check that looked reasonable, that no distance
+exceeds 2,500 miles, made the model worse by removing real flights, and the holdout's failures on
+the same check gave it away. A check that catches plain errors, the zero distances, made no clear
+difference to a random forest but helped a nearest-neighbors model. Beyond `drop_each()` and
+`drop_all()`, `drop_all_but_each()` and `shapley()` test checks in combination, `sweep_step()` finds
+where a bound belongs, and `inject()` with `suggest_thresholds()` turns the cost of a defect into
+thresholds. The results go into the validation report with `annotate()` and into a data card with
+`to_data_card(ablation=)`, and the whole experiment can be described in YAML.
+
