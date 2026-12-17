@@ -345,6 +345,11 @@ measuring step found instead, and only those steps have rows.
 nights.get_tabular_report(mode="wide", values="measure", max_runs=6)
 ```
 
+The row counts of the last 6 nights run from 2,969 to 3,033, and over all 12 nights they run from
+2,961 to 3,040. All are within 10 percent of 3,000, so the step passed every night. The chart is
+scaled to the measure's values rather than to a fraction, and the change column is gray, since a
+row count going up or down is neither good nor bad by itself. This view shows the normal range of a
+measure, and later in the chapter, that range becomes the expected value of a check.
 
 ## Quality scores over time
 
