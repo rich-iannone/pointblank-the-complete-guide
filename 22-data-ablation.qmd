@@ -195,6 +195,13 @@ variant, with the number and share of rows it removed, its mean MAE across the r
 difference from the full table. The last column is its difference from the control, with a 95
 percent interval, a bar that draws the interval around 0, and the verdict.
 
+Removing the 80 air times recorded in hours helps a great deal. The MAE falls to 7.946 minutes,
+1.217 below the MAE with 80 random rows removed. Removing the 122 zero distances is inconclusive,
+with an interval from −0.117 to +0.195 that includes 0. Removing the 182 flights longer than 2,500
+miles hurts, raising the MAE by 0.312 minutes over its control. The variant that removes the rows
+of every check still helps, with an MAE of 8.487, but it does worse than removing the air times in
+hours alone, because it carries the harm of the third check with it.
+
 
 ```{python}
 ablation.get_effects().select(
