@@ -398,6 +398,13 @@ final_ablation = (
 final_ablation.annotate()
 ```
 
+The report now has notes below its table, one for each step, with the change in the MAE from
+removing the step's failing rows, its interval, and the verdict. The air time check helps, by 1.217
+minutes, and the zero-distance check is inconclusive. These are ordinary step notes, so
+`get_notes()` returns them and they go wherever the report goes. Given another validation with the
+same steps, such as the validation of next month's training data, `annotate()` adds the notes to
+that validation instead.
+
 
 ```{python}
 import textwrap
