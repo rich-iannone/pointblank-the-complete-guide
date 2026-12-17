@@ -113,6 +113,8 @@ check cannot see.
 
 ## Custom rules and groups
 
+These tools cover rules that the built-in checks cannot state, and checks that apply to some rows or
+to each group separately.
 
 | To... | Use | See |
 |---|---|---|
