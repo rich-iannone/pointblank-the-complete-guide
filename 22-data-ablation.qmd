@@ -186,7 +186,32 @@ nearest_neighbors = pb.ablation.sklearn_evaluator(
 ### Leaving one check out
 
 
+```{python}
+(
+    pb.Ablation(
+        validation, evaluate=evaluate, metric="mae", higher_is_better=False, label="Air time model"
+    )
+    .drop_each()
+    .drop_all_but_each()
+    .run()
+)
+```
+
+
 ### Sharing the credit
+
+
+```{python}
+shares = (
+    pb.Ablation(
+        validation, evaluate=evaluate, metric="mae", higher_is_better=False, label="Air time model"
+    )
+    .shapley()
+    .run()
+)
+
+shares.get_shapley()
+```
 
 
 ### Other combinations
@@ -195,10 +220,98 @@ nearest_neighbors = pb.ablation.sklearn_evaluator(
 ## Sweeping the bounds of a check
 
 
+```{.python filename="Method signature"}
+Ablation.sweep_step(
+    step,
+    param,
+    values
+)
+```
+
+
+```{python}
+(
+    pb.Ablation(
+        validation, evaluate=evaluate, metric="mae", higher_is_better=False, label="Air time model"
+    )
+    .sweep_step(1, param="left", values=[1, 3, 5, 10, 20, 40])
+    .run()
+)
+```
+
+
 ## Measuring what a defect costs
 
 
+```{.python filename="Method signature"}
+Ablation.inject(
+    corruption,
+    column=None,
+    step=None,
+    rates=None,
+    name=None
+)
+```
+
+
+```{python}
+def hours(minutes):
+    return minutes / 60
+
+
+costs = (
+    pb.Ablation(
+        validation, evaluate=evaluate, metric="mae", higher_is_better=False, label="Air time model"
+    )
+    .inject(hours, step=1)
+    .run()
+)
+
+costs
+```
+
+
+```{python}
+costs.suggest_thresholds(tolerance=0.5)
+```
+
+
 ## Training the models elsewhere
+
+
+```{python}
+import tempfile
+
+remote = pb.Ablation(validation, metric="mae", higher_is_better=False, label="Air time model")
+remote = remote.drop_each().drop_all()
+
+directory = remote.export(tempfile.mkdtemp())
+
+pl.read_csv(directory / "results_template.csv").head()
+```
+
+
+```{python}
+import json
+
+manifest = json.loads((directory / "manifest.json").read_text())
+
+results = pl.DataFrame(
+    [
+        {
+            "variant": run["variant"],
+            "seed": run["seed"],
+            "mae": evaluate(pl.read_parquet(directory / run["file"]), seed=run["seed"]),
+        }
+        for run in manifest["runs"]
+    ]
+)
+results.write_csv(directory / "results.csv")
+
+remote.load_results(directory)
+
+remote.get_effects().equals(ablation.get_effects())
+```
 
 
 ## Ablations in YAML
