@@ -166,6 +166,27 @@ def tokenize(text):
 ## Checking the language
 
 
+```{.python filename="Method signature"}
+Validate.col_vals_in_language(
+    columns,
+    expected=None,
+    expected_column=None,
+    min_confidence=0.5,
+    backend="langid",
+    model=None,
+    na_pass=False,
+    cache=True,
+    pre=None,
+    segments=None,
+    thresholds=None,
+    actions=None,
+    brief=None,
+    active=True,
+    dimension=None
+)
+```
+
+
 ## Finding personal information
 
 
