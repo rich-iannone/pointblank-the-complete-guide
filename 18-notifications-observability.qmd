@@ -138,10 +138,14 @@ reached each threshold level, all named with a `pb.validation` prefix that you c
 `metric_prefix=`. With `enable_tracing=True`, the run is recorded as a trace with a span for the
 whole validation and a child span for each step. The `enable_logging=True` option also sends log
 records for steps that reach a threshold, starting at the level set by `log_level=` (the default is
-`"warning"`). The `extra_attributes=` argument adds your own labels to every signal, such as an
-environment or a pipeline name, which makes the data easier to filter once it reaches your
-monitoring system. The data engineering scenario in @sec-playbook-data-engineering shows this kind
-of setup in a larger pipeline.
+`"warning"`). Logging needs an OpenTelemetry `LoggerProvider`, passed as `logger_provider=`, while
+metrics and traces use the global providers unless you pass `meter_provider=` or `tracer_provider=`.
+The `extra_attributes=` argument adds your own labels to every signal, such as an environment or a
+pipeline name, which makes the data easier to filter once it reaches your monitoring system. Every
+signal also names its source, the instrumentation scope in OpenTelemetry's terms, which is
+`"pointblank"` and the installed version of Pointblank unless you change them with `meter_name=` and
+`meter_version=`. The data engineering scenario in @sec-playbook-data-engineering shows this kind of
+setup in a larger pipeline.
 
 ## Building your own notifier
 
