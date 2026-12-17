@@ -144,7 +144,8 @@ between versions, so a submission-ready validation usually adds the allowed-valu
 
 Because `validate_sdtm()` returns an ordinary `Validate` object before interrogation, you can add
 checks by chaining more methods, such as a `col_vals_in_set()` for the allowed sex codes, before
-calling `interrogate()`.
+calling `interrogate()`. The CDISC codelist for sex has 4 codes: `M`, `F`, `U` for unknown, and
+`INTERSEX`.
 
 ```{python}
 dm_badsex = dm.with_columns(
