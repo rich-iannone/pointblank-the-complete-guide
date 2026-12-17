@@ -337,6 +337,9 @@ row. That is the right outcome, since the old and new results measure different 
 
 ### Measures across runs
 
+The fractions in the wide report say how many test units passed. For a row count, that fraction is
+1 or 0, which hides the number underneath. With `values="measure"`, the wide report shows what each
+measuring step found instead, and only those steps have rows.
 
 ```{python}
 nights.get_tabular_report(mode="wide", values="measure", max_runs=6)
