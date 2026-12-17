@@ -413,6 +413,11 @@ paths, or a `MultiValidate` object. Two markers then use those runs for the expe
 step: `pb.baseline()` takes a single value from the earlier runs, and `pb.anomaly()` takes a range
 of normal values.
 
+Tonight, the 13th night, the extract arrives with 2,820 rows, about 6 percent fewer than usual, and
+the payment method problem has grown to 4.4 percent of orders. The plan below checks tonight's row
+count three ways. The first step uses the fixed count. The second compares the count with the median
+of the last seven nights, allowing 5 percent either way, and the third checks that the count is in
+the normal range of the earlier nights.
 
 ```{python}
 tonight = nightly_orders(night=13, n_rows=2820, missing_payment=0.044)
