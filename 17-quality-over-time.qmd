@@ -314,6 +314,15 @@ and a column for each run. A column for each of 12 runs makes a table too wide f
 nights.get_tabular_report(mode="wide", max_runs=6)
 ```
 
+Each cell is the fraction of the step's test units that passed in that run, on the color of the
+step's status, and hovering over a cell shows the run, the step number, and the counts. The two
+columns at the end sum up each row, with a small chart of the fraction over all the runs and the
+change between the last two. The chart still covers all 12 nights, and the note below the table
+says how many runs have no column. Read across, the rows tell two different stories. The quantity
+row is at 0.98 or 0.99 every night, a chronic problem, and its chart is flat across all 12 nights.
+The payment method row is at 1.00 through the ninth night (the 12 missing values on that night
+round away) and then falls to 0.99, 0.98, and 0.96, and its chart bends down at the end. Both rows
+are at the warning level on the last three nights, but only one of them is news.
 
 ### How steps are matched
 
