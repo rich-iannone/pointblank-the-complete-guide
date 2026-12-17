@@ -445,6 +445,9 @@ check lowers the MAE by 1.108 minutes compared with removing 200 random rows. A 
 Face format gets the same table, in a section on the evidence from the ablation. Either way, a
 reader of the card learns what the cleaning did for a model as well as that it was done.
 
+For storage and later analysis, `to_dict()` and `to_json()` return everything about the ablation:
+its settings, fingerprints of the data and the plan, every evaluation with its seed and metrics,
+the effects, and the results of the holdout's checks.
 
 ## Summary
 
