@@ -342,6 +342,12 @@ check_synthetic(
 )
 ```
 
+The synthetic data comes first and the seed second. As with `check_splits()`, `columns=` names the
+columns compared for copies and repeated rows (by default, every column the 2 tables share), and
+`fidelity_columns=` names the columns whose distributions are compared. The `text=` argument names
+columns of free text, whose variety of words is measured and whose near copies are found, as
+@sec-text-and-rag describes. For a seed, we take the 3,800 training rows that passed both checks,
+with the model's columns and the origin airport.
 
 ```{python}
 seed = flags.filter(pl.col("pb_n_failed_") == 0).select(
