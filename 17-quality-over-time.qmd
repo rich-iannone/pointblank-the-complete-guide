@@ -326,6 +326,14 @@ are at the warning level on the last three nights, but only one of them is news.
 
 ### How steps are matched
 
+The wide report keeps a step in the same row in every run by matching its step key, not its step
+number. The key is a hash of what the step checks: its method, columns, values, `na_pass=`, `pre=`
+function, and segment. If the team had added a check at the top of the plan on the sixth night,
+every later step would have a new number from then on, but each would keep its key and stay in its
+row, and the new step would have empty cells for the nights before it existed. The thresholds,
+actions, and brief are not part of the key, so tightening a step's thresholds keeps its history.
+Changing what a step checks, such as the range of the quantity check, gives it a new key and a new
+row. That is the right outcome, since the old and new results measure different things.
 
 ### Measures across runs
 
