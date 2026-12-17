@@ -55,6 +55,11 @@ edit the draft to match your intent, such as replacing an observed range with a 
 removing a check that does not matter. The generated code is available as the object's `code`
 attribute.
 
+A model sometimes returns code that doesn't parse, or that calls a validation method Pointblank
+doesn't have. Pointblank checks the draft for both problems, and if it finds one, it tells the model
+what went wrong and asks for a corrected plan, up to `max_reprompts=` times (once by default). Each
+retry is another request, so it adds to the cost. Setting `max_reprompts=0` accepts the first reply
+as it is, and the `validate_syntax()` method lets you check it yourself.
 
 When reviewing a draft, pay the most attention to the ranges and sets. A drafted check describes
 what the data currently is, not what it should be. The largest `item_revenue` in `game_revenue` is
