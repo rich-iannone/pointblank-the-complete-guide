@@ -147,7 +147,7 @@ provider's rate limits.
     .prompt(
         prompt="The review_text should be a coherent, on-topic comment about the product.",
         columns_subset=["product", "review_text"],
-        model="openai:gpt-4o-mini",
+        model="anthropic:claude-haiku-4-5",
         batch_size=100,
         max_concurrent=1,
     )
@@ -193,7 +193,7 @@ extracts from @sec-reports-extracts let you pull out the rows the model flagged.
     .prompt(
         prompt="The review_text should be a coherent, on-topic comment about the product.",
         columns_subset=["product", "review_text"],
-        model="openai:gpt-4o-mini",
+        model="anthropic:claude-haiku-4-5",
         dimension="validity",
     )
     .interrogate()
@@ -220,7 +220,7 @@ def substantial_reviews(df):
     .prompt(
         prompt="The review_text should be a coherent, on-topic comment about the product.",
         columns_subset=["product", "review_text"],
-        model="openai:gpt-4o-mini",
+        model="anthropic:claude-haiku-4-5",
         pre=substantial_reviews,
     )
     .interrogate()
