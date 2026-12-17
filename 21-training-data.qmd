@@ -117,7 +117,49 @@ check_splits(
 ### Choosing the columns that identify a row
 
 
+```{python}
+model_columns = features + ["air_time"]
+
+pb.check_splits(
+    train=train.select(model_columns), test=holdout.select(model_columns), label="air_time"
+).issues
+```
+
+
+```{python}
+flight_id = ["month", "day", "carrier", "flight", "origin"]
+
+pb.check_splits(train=train, test=holdout, columns=flight_id, label="air_time").ok
+```
+
+
 ### Finding a leak
+
+
+```{python}
+valid = flights.sample(n=1000, seed=7)
+
+split_check = pb.check_splits(
+    train=train,
+    valid=valid,
+    test=holdout,
+    columns=flight_id,
+    label="air_time",
+    drift_columns=features,
+)
+
+split_check
+```
+
+
+```{python}
+split_check.get_overlap("train", "valid").head()
+```
+
+
+```{python}
+split_check.issues
+```
 
 
 ### Splits that are meant to differ
