@@ -391,6 +391,9 @@ Ablation.sweep_step(
 )
 ```
 
+It runs the step again with its `param=` set to each of the `values=`, and adds a variant for each
+value that removes the rows failing the step with that value. We sweep the lower limit of step 1,
+the `left=` of `col_vals_between()`, from 1 minute to 40.
 
 ```{python}
 (
