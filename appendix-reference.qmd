@@ -131,6 +131,28 @@ to each group separately.
 
 ## Reading results
 
+These methods present the results of an interrogated validation, for people and for code.
+
+| To... | Use | See |
+|---|---|---|
+| see the full report | display the object, or `get_tabular_report()` | @sec-reports-extracts |
+| look closely at one step | `get_step_report()` | @sec-reports-extracts |
+| get the report as a data frame | `get_dataframe_report()` | @sec-reports-extracts |
+| get the failing rows | `get_data_extracts()` | @sec-reports-extracts |
+| split the table into passing and failing rows | `get_sundered_data()` | @sec-reports-extracts |
+| keep every row and mark the steps it failed | `get_row_flags()` | @sec-reports-extracts |
+| get results as JSON | `get_json_report()` | @sec-reports-extracts |
+| read the notes a step recorded | `get_notes()`, `get_note()` | @sec-reports-extracts |
+| save a report as an HTML file | `write_raw_html()` on the report | @sec-reports-extracts |
+| get counts and fractions per step | `n()`, `n_passed()`, `n_failed()`, `f_passed()`, `f_failed()` | @sec-validation-workflow |
+| get a single pass or fail for the whole plan | `all_passed()` | @sec-validation-workflow |
+| see which steps reached each level | `warning()`, `error()`, `critical()` | @sec-validation-workflow |
+| get quality scores | `get_dimension_scores()`, `get_health_score()` | @sec-quality-scoring |
+| show a scorecard | `get_scorecard()` | @sec-quality-scoring |
+| get the scores of each segment | `by=` on the scoring methods | @sec-quality-scoring |
+| require minimum quality scores | `assert_dimension_scores()` | @sec-quality-scoring |
+| save a validation to reload later | `pb.write_file()` | @sec-reports-extracts |
+
 
 ## Getting to know data
 
