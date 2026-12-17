@@ -288,6 +288,20 @@ nearest_neighbors = pb.ablation.sklearn_evaluator(
 )
 ```
 
+The scores are negative, so a positive difference means the error fell. This model does worse than
+the forest on the full table, with an MAE of 10.84 minutes. It has no randomness of its own, so it
+scores the same in every repeat (the ± 0.00 of the header), and only the controls vary. The air
+time check still helps, by 1.08 minutes, and the distance limit still hurts, by 0.40. The zero
+distances now help as well, by 0.44 minutes. On the scale the model uses, a distance of 0 is close
+to the distances of the shortest real flights, so a short flight in the holdout finds zero-distance
+rows among its neighbors and borrows their air times, which belong to longer flights. Removing
+those rows cuts the error on the 311 holdout flights shorter than 300 miles from 7.66 minutes to
+5.13, and leaves the error on longer flights almost unchanged.
+
+Whether a check matters depends on the model as well as on the data. An ablation measures a check
+for one model, and it is worth running again when the model changes. A check like the one on zero
+distances is worth keeping even while the current model is not hurt by its failures, since it
+records a real problem in the data that the next model may not tolerate.
 
 ## Testing combinations of checks
 
