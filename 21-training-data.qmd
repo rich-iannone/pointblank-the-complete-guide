@@ -483,6 +483,9 @@ estimate, and a run like the reference runs almost never has a value outside it.
 `spread="key"`, each band comes from the values at its key alone, and `atol=` and `rtol=` widen
 every band by an absolute or a relative amount.
 
+The gradient norm needs a different check. It is noisy, and it varies from run to run, but it
+should never jump far above its recent values. The `col_vals_not_outlier()` method checks each value
+against the normal range of the column itself, with no reference runs.
 
 ```{.python filename="Method signature"}
 Validate.col_vals_not_outlier(
