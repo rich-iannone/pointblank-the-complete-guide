@@ -238,6 +238,18 @@ split_check = pb.check_splits(
 split_check
 ```
 
+The report has a group of rows for each check, with a badge for each result, and its header counts
+the issues. The overlap group compares each pair of splits. Of the 1,000 validation rows, 688 are
+also training rows, and another 312 are test rows, so every validation row is in one of the other
+splits. A model tuned on this split would be tuned on rows it was trained on, and its final test
+would include rows used for tuning. The training and test splits still share no rows. Since
+`air_time` is a numeric label with many distinct values, the label group checks only its drift, as
+it does for the target of any regression. The drift group compares the month, hour, and distance of
+each split with those of the training split, and all of them are stable, as they should be for
+random samples of the same flights.
+
+The overlapping rows themselves come from `get_overlap()`, which takes the names of the earlier and
+the later split.
 
 ```{python}
 split_check.get_overlap("train", "valid").head()
