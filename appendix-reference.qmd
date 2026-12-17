@@ -154,10 +154,43 @@ These methods present the results of an interrogated validation, for people and 
 | save a validation to reload later | `pb.write_file()` | @sec-reports-extracts |
 
 
+## Working with language models
+
+These tools use a language model, either to check the data or to help write a plan.
+
+
+## Data for machine learning
+
+These tools check the data that trains a model and measure what each check does for the model.
+
+
+## Text, model scores, and RAG
+
+These checks are for text that trains a model or that a model retrieves, and for the scores that a
+model gives each row.
+
+
 ## Getting to know data
 
 
 ## Plans outside Python code
+
+
+## Running from the terminal
+
+The `pb` command does many of these tasks from a terminal or a CI job, and each of its commands has
+its own `--help`.
+
+
+## Reusable steps and standards
+
+These tools write checks once and use them in many plans and on many tables.
+
+
+## Contracts and pipelines
+
+These tools turn a plan into an agreement about one table and check it where the table changes
+hands.
 
 
 ## Test data and clinical data
