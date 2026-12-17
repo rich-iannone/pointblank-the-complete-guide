@@ -421,6 +421,14 @@ pb report results --by tbl_name --fail-on error
 
 ### Many tables and many jobs
 
+A results directory can hold the runs of many tables. They are kept apart by `tbl_name` both for
+`history=` and in the reports. The wide report groups the steps by table, the scorecard has a group
+of rows for each, and `get_tabular_report(mode="summary", by="tbl_name")` is a status board with a
+row for each table. To report on part of a directory, the `filter()` method keeps the runs with a
+given table name, label, or metadata. For example, `nights.filter(metadata={"job": "nightly"})`
+keeps the scheduled runs and leaves out any that someone started by hand. Runs can also be added to
+a `MultiValidate` object with `add()`, which takes the source and target validations of a pipeline
+from @sec-pipelines as well.
 
 ```{python}
 #| include: false
