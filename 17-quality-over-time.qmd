@@ -221,7 +221,31 @@ nights.get_scorecard()
 ## Results as data
 
 
+```{python}
+results = nights.get_dataframe()
+
+results.filter((pl.col("columns") == "payment_method") & (pl.col("run") >= 7)).select(
+    ["run", "time_end", "units", "failed_n", "failed_pct", "warning"]
+)
+```
+
+
 ## Comparing a run with its history
+
+
+```{python}
+tonight = nightly_orders(night=13, n_rows=2820, missing_payment=0.044)
+
+volume = (
+    pb.Validate(data=tonight, tbl_name="orders", history="results")
+    .row_count_match(count=3000, tol=0.1)
+    .row_count_match(count=pb.baseline(stat="median", window=7), tol=0.05)
+    .row_count_match(count=pb.anomaly())
+    .interrogate()
+)
+
+volume
+```
 
 
 ### Baselines
