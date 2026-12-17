@@ -337,6 +337,11 @@ the loss drifts above the reference runs and ends about 10 percent higher. The t
 look at the loss alone would never show. The gradient norm has 1 outlier, a spike to 25 at step
 1,200, just before the missing loss, which is the usual sign of an unstable step.
 
+The notes below the report say how each band was found. The pooled standard deviation of the loss
+is 0.38 percent of its mean, so each band is the mean plus or minus about 2 percent. For the
+throughput, it is 0.99 percent, which puts a run that is 7 percent slower outside the band at most
+steps. Saved as a plan, these checks can run after every training job, with the thresholds and
+actions of @sec-thresholds-actions deciding whether a run is good enough to keep.
 
 ## Documenting the data with a data card
 
