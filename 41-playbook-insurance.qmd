@@ -8,3 +8,24 @@ from datetime import date
 pb.config(report_incl_header=True, report_incl_footer=False)
 ```
 
+
+## Building the book
+
+
+## The data and the stakes
+
+
+## Validating the policies
+
+
+## Validating the claims against their policies
+
+
+## Day two: a severity spike
+
+
+## What to watch for
+
+
+## Summary
+
