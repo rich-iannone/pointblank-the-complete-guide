@@ -52,6 +52,11 @@ def nightly_orders(night, n_rows, missing_payment=0.0):
     )
 ```
 
+The data has two problems built in. About 1.4 percent of the quantities in `global_sales` fall
+outside the range of 1 to 100, so every night has a few, a long-standing issue the team knows about.
+The second problem is new: partway through the history, a change to the checkout service starts
+dropping the payment method from a growing share of orders. The plan checks for missing customer IDs
+and payment methods, the quantity range, positive prices, and the row count.
 
 ```{python}
 def check_orders(orders):
