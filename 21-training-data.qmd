@@ -93,6 +93,11 @@ flags = validation.get_row_flags()
 flags["pb_row_score_"].value_counts().sort("pb_row_score_")
 ```
 
+Of the 4,000 rows, 3,800 passed both checks and score 1. Another 198 failed 1 of the 2 checks and
+score 0.5, and 2 rows failed both and score 0. To compare what dropping and weighting do, the
+function below trains a random forest on a table and returns its mean absolute error on the
+holdout, in minutes. A random forest gives slightly different results with each random seed, so the
+function averages the error over 5 seeds.
 
 ```{python}
 from statistics import mean
