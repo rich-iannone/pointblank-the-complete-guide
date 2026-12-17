@@ -438,6 +438,12 @@ pb run orders.yaml --write-results results --fail-on error
 pb report results --by tbl_name --fail-on error
 ```
 
+The first command validates tonight's extract against its history and keeps the results. The second
+prints a summary in the terminal with a row for each table, showing its latest run and a trend of
+its health scores. Both exit with status 1 when a run reached the error level. With `--by tbl_name`,
+`--fail-on` looks only at the latest run of each table, so an error from last week does not fail
+tonight's job. The `pb report` command also takes `--mode wide`, `--values measure`, and `-o` to
+save the HTML report, and @sec-command-line covers both commands.
 
 ### Many tables and many jobs
 
