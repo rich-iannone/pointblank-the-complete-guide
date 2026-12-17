@@ -157,6 +157,12 @@ check that makes this same model worse.
 
 ## Checking the splits
 
+The holdout gave a fair measure of each model because its rows were drawn in the same way as the
+training rows and kept apart from them. The splits of a real project can fail at this in 3 ways. A
+row of the test split that is also in the training split leaks, since the model is judged on data
+it has seen and looks better than it is. A class that is missing from a split is never learned or
+never tested. And a split whose data is distributed differently from the training data measures
+something other than what you meant it to. The `check_splits()` function checks all 3.
 
 ```{.python filename="Function signature"}
 check_splits(
