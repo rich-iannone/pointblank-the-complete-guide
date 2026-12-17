@@ -8,3 +8,24 @@ from datetime import datetime
 pb.config(report_incl_header=True, report_incl_footer=False)
 ```
 
+
+## Building the study
+
+
+## The data and the stakes
+
+
+## The validation plan
+
+
+## Vocabulary mapping deserves its own attention
+
+
+## Day two: a vocabulary version drifts
+
+
+## What to watch for
+
+
+## Summary
+
