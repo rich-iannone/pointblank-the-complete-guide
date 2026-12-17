@@ -251,6 +251,11 @@ all 80, for an MAE of 7.946. A limit of 20 removes the same 80 rows, so it is no
 and the report says so. A limit of 40 removes 268 rows, 188 of them real flights of under 40
 minutes, and the MAE rises to 8.111.
 
+Every limit but 1 minute is said to help, since each is compared with its own control, and even a
+limit that removes real flights does better than leaving the air times in hours in the table. To
+choose a limit, compare the points with each other, as the plot does. The MAE is lowest from 10 to
+20 minutes and the same throughout that range, so the 20 minutes of the plan is a sound choice.
+
 
 ## Measuring what a defect costs
 
