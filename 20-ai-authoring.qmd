@@ -78,6 +78,12 @@ it. Otherwise a check that only describes today's data will fail on tomorrow's n
 
 ## Drafting from reference files
 
+The best remedy for the problem in that warning is to give the model a statement of intent. A
+profile can only say what the data is, but there is often a document that says what the data should
+be, such as a data dictionary, a schema diagram, or a specification. The `attachments=` argument of
+`DraftValidation` takes a list of such files, as images (`.png`, `.jpg`, `.jpeg`, `.gif`, or
+`.webp`) or PDFs, given as paths or URLs, and the model drafts the plan from the profile and the
+files together.
 
 ```{python}
 #| eval: false
