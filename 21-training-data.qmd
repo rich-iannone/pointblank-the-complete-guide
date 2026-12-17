@@ -26,6 +26,14 @@ chapter are trained with scikit-learn, which the `ml` extra installs.
 
 ## A table for training a model
 
+The running example is a model that predicts how long a flight is in the air from its month, its
+hour of departure, and the distance it covers. The data comes from the `nycflights` dataset, which
+has the flights out of New York City's 3 airports in 2013. We take 6,000 flights that have an air
+time, keep 4,000 of them for training, and set the other 2,000 aside as a holdout that every model
+in the chapter is judged on. Into the training rows we plant 2 kinds of error that real pipelines
+produce. One row in 50 has its air time in hours instead of minutes, as happens when one source
+reports a different unit, and 1 row in 33 has a distance of 0, as happens when a lookup fails and
+writes a default. The holdout is left alone, so it measures how well a model does on correct data.
 
 ```{python}
 import polars as pl
