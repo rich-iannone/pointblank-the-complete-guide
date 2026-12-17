@@ -420,6 +420,14 @@ card = released.to_data_card(
 print(card)
 ```
 
+The card begins with the YAML front matter that the Hugging Face Hub reads, with the license, the
+language, and a size category worked out from the number of rows. Its structure section lists every
+column with its type, its count of missing values, and the descriptions we gave. The data quality
+section says when the data was validated and with which version of Pointblank, gives the health
+score and the score of each dimension, and lists each step by its brief, with the share of rows that
+passed. The sections on bias and citation are left for someone to fill in. With `path="README.md"`,
+the card is also written to a file, which can go with the dataset as its `README.md`.
+
 
 ## Summary
 
