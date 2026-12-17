@@ -387,6 +387,38 @@ checked
 ### From the command line
 
 
+```{.yaml filename="orders.yaml"}
+tbl: orders.parquet
+tbl_name: orders
+label: Nightly orders check
+history: results
+thresholds:
+  error: 0.05
+  critical: 0.10
+  trend:
+    warning: 0.01
+    error: 0.03
+steps:
+  - col_vals_not_null:
+      columns: [customer_id, payment_method]
+  - col_vals_between:
+      columns: quantity
+      left: 1
+      right: 100
+  - col_vals_gt:
+      columns: price
+      value: 0
+  - row_count_match:
+      count: pb.anomaly()
+```
+
+
+```{.bash filename="Terminal"}
+pb run orders.yaml --write-results results --fail-on error
+pb report results --by tbl_name --fail-on error
+```
+
+
 ### Many tables and many jobs
 
 
