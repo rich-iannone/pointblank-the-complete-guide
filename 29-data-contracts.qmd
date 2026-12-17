@@ -113,8 +113,9 @@ print(contract.to_yaml())
 
 The YAML has everything in the contract: its name, version, owner, consumers, schema, and steps.
 This works well in a repository, where a change to a rule shows up as a small diff. To go the other
-way, `from_yaml()` reads a contract from a file, and `from_dict()` rebuilds one from the dictionary
-that `to_dict()` produces.
+way, `from_yaml()` reads a contract from a file, which can have the fields under a `contract` key,
+as here, or at its top level. The `from_dict()` method rebuilds a contract from the dictionary that
+`to_dict()` produces.
 
 ```{python}
 restored = pb.Contract.from_dict(contract.to_dict())
