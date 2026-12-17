@@ -352,6 +352,12 @@ what is too low.
 
 ## Thresholds that follow the usual rate
 
+A step's failure rate has a history too, and that history is the answer to the payment method
+problem. Fixed thresholds treat every step the same way. The quantity step, which always fails on
+about 1.4 percent of rows, warns every night, and so does any new problem above 1 percent. A team
+that sees the same warning every night learns to ignore it, and a new warning beside it is easy to
+miss. Raising the warning level to quiet the quantity step would hide the payment problem as well.
+
 
 ## Keeping the history going
 
