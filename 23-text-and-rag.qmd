@@ -380,6 +380,9 @@ Validate.rows_near_distinct(
 )
 ```
 
+Two texts are near duplicates if their Jaccard similarity is at least `threshold=`. With
+`method="exact"`, only texts that are the same once normalized count, which finds copies that differ
+in case, punctuation, or spacing.
 
 ```{python}
 validation = (
