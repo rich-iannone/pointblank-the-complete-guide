@@ -266,6 +266,10 @@ option of `pb run` writes a results file to a directory each time the plan runs.
 pb run revenue_checks.yaml --data game_revenue --write-results results
 ```
 
+Each file is named by the time the run ended and the table name, such as
+`20261216T214850Z_revenue_checks.json`, and a second run in the same second gets a `_2` suffix
+instead of overwriting the first. Run on a schedule, the command adds a file to `results` every
+night. The `pb report` command reads such a directory and prints a summary of the runs it finds.
 
 ```bash
 pb report results
