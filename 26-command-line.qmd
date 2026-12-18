@@ -165,6 +165,17 @@ and a box at the end says that the validation is incomplete because 4 steps coul
 step that was not evaluated neither passes nor fails, which matters for the exit codes in the next
 section.
 
+A YAML plan can also contain Python code, in a `python:` block or in one of the shortcuts that
+@sec-yaml-workflows describes. That code can do anything a Python script can, so `pb run` does not
+run it unless you add `--allow-python`. Without the flag, the command stops before any step runs and
+prints a message that quotes the code and explains how to allow it. Add the flag only for plans you
+trust, such as those kept in your own repository.
+
+Larger plans are often put together from parts. A plan with a `defaults:` list is composed with
+Hydra from config groups (this needs the `hydra` extra). Pointblank comes with two groups of its
+own, `pointblank/tbl` with an option for each built-in dataset and `pointblank/thresholds` with the
+`lenient`, `standard`, and `strict` presets. Here is a shorter version of the revenue plan, saved as
+`composed_config.yaml`, that takes its table and thresholds from those groups.
 
 ```yaml
 defaults:
