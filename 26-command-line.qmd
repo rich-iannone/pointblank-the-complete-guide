@@ -256,6 +256,11 @@ fi
 
 The script runs `transform.py` if no step reaches the error level, and stops otherwise.
 
+## Reporting on many runs with `pb report`
+
+A single report tells you whether today's data is good. Whether quality is getting better or worse
+takes the results of many runs, and the CLI can keep them and report on them. The `--write-results`
+option of `pb run` writes a results file to a directory each time the plan runs.
 
 ```bash
 pb run revenue_checks.yaml --data game_revenue --write-results results
