@@ -725,6 +725,8 @@ learns. With labels both missing and new, the shares of the labels differ greatl
 splits.get_overlap("train", "test")
 ```
 
+Row 1 of the test split is row 1 of the training split with an exclamation mark at the end, and row
+2 is row 4 in lower case with 1 word in capitals. Each of these tickets belongs in 1 split only.
 
 ### Synthetic text
 
