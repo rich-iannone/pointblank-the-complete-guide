@@ -291,6 +291,12 @@ latest run of `revenue_checks` reached the warning level.
 pb compare orders_old.csv orders_new.csv --key order_id
 ```
 
+The output starts with a box saying that the tables are different, with 4 of 5 rows failing. There
+are 5 rows because the rows are lined up by `order_id` and the 2 exports have 5 keys between them.
+Tables below the box count the rows by status (1 match, 2 changed, 1 missing, and 1 extra), show
+which columns differ, and list the differing rows, with the trailing space in the country of `A3`
+shown as a visible symbol. Both changes are too small to matter, so the next command allows for
+them.
 
 ```bash
 pb compare orders_old.csv orders_new.csv --key order_id \
