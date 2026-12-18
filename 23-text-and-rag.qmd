@@ -767,6 +767,11 @@ distinct-1 of the synthetic text is 0.387, 61 percent of the seed's 0.63, and it
 synthetic.get_copies()
 ```
 
+The last synthetic ticket is ticket 10 of the seed with an exclamation mark in place of its period.
+Ticket 9, which changes 1 word of the seed's first ticket ("latest" for "last"), isn't counted. A
+change of 1 word in 10 changes 2 of the 6 n-grams of 5 words, so the 2 texts share 4 of the 8
+n-grams between them, a Jaccard similarity of 0.5, below the threshold of 0.8. A lower threshold
+counts it.
 
 ```{python}
 pb.check_synthetic(synthetic_tickets, train_tickets, text="text", threshold=0.5).get_copies()
