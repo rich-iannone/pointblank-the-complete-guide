@@ -345,8 +345,12 @@ jobs:
 
 With `--fail-on error`, the step fails (and so does the job) when any check reaches the error level.
 The `if: always()` line makes sure the report is uploaded even when the job fails, which is when you
-most need it. To run on a schedule instead, a cron entry can run the same kind of command at a set
-time and write a report with the date in its file name, so you build up a history of runs.
+most need it. A job that checks a migration can run `pb compare` in the same way, and since it exits
+with 1 whenever the tables differ, it needs no extra option to fail the step.
+
+To run on a schedule instead, a cron entry can run the same kind of command at a set time. Adding
+`--write-results` keeps the results of every run in one directory, and a second entry, or the last
+line of the same job, can run `pb report` over that directory to build a report of the history.
 
 ## Summary
 
