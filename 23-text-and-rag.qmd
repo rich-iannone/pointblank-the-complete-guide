@@ -96,6 +96,11 @@ we let the checks of the next sections find them.
 
 ## Checking the form of text
 
+The simplest checks of text compute a statistic of each row's text, such as its number of words, and
+compare it with bounds. They need no model, they run quickly, and they find a good share of the text
+that a model shouldn't see. This section covers 2 methods of this kind: `col_vals_text_quality()`,
+which applies a standard set of rules for the quality of text, and `col_vals_token_len()`, which
+checks the length of text in the tokens that a language model reads.
 
 ### Statistics of quality
 
