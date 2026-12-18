@@ -184,6 +184,13 @@ Validate.col_vals_token_len(
 )
 ```
 
+The tokenizer can be given in several ways. The name of a tokenizer on the Hugging Face Hub (such as
+`"bert-base-uncased"`) uses the `transformers` package, a name that starts with `"tiktoken:"` (such
+as `"tiktoken:o200k_base"`) uses an encoding of OpenAI's `tiktoken` package, and `"whitespace"`
+counts the words between spaces. A tokenizer object or a function that splits a text into tokens
+works too. A real tokenizer would need a download, so here a function stands in for one. It splits
+the text into words and marks of punctuation, as most tokenizers do before they split long words
+into pieces.
 
 ```{python}
 import re
