@@ -1152,6 +1152,12 @@ steps:
 pb.yaml_interrogate(plan, set_tbl=articles).n_failed()
 ```
 
+The 3 entries become 9 steps: 1 for the language, 3 for the kinds of personal information, and 5 for
+the corpus, with the same failures as before. The corpus checks here leave out the check of age, so
+there are 5 of them rather than 6. In YAML, the default reference time of a check of age is the time
+of the run, since the plan is read again each time it runs. A scorer that is a Python object, such
+as our stand-in, can't be written in plain YAML. A plan that needs one can make it in a `python:`
+block, which runs only when `allow_python=True` is given to `yaml_interrogate()`.
 
 ## Text checks on large tables
 
