@@ -444,6 +444,9 @@ validation.get_data_extracts(i=1, frame=True).select("conv_id", "pb_reason_")
 
 ### Personal information in messages
 
+The users in these conversations typed whatever they liked, so the conversations need the check of
+personal information too. That check works on text, and the messages are lists, so a `pre=` function
+first makes a column of text from them, joining the contents of the messages of each conversation.
 
 ```{python}
 def contents(tbl):
