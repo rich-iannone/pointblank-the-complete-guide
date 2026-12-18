@@ -859,6 +859,13 @@ scores of every row, which `get_row_flags()` has in a column named for the step.
 validation.get_row_flags().select("query", "pb_score_1_")
 ```
 
+The next lowest score, 0.21, belongs to the question about letting a colleague edit a note, which
+the article on sharing does answer, so the threshold has to sit between the 2. The scores of a real
+embedding model are on another scale, and the threshold has to be found again for it, by looking at
+the scores of rows whose answers are known.
+
+With the model that the scorer is meant for, the scorer is made as follows. The code needs the
+`sentence-transformers` package and downloads its model, so it isn't run here.
 
 ```{python}
 #| eval: false
