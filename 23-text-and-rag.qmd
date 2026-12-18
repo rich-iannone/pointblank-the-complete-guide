@@ -713,6 +713,13 @@ splits = pb.check_splits(
 splits
 ```
 
+The check reports 4 issues. Two of the 6 test tickets, a third of the split, are in the training
+split once case and punctuation are set aside. Without `near=True`, the check compares exact values
+and finds no overlap, and the model would be scored in part on tickets it was trained on. The test
+split also has no tickets about exporting, a label of the training split, so the model's handling of
+those tickets is never tested, and it has a ticket about sharing, a label that the model never
+learns. With labels both missing and new, the shares of the labels differ greatly, with a PSI of
+3.27. The `get_overlap()` method lists the pairs of rows that overlap.
 
 ```{python}
 splits.get_overlap("train", "test")
