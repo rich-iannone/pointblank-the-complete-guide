@@ -397,6 +397,9 @@ conversations = pl.DataFrame(
 )
 ```
 
+Polars stores the messages as a list of structs, each with the fields `role` and `content`. Data of
+this kind is often converted from other formats, such as the logs of a support tool, and the
+conversion leaves mistakes that a training run can fail on or, worse, learn from.
 
 ### The structure of a conversation
 
