@@ -283,6 +283,16 @@ a row for each table instead, with the number of runs and a small chart of the h
 them. Its `--fail-on` option works as it does for `pb run`, so it exits with status 1, because the
 latest run of `revenue_checks` reached the warning level.
 
+The `--mode` option chooses the layout. The default `summary` mode is the one described above. The
+`wide` mode is a table of steps by runs, giving the fraction of passing test units for each step in
+each run (0.96 for the session duration step in both runs here) along with a trend. Adding
+`--values measure` shows instead the value that a step measured, such as the row count of a
+`row_count_match` step, and gives the wide report even without `--mode`. The `long` mode follows the
+summary with a short report for each run that lists its failing steps. The `--max-runs` option sets
+how many of the latest runs the wide report and the trends include, and `-o` saves the HTML version
+of the report to a file. The results files are the same ones that `MultiValidate.from_files()`
+reads, and @sec-quality-over-time explains how to track quality across runs with them, including
+plans that compare a run with its history.
 
 ## Comparing tables with `pb compare`
 
