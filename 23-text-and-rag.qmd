@@ -394,6 +394,13 @@ validation = (
 validation
 ```
 
+The step fails 2 rows, the article on syncing (`sync`) and its copy (`sync-copy`), which adds the
+line "Was this article helpful?" at the end. The copy shares 46 of its 50 n-grams with the original,
+a Jaccard similarity of 0.92, which is above the threshold of 0.85. The note of the step says how
+many groups it found, and the extract of failing rows numbers each group in a column called
+`pb_cluster_`. With `method="exact"`, the step would find nothing here, since the copy has words
+that the original lacks.
+
 
 ```{python}
 validation.get_row_flags().filter(pl.col("pb_n_failed_") > 0).select("doc_id", "pb_n_failed_")
