@@ -1181,3 +1181,12 @@ source with a high share of failures stands out.
 
 ## Summary
 
+Text can be a valid string and still be the wrong text for a model. This chapter checked the form of
+text with statistics of each row: `col_vals_text_quality()` applies the Gopher rules of quality,
+with a step for each rule, and `col_vals_token_len()` checks the length of text in the tokens of a
+given tokenizer. The `col_vals_in_language()` method checks the language of text, with an expected
+language for every row or one from a column. The `col_vals_no_pii()` method finds email addresses,
+phone numbers, and other personal information with regular expressions, which run on any backend,
+and `rows_near_distinct()` finds near duplicates by the Jaccard similarity of their n-grams, found
+with MinHash. Each of these keeps its scores, problems, or groups in a column of the extracts.
+
