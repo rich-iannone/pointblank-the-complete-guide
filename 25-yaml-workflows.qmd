@@ -349,6 +349,14 @@ except Exception as e:
 pb.yaml_interrogate(with_code, allow_python=True)
 ```
 
+With permission, both steps run. The first checks `d` in the 6 high-priority rows and finds the same
+failure as the `pb.where()` step earlier. The second finds 1 row of 13 where `e` is false and `d` is
+3000 or more. The code has `pb`, `pl` (Polars), `pd` (Pandas), `Path`, `datetime`, `Decimal`, and
+`ZoneInfo` available to it. For functions of your own, such as an action that posts a message to a
+chat channel, the `namespaces=` argument makes modules available, either as a list of module names
+or as a mapping from an alias to a module name. Like the code itself, `namespaces=` only has an
+effect with `allow_python=True`.
+
 
 ```{python}
 dated = """
