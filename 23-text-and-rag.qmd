@@ -353,6 +353,15 @@ line added, or a post quoted with its punctuation changed. Duplicates of this ki
 same text twice, which makes it more likely to repeat that text, and they fill the results of a
 search with copies. The `rows_near_distinct()` method finds them.
 
+It compares texts by their n-grams, the overlapping runs of `ngram=` words (5 by default), after
+putting the text in lower case and removing its punctuation. The share of n-grams that 2 texts have
+in common, called their Jaccard similarity, is close to 1 for texts that are nearly the same and
+close to 0 for texts that only share a phrase or 2. Comparing every pair of texts would take far too
+long on a large corpus, so the method uses MinHash, the technique used to remove duplicates from the
+training data of language models. MinHash sums up each text in a short signature of `num_perm=` hash
+values, from which the similarity of 2 texts can be estimated, and it finds the pairs with alike
+signatures without comparing every pair. Each pair it finds is then confirmed with its exact
+similarity.
 
 ```{.python filename="Method signature"}
 Validate.rows_near_distinct(
