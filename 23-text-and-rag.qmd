@@ -486,6 +486,9 @@ conversion leaves mistakes that a training run can fail on or, worse, learn from
 
 ### The structure of a conversation
 
+The `col_vals_chat_format()` method checks the structure of each conversation. It works on a column
+of lists, as here, or on a column of JSON text, the form in which such data is often stored in files
+of JSON lines.
 
 ```{.python filename="Method signature"}
 Validate.col_vals_chat_format(
