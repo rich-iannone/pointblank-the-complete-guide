@@ -104,6 +104,14 @@ checks the length of text in the tokens that a language model reads.
 
 ### Statistics of quality
 
+The rules of `col_vals_text_quality()` come from work on the training data of language models. To
+build the training data of its Gopher model, DeepMind filtered web pages with a few simple rules,
+described in its 2021 paper on the model, and many later corpora have used the same rules. A page
+needs a reasonable number of words, of a reasonable length, and few hash symbols and ellipses. It
+can't have too many lines that start with a bullet or end with an ellipsis, most of its words need
+a letter in them, it needs a few of the most common English words, and it can't repeat too many of
+its lines. Each rule catches a kind of page that isn't prose: a navigation menu has few words and
+repeats its lines, a page of hashtags is mostly symbols, and a page of links is mostly bullets.
 
 ```{.python filename="Method signature"}
 Validate.col_vals_text_quality(
