@@ -284,6 +284,11 @@ reliable.
 
 ## Finding personal information
 
+Text written by people carries information about them. A support ticket holds the customer's email
+address and phone number, and a chat log holds whatever a user typed. In training data, such details
+can be learned by a model and repeated to other users. In the corpus of an assistant, they can be
+retrieved and shown to someone who should never see them. The `col_vals_no_pii()` method checks text
+for personal information (PII, for personally identifiable information) of common kinds.
 
 ```{.python filename="Method signature"}
 Validate.col_vals_no_pii(
