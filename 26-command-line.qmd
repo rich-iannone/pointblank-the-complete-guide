@@ -410,9 +410,16 @@ built-in dataset names, and each has its own `--help`. The exploration commands 
 `missing`, and `info` look at a source without any rules.
 
 For checking data, `pb validate` runs up to nine kinds of checks given with `--check`, `--column`,
-`--value`, and `--set`, while `pb run` runs a full YAML plan or Python script, with `--data` to point
-it at a different source. Both exit with status 0 by default even when checks fail, so use
-`pb validate --exit-code` or `pb run --fail-on <level>` when a pipeline needs to stop on bad data.
-The `pb pl` command runs quick Polars expressions, and the commands work well in CI systems and
-scheduled jobs. The next chapter, @sec-mcp-server, makes Pointblank's features available to AI
-assistants through a server.
+`--value`, and `--set`, while `pb run` runs a full YAML plan or Python script, with `--data` to
+point it at a different source. A plan with Python code in it runs only with `--allow-python`, and a
+plan composed with Hydra takes overrides after its file name, which `pb compose` shows the effect
+of. Both commands exit with status 0 by default even when checks fail, so use
+`pb validate --exit-code` or `pb run --fail-on <level>` when a pipeline needs to stop on bad data,
+and `--fail-on any` when steps that couldn't be evaluated should stop it too.
+
+Three commands work beyond a single plan. The `--write-results` option keeps the results of each
+run, and `pb report` summarizes a directory of them by run or by table. The `pb compare` command
+compares two tables and exits with 1 when they differ, and `pb standard` lists, finds the tables
+for, and applies the standards of a registry. The `pb pl` command runs quick Polars expressions, and
+all of these commands work well in CI systems and scheduled jobs. The next chapter, @sec-mcp-server,
+makes Pointblank's features available to AI assistants through a server.
