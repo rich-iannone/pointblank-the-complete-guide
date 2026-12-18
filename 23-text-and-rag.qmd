@@ -141,6 +141,14 @@ validation = (
 validation
 ```
 
+The method adds 8 steps, one for each rule, each with a brief that states its rule. The steps are
+listed as `col_vals_scored()`, the method for scores that we meet later in the chapter, since each
+one gives every row a score (the statistic of its text) and checks the score against the bound. Four
+of the steps find something. The navigation menu (`menu`) fails the count of words, with 13, and the
+share of repeated lines, since 4 of its 9 lines repeat an earlier one. The promotional page
+(`promo`) fails the count of words too, with 23, and the share of symbols, with 14 hash symbols and
+ellipses for its 23 words, a ratio of 0.61 against a limit of 0.1.
+
 
 ```{python}
 validation.get_data_extracts(i=7, frame=True).select("doc_id", "lang", "pb_score_")
