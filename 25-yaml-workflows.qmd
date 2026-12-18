@@ -190,8 +190,8 @@ print("default test units:", default_run.n(i=1, scalar=True))
 print("override test units:", override_run.n(i=1, scalar=True))
 ```
 
-The number of test units goes from 13 to 5, so the check ran on the table passed through
-`set_tbl=`, not on the default.
+The number of test units goes from 13 to 5, so the check ran on the table passed through `set_tbl=`,
+not on the default.
 
 ::: {.callout-warning}
 ## `tbl` is required even when you override it
