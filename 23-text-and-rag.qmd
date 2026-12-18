@@ -808,6 +808,12 @@ Validate.col_vals_scored(
 )
 ```
 
+The scorer makes the scores. It is a function that takes a batch of rows, each a dictionary of the
+values of `columns=`, and returns a score for each, which is a number or `None` for a row it can't
+score. The rows are scored in batches (of 256 by default), rows with the same values are scored only
+once, and a row with a missing value isn't scored and passes or fails by `na_pass=`. The
+`pb.scorers` module has scorers for common kinds of models, and a function of your own works as
+well.
 
 ### Scorers for common models
 
