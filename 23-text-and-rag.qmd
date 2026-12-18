@@ -223,6 +223,10 @@ the one to check with.
 
 ## Checking the language
 
+A corpus meant for one language often holds text in others: a page that was never translated, a
+comment from a user abroad, or an article filed with the wrong language. The
+`col_vals_in_language()` method finds them with a model that identifies languages, which gives the
+probability that a text is in each of the languages it knows.
 
 ```{.python filename="Method signature"}
 Validate.col_vals_in_language(
