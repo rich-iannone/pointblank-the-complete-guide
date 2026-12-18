@@ -988,6 +988,8 @@ in full).
 
 ### The corpus
 
+The corpus of a RAG system is the collection of chunks of text that it retrieves from. The
+`rag.corpus_checks()` function makes the checks that a corpus commonly needs.
 
 ```{.python filename="Function signature"}
 rag.corpus_checks(
