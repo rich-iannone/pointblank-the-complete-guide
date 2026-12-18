@@ -730,6 +730,12 @@ Row 1 of the test split is row 1 of the training split with an exclamation mark 
 
 ### Synthetic text
 
+A team that lacks tickets may ask a language model to write more of them, with the real tickets as
+the seed. Text made this way tends to fail in 2 ways, which `check_synthetic()` checks for the
+columns named in `text=`. It is less varied than real text, since a model returns to the same
+phrasing, and it can copy the examples it was given. The variety of the text is measured by
+distinct-1 and distinct-2: the number of distinct words divided by the number of words, and the same
+for pairs of words. The synthetic text's measures should be at least 90 percent of the seed's.
 
 ```{python}
 problems = ["syncing", "billing", "signing in", "exporting"]
