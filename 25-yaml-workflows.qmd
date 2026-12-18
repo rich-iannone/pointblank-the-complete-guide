@@ -540,6 +540,10 @@ steps:
     value: ${vars.max_session}
 ```
 
+The `${vars.ids}` and `${vars.max_session}` entries are interpolations, placeholders that Hydra
+fills in when it composes a plan. They let a collection leave some of its values to the plans that
+use it. Here is a nightly plan that selects both collections, gives their values in a `vars` block,
+and adds a step of its own.
 
 ```{.yaml filename="conf/nightly.yaml"}
 defaults:
