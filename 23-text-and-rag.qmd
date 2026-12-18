@@ -305,11 +305,11 @@ Validate.col_vals_no_pii(
 )
 ```
 
-The default backend is the `langid` package, a small model of 97 languages that runs on the CPU.
-With `backend="fasttext"` and the path of a fastText model as `model=`, the method uses a model of
-fastText instead, and a function that gives the probabilities of a text by language works as well. A
-row passes if the probability of its expected languages is at least `min_confidence=`, which is 0.5
-by default. We start by expecting English everywhere.
+The `entities=` argument names the kinds of information to look for. The defaults are email
+addresses, phone numbers, and credit card numbers, and the method also knows IP addresses
+(`"ip_address"`), US social security numbers (`"us_ssn"`), and international bank account numbers
+(`"iban"`). Each kind becomes a step of `col_vals_regex()` with `inverse=True`, which fails a row
+whose text matches the pattern of the kind.
 
 ```{python}
 (
