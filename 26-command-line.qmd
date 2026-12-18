@@ -298,6 +298,9 @@ pb compare orders_old.csv orders_new.csv --key order_id \
 ```
 
 
+## Applying standards with `pb standard`
+
+
 ```bash
 pb standard tables standards/ --source landing/
 pb standard apply standards/ --source landing/ --fail-on error
