@@ -87,6 +87,12 @@ articles = pl.DataFrame(
 )
 ```
 
+Each article has an id, the language it should be written in (`lang`), the group of users who can
+read it (`acl`, for access control list, which the assistant uses to decide whom it may show the
+article to), the date it was last updated, and its text. Most of the articles are short pieces of
+help in English, and one is in French, for the app's French users. Several of the others have the
+kinds of problems that collecting text from a website tends to produce. Rather than list them here,
+we let the checks of the next sections find them.
 
 ## Checking the form of text
 
