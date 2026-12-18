@@ -130,6 +130,11 @@ Validate.col_vals_text_quality(
 )
 ```
 
+The defaults are the bounds of the Gopher rules. Each bound becomes a step of its own, so the report
+shows which rule a row broke, and a bound set to `None` leaves its rule out. The stop words are the
+8 English words of the Gopher rules (*the*, *be*, *to*, *of*, *and*, *that*, *have*, and *with*),
+and `stop_words=` replaces them with a list for another language. The minimum of 50 words suits web
+pages, and our articles are shorter, so we lower it to 25.
 
 ```{python}
 validation = (
