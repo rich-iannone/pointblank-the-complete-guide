@@ -653,6 +653,11 @@ are built, what they reveal about the people in them, and whether they give away
 
 ## Splits and synthetic text
 
+@sec-training-data introduced 2 functions for the data around a model: `check_splits()`, which
+checks that the splits of a dataset don't overlap and are alike, and `check_synthetic()`, which
+checks synthetic data against the real data it was made from. Both have options for text, which this
+section shows on a small set of support tickets labeled by topic, of the kind that a model is
+trained to route to the right team.
 
 ```{python}
 train_tickets = pl.DataFrame(
