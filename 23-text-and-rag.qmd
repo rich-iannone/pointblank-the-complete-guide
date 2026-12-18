@@ -1011,6 +1011,13 @@ rag.corpus_checks(
 )
 ```
 
+The `text` argument names the column of text, and each of the others adds a check when it is given.
+The `chunk_id=` argument names the id of each chunk, which must be unique, and `metadata=` names the
+columns that every chunk needs a value of, such as the source to cite or the access list that
+retrieval filters on. The `min_tokens=` and `max_tokens=` arguments bound the length of each chunk
+in the tokens of `tokenizer=`, and `near_duplicates=` checks for near duplicates (a number sets the
+threshold). With `updated_at=` and `max_age=`, the function checks that no chunk is older than the
+given age, measured from `reference_time=`, which is the time the steps are made by default.
 
 ```{python}
 corpus_steps = pb.rag.corpus_checks(
