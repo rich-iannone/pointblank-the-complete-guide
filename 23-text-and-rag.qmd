@@ -26,6 +26,14 @@ check of the meaning of text is written, and the `rag` module puts these pieces 
 corpus and the evaluation set of a system that answers questions from documents. A last section
 covers what these checks cost on large tables.
 
+::: {.callout-important}
+## Some of these checks use models
+The checks of language need the `langid` package, installed with `pip install langid`. The checks
+that score rows can use large models, such as a classifier from Hugging Face or a reranker from
+Cohere, which a book render can't download or call. Those examples are marked `#| eval: false` and
+are shown for their form. Where a scorer does run, a small model built with scikit-learn stands in
+for the large one, so every result in this chapter comes from a real run.
+:::
 
 ## A small help center
 
