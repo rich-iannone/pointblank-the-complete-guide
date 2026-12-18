@@ -56,9 +56,10 @@ steps:
 - rows_distinct
 ```
 
-The method names and argument names are the same as in Python, so there is nothing new to learn.
-The line `tbl: small_table` refers to a built-in dataset by name, so the plan can load its own data.
-As we will see, you can also supply the data when you run the plan.
+The method names and argument names are the same as in Python, so there is nothing new to learn. The
+line `tbl: small_table` refers to a built-in dataset by name, so the plan can load its own data. As
+we will see, you can also supply the data when you run the plan.
+
 
 ## From Python to YAML and back
 
