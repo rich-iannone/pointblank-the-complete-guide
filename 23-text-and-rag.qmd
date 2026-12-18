@@ -817,6 +817,14 @@ well.
 
 ### Scorers for common models
 
+The scorers of `pb.scorers` adapt models from common packages. The `embedding_similarity()` scorer
+embeds each text and scores it by the cosine similarity of its embedding to the nearest of a set of
+reference texts, which checks that text is on a topic. We use it to ask which questions of the
+evaluation set the help center can answer, with the articles as the references. The embedder would
+normally be a model of the `sentence-transformers` package, given by name, and here a TF-IDF
+vectorizer of the character n-grams of each text stands in for it. It turns each text into a vector,
+as an embedding model does, though it measures the pieces of words that texts share rather than
+their meaning.
 
 ```{python}
 from sklearn.feature_extraction.text import TfidfVectorizer
