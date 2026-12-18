@@ -674,6 +674,11 @@ validation = (
 validation
 ```
 
+One question fails, "How do I restore a deleted note?", with a score of 0.11. The note of the step
+names the scorer, says how many rows it scored, and gives the range of the scores, from 0.11 to
+0.64. The only article about deleted notes is the one in German, so no English article answers the
+question, and the assistant has nothing to answer it from. To choose the threshold, we looked at the
+scores of every row, which `get_row_flags()` has in a column named for the step.
 
 ```{python}
 validation.get_row_flags().select("query", "pb_score_1_")
