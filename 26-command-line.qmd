@@ -208,6 +208,11 @@ exactly what a set of overrides produces. An override such as `thresholds.warnin
 value in the same way. @sec-yaml-workflows covers composed plans and how to write config groups of
 your own.
 
+To start a new plan, `pb make-template my_validation.yaml` writes a YAML file with comments, a few
+example steps, and many more commented-out examples to copy from. The example steps refer to
+placeholder columns such as `column1` and `important_column`, so edit the template before you run
+it. Run unedited on its default `small_table`, the template gives a report in which the 2
+`col_exists` steps fail and the `important_column` step couldn't be evaluated.
 
 ## Exit codes for automation
 
