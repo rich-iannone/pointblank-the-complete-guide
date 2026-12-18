@@ -333,6 +333,10 @@ validation
 validation.get_row_flags().filter(pl.col("pb_n_failed_") > 0).select("doc_id", "pb_n_failed_")
 ```
 
+Only the copy is flagged, so dropping the flagged rows keeps 1 article on syncing. The threshold
+sets how alike 2 texts must be to count as copies. A lower one finds texts that share less, at the
+risk of grouping texts that only share a template, such as 2 articles that start with the same
+paragraph of legal text.
 
 ## Conversations for fine-tuning
 
