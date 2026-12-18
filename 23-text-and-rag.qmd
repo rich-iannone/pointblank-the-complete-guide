@@ -1121,6 +1121,9 @@ reranker = pb.scorers.reranker(
 )
 ```
 
+The scores of rerankers are on different scales. Cohere's are between 0 and 1, while a cross-encoder
+may give scores without bounds. The threshold has to be chosen for the model, by looking at the
+scores (which `keep_scores=True` keeps) or with `sweep_score()`.
 
 ### RAG checks in YAML
 
