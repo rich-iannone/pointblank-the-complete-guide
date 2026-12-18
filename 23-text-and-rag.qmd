@@ -566,6 +566,9 @@ def contents(tbl):
 )
 ```
 
+The steps check the `text` column that the function makes. Conversation 7 fails the check of phone
+numbers, since the user gave a number to call. A model fine-tuned on this conversation could learn
+to produce the number, so the conversation should be removed, or its number masked, before training.
 
 ### Contamination with test questions
 
