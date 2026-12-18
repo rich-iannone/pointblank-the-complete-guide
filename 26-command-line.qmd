@@ -159,6 +159,12 @@ be evaluated.
 pb run revenue_checks.yaml
 ```
 
+The report has no pass or fail counts for any step. Below it, a line for each step gives the reason,
+such as "The target column provided (player_id) does not match any columns in the table" for step 1,
+and a box at the end says that the validation is incomplete because 4 steps couldn't be evaluated. A
+step that was not evaluated neither passes nor fails, which matters for the exit codes in the next
+section.
+
 
 ```yaml
 defaults:
