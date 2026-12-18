@@ -529,6 +529,8 @@ validation = (
 validation
 ```
 
+Four of the 7 conversations fail, and the note of the step counts them by problem. Each failing row
+has its problem in a column called `pb_reason_`.
 
 ```{python}
 validation.get_data_extracts(i=1, frame=True).select("conv_id", "pb_reason_")
