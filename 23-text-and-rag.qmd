@@ -276,6 +276,11 @@ validation = (
 validation.get_data_extracts(i=1, frame=True).select("doc_id", "lang", "pb_score_")
 ```
 
+Only the German article fails now. It is labeled as English, and its score, the probability that it
+is in English, is close to 0. For texts of a few sentences, a model of this kind is nearly always
+certain one way or the other, which is why the probability is so small. Short texts, such as a title
+or a comment of a few words, give the model much less to go on, and its results for them are less
+reliable.
 
 ## Finding personal information
 
