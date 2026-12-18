@@ -177,6 +177,8 @@ later section finds that directly. For a corpus in several languages, the rules 
 each language on its own, with a `pre=` function that keeps the rows of one language and
 `stop_words=` giving the common words of that language.
 
+Rules like these are crude, and their bounds are a matter of judgment. They are also cheap to run
+and easy to explain, which makes them a good first filter before the checks that use models.
 
 ### Length in tokens
 
