@@ -660,8 +660,9 @@ in @sec-command-line.
 
 A YAML plan holds the same rules as a Python plan, in a format that people who do not write Python
 can read and edit, that is easy to review in version control, and that keeps the rules separate from
-the code that runs them. The format has top-level `tbl`, `tbl_name`, `label`, and `thresholds` keys
-and a `steps` list, where each step is a method name with its arguments indented underneath.
+the code that runs them. The format has top-level keys such as `tbl`, `tbl_name`, `label`, and
+`thresholds`, along with the other settings of `Validate`, and a `steps` list, where each step is a
+method name with its arguments indented underneath.
 
 To get the syntax right, build a plan in Python and call `to_yaml()`, which writes helpers such as
 `pb.col()` and `pb.where()` exactly and warns about the functions it can't write. The
