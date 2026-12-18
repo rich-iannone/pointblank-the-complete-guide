@@ -560,11 +560,16 @@ steps:
     set: [iap, ad]
 ```
 
+Composing it shows how the parts come together.
 
 ```{python}
 print(yaml.safe_dump(pb.hydra_compose("conf/nightly.yaml"), sort_keys=False))
 ```
 
+The steps of the collections come first, in the order they were selected, followed by the plan's own
+`col_vals_in_set()` step. The interpolations have been filled in from `vars`, and the `vars` block
+itself is gone, since it was only there to fill them. Overrides work on collections and their values
+as well, so one file can serve several purposes.
 
 ```{python}
 nightly = pb.hydra_interrogate("conf/nightly.yaml")
