@@ -323,6 +323,13 @@ pb.yaml_interrogate(coded_ages, set_tbl=survey).n_failed()
 
 ## Python code in a plan
 
+Most plans need nothing more than method names, literal values, and helpers. Some checks, though,
+need logic that only Python can express, such as the expression of a `col_vals_expr()` step or a
+`pre=` function that reshapes the table. A YAML plan can hold this code too. A `python:` block can
+stand in for the data source, the value of an argument, or an action, and the `expr`, `pre`, and
+`active` arguments read a plain string as code, so they don't need the block. Here is a plan with a
+`pre` function and a Polars expression, both written as plain strings. The expression requires that
+a row with a false `e` has a `d` under 3000.
 
 ```{python}
 with_code = """
