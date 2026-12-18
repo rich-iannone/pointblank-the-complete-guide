@@ -154,6 +154,8 @@ share of repeated lines, since 4 of its 9 lines repeat an earlier one. The promo
 (`promo`) fails the count of words too, with 23, and the share of symbols, with 14 hash symbols and
 ellipses for its 23 words, a ratio of 0.61 against a limit of 0.1.
 
+The step of stop words fails 4 rows. The scores are kept with the results of each step, in a column
+called `pb_score_`, so the extract of failing rows shows how far each row was from the bound.
 
 ```{python}
 validation.get_data_extracts(i=7, frame=True).select("doc_id", "lang", "pb_score_")
