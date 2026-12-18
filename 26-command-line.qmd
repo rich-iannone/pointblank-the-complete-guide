@@ -276,6 +276,13 @@ pb report results
 pb report results --by tbl_name --fail-on warning
 ```
 
+With 2 runs of the revenue plan in the directory, the first command prints a row for each run,
+giving the table name, the number of steps, how many passed and failed, a health score of 99.08
+percent, and the level reached, which is a warning for both. With `--by tbl_name`, the second prints
+a row for each table instead, with the number of runs and a small chart of the health scores across
+them. Its `--fail-on` option works as it does for `pb run`, so it exits with status 1, because the
+latest run of `revenue_checks` reached the warning level.
+
 
 ```bash
 pb compare orders_old.csv orders_new.csv --key order_id
