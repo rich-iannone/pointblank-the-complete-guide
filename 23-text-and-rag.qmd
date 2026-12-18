@@ -908,6 +908,10 @@ filter web text. The `langid()` and `token_count()` scorers are the ones behind
 
 ### The score cache
 
+Scoring with a large model is slow, and a validation is often run again on the same data, after a
+step is changed or as part of an ablation. The scores are kept in a cache, by the name and the
+version of the scorer and the values of the row, so a second run doesn't call the model again. Here
+is the same validation once more, with its note printed.
 
 ```{python}
 import textwrap
@@ -921,6 +925,14 @@ validation = (
 print(textwrap.fill(validation.get_note(i=1, key="scores", format="text"), width=90))
 ```
 
+Every score came from the cache. By default, the cache lasts as long as the Python session, and
+`pb.scorers.clear_cache()` empties it. With a directory as `cache=`, the scores are kept in an
+SQLite file there, between sessions and across projects. A cache on disk needs a scorer with a
+stable name, which the scorers of `pb.scorers` have when their model is given by name, and which a
+function defined at the top level of a module has. Since the name and the version of the scorer are
+part of the key of the cache, give a scorer a new `version=` when its model changes, so that the
+scores of the old model aren't used. Our stand-in shows why: its name comes from the name of the
+`embed()` function, which stays the same if the vectorizer is fitted on other texts.
 
 ### Writing a scorer
 
