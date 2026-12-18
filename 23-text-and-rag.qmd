@@ -1161,6 +1161,23 @@ block, which runs only when `allow_python=True` is given to `yaml_interrogate()`
 
 ## Text checks on large tables
 
+The checks of this chapter differ in where they run, which matters for a corpus of millions of
+documents in a database. The checks of personal information are regular expressions, so they run in
+the database. All the others run in Python: the scored steps (text quality, token length, language,
+and the scores of models), and the checks of conversations, near duplicates, and contamination. For
+a database table, through Ibis, or a PySpark DataFrame, these steps collect the distinct values of
+their columns, score or compare them in Python, and join the results back to the table on its own
+backend. A column of conversations in a database needs to hold JSON text. The cost grows with the
+number of distinct texts rather than the number of rows, and a scored step with a large model costs
+the most.
+
+Two arguments keep the cost down. A `pre=` function can check a sample of the rows, such as
+`pre=lambda df: df.sample(n=10_000, seed=1)` for a Polars table, which is often enough to estimate
+the share of bad text, though not to find every bad row. A cache on disk means that each text is
+scored once, however often the validation runs, and since the scores are written after each batch, a
+run that is interrupted picks up where it left off. A third argument makes the results more useful:
+`segments=` gives a result for each source of the corpus, as in @sec-segmented-validation, so a
+source with a high share of failures stands out.
 
 ## Summary
 
