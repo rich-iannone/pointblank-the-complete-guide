@@ -699,6 +699,11 @@ The training split has 12 tickets, 3 for each of 4 topics, and the test split ha
 
 ### Leaks between splits
 
+Copies of text between splits are seldom exact. The same ticket is filed twice, once with an
+exclamation mark, or a user writes it again in capitals. With `near=True`, `check_splits()` also
+finds the rows of a split whose text is nearly the same as a row of the training split, by the
+MinHash method of `rows_near_distinct()`, with its `threshold=`, `ngram=`, and `num_perm=`
+arguments. With `label=`, it also compares the labels of the splits.
 
 ```{python}
 splits = pb.check_splits(
