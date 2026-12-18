@@ -695,6 +695,7 @@ test_tickets = pl.DataFrame(
 )
 ```
 
+The training split has 12 tickets, 3 for each of 4 topics, and the test split has 6.
 
 ### Leaks between splits
 
