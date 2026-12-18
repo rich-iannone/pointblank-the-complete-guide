@@ -214,6 +214,12 @@ def tokenize(text):
 )
 ```
 
+Two articles fail. The menu has 13 tokens, too few to be worth retrieving, and the pasted support
+ticket has 65, more than the 60 that a chunk may hold. The ticket has only 46 words, and its
+punctuation and the parts of its phone number and email address make up the rest of its tokens.
+With `tokenizer="whitespace"`, which counts its 46 words, it would pass. Counts in different
+tokenizers can differ by this much or more, so the tokenizer of the model that will read the text is
+the one to check with.
 
 ## Checking the language
 
