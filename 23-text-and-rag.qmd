@@ -417,6 +417,12 @@ paragraph of legal text.
 
 ## Conversations for fine-tuning
 
+Fine-tuning adapts a language model to a task by training it further on examples of the task. For a
+chat model, each example is a conversation: a list of messages, each with a role (`system` for
+instructions, `user` for the person, and `assistant` for the model) and some content. The team wants
+to fine-tune a model on past conversations between its support staff and users, which are kept in a
+column of lists of messages. This section checks them in 3 ways: their structure, the personal
+information in them, and whether they contain the questions that the model will be tested on.
 
 ```{python}
 conversations = pl.DataFrame(
