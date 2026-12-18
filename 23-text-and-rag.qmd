@@ -29,6 +29,11 @@ covers what these checks cost on large tables.
 
 ## A small help center
 
+Suppose a team is building an assistant that answers questions from the users of a notes app. The
+assistant finds the articles of the app's help center that bear on a question and writes its answer
+from them, and the team also wants to fine-tune a model on past conversations with users. Before any
+of that, the articles need checking. Here are 10 of them, few enough that we can read every row and
+see what each check finds.
 
 ```{python}
 import datetime
