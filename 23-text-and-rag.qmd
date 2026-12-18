@@ -965,6 +965,16 @@ validation = (
 validation
 ```
 
+The question "How do I change my plan?" fails with a score of 0. Its passage, about how to stop
+sharing a note, comes from the wrong article. Every other passage scores more than 0.35, and the
+note names the scorer by the name and version we gave it.
+
+With `keep_scores=True`, the default, the scores are kept in the extracts of failing rows, in the
+step report, and in the results of `get_row_flags()`. They are also what @sec-data-ablation needs to
+choose a threshold by experiment. Its `Ablation.sweep_score()` method removes the lowest-scoring
+rows at a series of cutoffs, given as shares of the rows or as values of the score, and measures
+what each cutoff does to a model trained on the data. For a check of training text by a classifier
+of quality, that answers the question of how strict the filter should be.
 
 ## Checking a RAG system
 
