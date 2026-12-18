@@ -324,6 +324,10 @@ pb compare orders_old.csv orders_new.csv --key order_id \
   --tolerance amount=0.05 --normalize country=strip
 ```
 
+With an absolute tolerance of 0.05 on `amount` and the spaces stripped from `country`, the 2 changed
+rows now match, which leaves the missing order and the extra order as the 2 failing rows. The tables
+still differ, so the command still exits with status 1.
+
 
 ## Applying standards with `pb standard`
 
