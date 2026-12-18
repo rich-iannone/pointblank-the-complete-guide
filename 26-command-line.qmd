@@ -348,6 +348,14 @@ pb standard tables standards/ --source landing/
 pb standard apply standards/ --source landing/ --fail-on error
 ```
 
+A source here is a set of tables rather than one. It can be a directory of CSV and Parquet files, a
+glob pattern, a database connection string without a table name, or several `--source` options, each
+naming one file. The `apply` subcommand prints a summary for each standard with a row for each of
+its tables, and `--fail-on error` makes it exit with status 1 when any table reaches the error
+level. It also accepts `--output-html` and `--write-results`, so a scheduled job can keep the
+history of its standards for `pb report`. @sec-steps-and-standards shows these commands at work on a
+small registry of standards.
+
 ## Polars expressions with `pb pl`
 
 The `pb pl` command runs a Polars expression and shows the result as a table, formatted the same way
