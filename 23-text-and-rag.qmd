@@ -572,6 +572,9 @@ to produce the number, so the conversation should be removed, or its number mask
 
 ### Contamination with test questions
 
+A model is judged by how well it does on questions it hasn't seen. The team keeps a set of questions
+for this, each with the id of the article that answers it and the passage of that article that the
+assistant should retrieve. The set returns in the last part of this chapter.
 
 ```{python}
 queries = pl.DataFrame(
