@@ -1034,6 +1034,9 @@ corpus_steps = pb.rag.corpus_checks(
 corpus_steps
 ```
 
+The 6 steps are ordinary steps, each with its own brief. The reference time is fixed here so that
+the result doesn't depend on the day the book is rendered, and the cutoff of the last step is the
+date 365 days before it. The steps are added to a validation of the articles.
 
 ```{python}
 (
@@ -1043,6 +1046,13 @@ corpus_steps
 )
 ```
 
+Four of the 6 steps find problems. The menu and the support ticket have no access list, so the
+system can't tell whom they may be shown to, which matters most for the ticket, an article that
+shouldn't be shown to anyone. The menu is too short, the article on syncing and its copy are near
+duplicates, and the German article was last updated in March 2024, well over a year before the
+reference date. A check of access lists is a check of security as much as of quality, since a chunk
+without one may be shown to everyone or to no one, depending on how the system treats a missing
+value.
 
 ### The evaluation set
 
