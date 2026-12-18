@@ -15,6 +15,17 @@ Problems like these matter more than they used to. Language models are trained o
 of text, fine-tuned on conversations, and asked to answer questions from a company's own documents,
 and text of this kind does harm in each of these uses.
 
+This chapter covers the checks that Pointblank has for text. The first ones measure the form of each
+row's text: its length in words and in tokens, its share of symbols and of repeated lines, its
+language, the personal information in it, and whether it nearly repeats another row. Next come the
+checks of data for fine-tuning a chat model, which test the structure of each conversation and
+whether the training text contains the questions that the model will be tested on. The
+`check_splits()` and `check_synthetic()` functions of @sec-training-data return with their options
+for text. The `col_vals_scored()` method then gives each row a score from a model, which is how a
+check of the meaning of text is written, and the `rag` module puts these pieces together for the
+corpus and the evaluation set of a system that answers questions from documents. A last section
+covers what these checks cost on large tables.
+
 
 ## A small help center
 
