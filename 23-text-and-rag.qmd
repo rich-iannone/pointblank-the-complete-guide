@@ -1056,6 +1056,8 @@ value.
 
 ### The evaluation set
 
+The scores of a RAG system on its evaluation set can only be trusted if the set itself is sound. The
+`rag.eval_checks()` function makes the checks of an evaluation set.
 
 ```{.python filename="Function signature"}
 rag.eval_checks(
