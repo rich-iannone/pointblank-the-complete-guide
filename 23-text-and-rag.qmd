@@ -279,6 +279,11 @@ Validate.col_vals_no_pii(
 )
 ```
 
+The `entities=` argument names the kinds of information to look for. The defaults are email
+addresses, phone numbers, and credit card numbers, and the method also knows IP addresses
+(`"ip_address"`), US social security numbers (`"us_ssn"`), and international bank account numbers
+(`"iban"`). Each kind becomes a step of `col_vals_regex()` with `inverse=True`, which fails a row
+whose text matches the pattern of the kind.
 
 ```{python}
 (
