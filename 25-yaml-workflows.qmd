@@ -522,6 +522,9 @@ print("strict warnings:", strict_run.warning())
 ```
 
 
+### Check collections
+
+
 ```{.yaml filename="conf/pointblank/checks/ids.yaml"}
 # @package checks.ids
 steps:
