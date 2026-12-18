@@ -783,6 +783,11 @@ is the better choice, since 2 different documents can share a good part of their
 
 ## Scoring rows with a model
 
+The checks so far compute their measures from the text itself. Many questions about text are about
+its meaning: whether a document is educational, whether a passage answers a question, whether a
+comment is toxic. These need a model, and the `col_vals_scored()` method uses one. It gives each row
+a score from a model and checks the score against bounds. Several of the methods of this chapter are
+built on it, which is why their steps were listed as `col_vals_scored()`.
 
 ```{.python filename="Method signature"}
 Validate.col_vals_scored(
