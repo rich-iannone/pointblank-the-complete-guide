@@ -473,6 +473,15 @@ steps:
 """)
 ```
 
+### Config groups
+
+A composed plan is an ordinary YAML plan with a `defaults` list at the top. Each entry in the list
+selects an option from a config group, a set of interchangeable YAML files. Pointblank comes with
+several groups. The `pointblank/tbl` group has an option for each built-in dataset (`small_table`,
+`game_revenue`, `nycflights`, `global_sales`, and `training_runs`). The `pointblank/thresholds`
+group has 3 presets for the warning, error, and critical levels: `lenient` (0.1, 0.25, and 0.35),
+`standard` (0.05, 0.1, and 0.15), and `strict` (0.01, 0.05, and 0.1). Here is a plan that takes its
+table and its thresholds from these groups.
 
 ```{.yaml filename="conf/revenue_checks.yaml"}
 defaults:
