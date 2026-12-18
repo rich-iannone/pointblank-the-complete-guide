@@ -1190,3 +1190,19 @@ phone numbers, and other personal information with regular expressions, which ru
 and `rows_near_distinct()` finds near duplicates by the Jaccard similarity of their n-grams, found
 with MinHash. Each of these keeps its scores, problems, or groups in a column of the extracts.
 
+For data that fine-tunes a chat model, `col_vals_chat_format()` checks the roles, order, and content
+of the messages of each conversation, a `pre=` function lets the checks of text work on the
+messages, and `rows_not_contaminated()` finds training text that contains the questions of a
+benchmark. The `check_splits()` function with `near=True` and `label=` finds near copies between
+splits and labels that a split lacks, and `check_synthetic()` with `text=` measures the variety of
+synthetic text and finds its copies of the seed.
+
+The `col_vals_scored()` method gives each row a score from a model and checks it against bounds. Its
+scorer is any function of a batch of rows, or an adapter of `pb.scorers` for an embedding model, a
+classifier, a reranker, a model of perplexity, or a model of languages, and its scores are cached by
+the name and version of the scorer. Finally, `rag.corpus_checks()` and `rag.eval_checks()` make the
+steps that the corpus and the evaluation set of a RAG system need, in Python or in YAML.
+
+This chapter ends the part of the book on data for machine learning. The next chapter,
+@sec-data-sources, turns from what the data holds to where it is kept, with the backends that
+Pointblank can validate, from DataFrames in memory to tables in databases.
