@@ -525,6 +525,12 @@ validation = (
 validation.get_data_extracts(i=1, frame=True).select("conv_id", "pb_match_")
 ```
 
+Conversation 2 opens with the first question of the evaluation set, word for word, and the
+`pb_match_` column of its extract holds the question it matched. The method reads the text of the
+messages from the column of lists directly, so no `pre=` function is needed. The conversation should
+be removed from the training data, or the question from the evaluation set, so that the test
+measures what it is meant to. Between them, the 3 checks of this section cover how the conversations
+are built, what they reveal about the people in them, and whether they give away the test.
 
 ## Splits and synthetic text
 
