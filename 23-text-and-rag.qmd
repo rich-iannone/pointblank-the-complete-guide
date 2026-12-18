@@ -248,6 +248,11 @@ Validate.col_vals_in_language(
 )
 ```
 
+The default backend is the `langid` package, a small model of 97 languages that runs on the CPU.
+With `backend="fasttext"` and the path of a fastText model as `model=`, the method uses a model of
+fastText instead, and a function that gives the probabilities of a text by language works as well. A
+row passes if the probability of its expected languages is at least `min_confidence=`, which is 0.5
+by default. We start by expecting English everywhere.
 
 ```{python}
 (
