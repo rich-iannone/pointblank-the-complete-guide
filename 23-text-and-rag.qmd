@@ -319,11 +319,14 @@ whose text matches the pattern of the kind.
 )
 ```
 
-The `entities=` argument names the kinds of information to look for. The defaults are email
-addresses, phone numbers, and credit card numbers, and the method also knows IP addresses
-(`"ip_address"`), US social security numbers (`"us_ssn"`), and international bank account numbers
-(`"iban"`). Each kind becomes a step of `col_vals_regex()` with `inverse=True`, which fails a row
-whose text matches the pattern of the kind.
+The steps for email addresses and phone numbers each fail 1 row, the pasted support ticket, and no
+article has a credit card number. Since the steps are checks of regular expressions, they run where
+the table is, and a table in a database is checked by the database itself, without its text being
+moved into Python.
+
+The patterns can also be your own. A dictionary as `entities=` maps the name of each kind to a
+regular expression, or to `None` for a kind that the method knows. Suppose the app's orders have ids
+like `ORD-20261104`, which should never appear in an article.
 
 ```{python}
 (
