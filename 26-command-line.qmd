@@ -219,8 +219,8 @@ script.
 
 ::: {.callout-warning}
 ## Exit codes are quiet by default
-A failing check prints its failure but still exits with status 0, so adding a plain `pb validate`
-or `pb run` to a script will not stop the script when the data is bad. You have to opt in:
+A failing check prints its failure but still exits with status 0, so adding a plain `pb validate` or
+`pb run` to a script will not stop the script when the data is bad. You have to opt in:
 `pb validate --exit-code` exits with status 1 when any check fails, and `pb run --fail-on <level>`
 exits with status 1 when a step reaches the given level. Forgetting this is the most common reason a
 command-line data quality check lets bad data through.
