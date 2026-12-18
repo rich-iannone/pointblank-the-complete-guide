@@ -511,6 +511,13 @@ Validate.col_vals_chat_format(
 )
 ```
 
+A conversation fails if it isn't a list of messages, if a message has a role that isn't one of
+`roles=`, or if a system message is anywhere but first. It also fails if a role follows itself
+(with `alternate=True`), if its first turn (the first message after any system message) or its last
+message has the wrong role, or if a message has no content. The `role_key=` and `content_key=`
+arguments name the fields of a message, for data that uses other names. We ask for conversations
+that start with the user and end with the assistant, since the last reply is what the model learns
+to give.
 
 ```{python}
 validation = (
