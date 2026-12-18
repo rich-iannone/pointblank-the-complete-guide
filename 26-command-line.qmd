@@ -26,6 +26,11 @@ full plan. Three more commands go beyond a single plan. The `report` command rea
 of many runs, `compare` compares two tables row by row, and `standard` applies the standards of
 @sec-steps-and-standards to the tables of a source.
 
+The remaining commands are helpers. The `make-template` command creates a starter plan, `compose`
+prints a plan put together from Hydra config groups, `pl` runs a Polars expression, `datasets` lists
+the built-in data, `requirements` checks which optional dependencies are installed, and `edit`
+revises a plan from an instruction (the CLI version of @sec-ai-authoring's `EditValidation`). Every
+subcommand has its own `--help`.
 
 All the commands accept a data source in the same forms. A source can be a CSV or Parquet file path,
 a glob pattern matching several Parquet files, a GitHub URL to such a file, a database connection
