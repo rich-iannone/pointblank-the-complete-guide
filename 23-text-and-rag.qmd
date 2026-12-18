@@ -759,6 +759,9 @@ synthetic = pb.check_synthetic(synthetic_tickets, train_tickets, text="text")
 synthetic
 ```
 
+Eight of the 12 synthetic tickets fill in 2 templates, and the measures of variety find it. The
+distinct-1 of the synthetic text is 0.387, 61 percent of the seed's 0.63, and its distinct-2 is
+0.596, 64 percent of the seed's 0.935. The check also finds a copy, which `get_copies()` shows.
 
 ```{python}
 synthetic.get_copies()
