@@ -201,6 +201,13 @@ pb run composed_config.yaml pointblank/thresholds=strict --fail-on warning
 pb compose composed_config.yaml pointblank/thresholds=strict
 ```
 
+With the `strict` preset, the warning level drops to 0.01, so the session duration step reaches it
+and the first command exits with status 1. The second prints the plan as plain YAML, with the table
+filled in as `game_revenue` and the strict levels written out under `thresholds`, which shows
+exactly what a set of overrides produces. An override such as `thresholds.warning=0.03` sets one
+value in the same way. @sec-yaml-workflows covers composed plans and how to write config groups of
+your own.
+
 
 ## Exit codes for automation
 
