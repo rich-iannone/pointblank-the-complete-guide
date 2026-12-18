@@ -936,6 +936,16 @@ scores of the old model aren't used. Our stand-in shows why: its name comes from
 
 ### Writing a scorer
 
+Any model can be a scorer through a function. The function gets a list of rows and returns a list of
+scores, which lets it send a whole batch to a model at once. The `pb.scorers.from_function()`
+function gives such a function a name and a version, for the cache and the report, and with
+`per_row=True`, it wraps a function that scores 1 row at a time.
+
+For the evaluation set, the team wants to check that the passage of each question answers it. The
+scorer below scores a question and its passage by the cosine similarity of their vectors, made by
+the same stand-in for an embedding model. The vectorizer scales each vector to a length of 1, so
+their product, summed, is their cosine similarity. A step with 2 columns gives the scorer both
+values of each row.
 
 ```{python}
 def passage_similarity(rows):
