@@ -625,6 +625,14 @@ Validate.rows_not_contaminated(
 )
 ```
 
+The `reference=` argument is the text to check against: a table (with its text in
+`reference_columns=`), a list of texts, or a list or dictionary of tables, for a model with several
+benchmarks (with a dictionary, the note says which benchmark each overlap is with). By default, a
+row overlaps with a reference text if the 2 share a run of 13 words, the length that has long been
+used to check training data for contamination with benchmarks. A reference text shorter than that,
+such as a short question, overlaps with a row that contains all of it. With `method="exact"`, a row
+overlaps only with a reference text that is the same, and with `method="minhash"`, with one whose
+n-grams are similar enough, as for near duplicates.
 
 ```{python}
 validation = (
