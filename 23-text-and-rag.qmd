@@ -874,6 +874,12 @@ answerable = pb.scorers.embedding_similarity(
 )
 ```
 
+The `classifier()` scorer uses a text classifier from Hugging Face. A classifier of quality is among
+the most effective filters of training text. The FineWeb-Edu dataset kept the web pages that a
+classifier scored at 3 or more on a scale of educational value from 0 to 5, and the same classifier
+can check a corpus in one step. Its output is the raw score of a regression, so
+`function_to_apply="none"` passes it through unchanged, and a minimum of 2.5 keeps the pages whose
+rounded score is 3 or more.
 
 ```{python}
 #| eval: false
@@ -890,6 +896,15 @@ answerable = pb.scorers.embedding_similarity(
 )
 ```
 
+A classifier with several labels needs `label=`, the label whose score is the score of a row. A
+classifier of toxicity, such as `"unitary/toxic-bert"` with `label="toxic"`, checked with
+`max_val=0.5`, fails the rows that it finds toxic. The `perplexity()` scorer measures how surprising
+a text is to a language model, which is low for fluent text and high for garbled text or text in an
+unexpected language, so it is checked with `max_val=`. It takes a function that gives the perplexity
+of a text, or the path of a KenLM model, the small n-gram models that the CCNet pipeline used to
+filter web text. The `langid()` and `token_count()` scorers are the ones behind
+`col_vals_in_language()` and `col_vals_token_len()`, and the `text_stat()` scorer is the one behind
+`col_vals_text_quality()`.
 
 ### The score cache
 
