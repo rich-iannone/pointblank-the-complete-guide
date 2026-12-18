@@ -777,6 +777,9 @@ counts it.
 pb.check_synthetic(synthetic_tickets, train_tickets, text="text", threshold=0.5).get_copies()
 ```
 
+With a threshold of 0.5, both tickets are copies. For short texts like these, a change of a word or
+2 still leaves a copy of the seed, and a lower threshold suits them. For long documents, the default
+is the better choice, since 2 different documents can share a good part of their n-grams by chance.
 
 ## Scoring rows with a model
 
