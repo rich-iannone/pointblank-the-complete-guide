@@ -576,6 +576,14 @@ print("relaxed:", relaxed.n_failed())
 print("ids only:", ids_only.n_failed())
 ```
 
+The nightly run has 5 steps, and the session duration check in step 4 fails on the same 74 rows as
+before. Raising `max_session` to 60 makes every step pass, and selecting only the `ids` collection
+leaves 3 steps (the 2 null checks and the plan's own set check), all of which pass. Each of these is
+a different plan, made without copying a single step.
+
+A collection can be used from Python as well. The `hydra_steps()` function composes one collection
+into a `Steps` object, the reusable group of steps from @sec-steps-and-standards, which the
+`add_steps()` method of `Validate` adds to a plan.
 
 ```{python}
 revenue_steps = pb.hydra_steps("revenue", vars={"max_session": 40}, config_dir="conf")
