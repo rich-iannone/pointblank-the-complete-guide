@@ -195,6 +195,11 @@ and easy to explain, which makes them a good first filter before the checks that
 
 ### Length in tokens
 
+A language model reads text as tokens, pieces of words drawn from a fixed vocabulary, and every
+model has a limit on the number of tokens it can take in at once. A system that retrieves documents
+also splits them into chunks of a set number of tokens. So text that is meant for a model has bounds
+in tokens rather than in characters or words, and the count depends on the model's tokenizer. The
+`col_vals_token_len()` method checks the count.
 
 ```{.python filename="Method signature"}
 Validate.col_vals_token_len(
