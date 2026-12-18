@@ -401,6 +401,10 @@ many groups it found, and the extract of failing rows numbers each group in a co
 `pb_cluster_`. With `method="exact"`, the step would find nothing here, since the copy has words
 that the original lacks.
 
+Both rows of the group fail, since the step can't know which one is the original. When the results
+are used to clean the table, the `duplicates=` argument of `get_row_flags()` decides which rows of
+each group to keep. Its default keeps the first row of each group and flags the rest, as it does for
+`rows_distinct()` in @sec-reports-extracts.
 
 ```{python}
 validation.get_row_flags().filter(pl.col("pb_n_failed_") > 0).select("doc_id", "pb_n_failed_")
