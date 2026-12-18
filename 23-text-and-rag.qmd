@@ -339,6 +339,11 @@ like `ORD-20261104`, which should never appear in an article.
 )
 ```
 
+The third step now looks for order ids, with the brief "No values that look like `order_id` in
+`text`", and finds none. Patterns find information that has a fixed form. They can't find a name or
+a street address, which takes a model that recognizes named entities. Such a model can be wrapped as
+a scorer for `col_vals_scored()`, as a later section shows, and the checks of patterns remain a good
+first step, since they are fast and run anywhere.
 
 ## Finding near duplicates
 
