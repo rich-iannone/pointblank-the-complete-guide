@@ -173,8 +173,6 @@ names the 13-row `small_table` in its `tbl` field. Run as is, it has 13 test uni
 five-row frame passed through `set_tbl=`, it has five.
 
 ```{python}
-import polars as pl
-
 one_rule = """
 tbl: small_table
 tbl_name: feed
