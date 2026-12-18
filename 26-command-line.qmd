@@ -328,6 +328,13 @@ With an absolute tolerance of 0.05 on `amount` and the spaces stripped from `cou
 rows now match, which leaves the missing order and the extra order as the 2 failing rows. The tables
 still differ, so the command still exits with status 1.
 
+Unlike `pb validate` and `pb run`, `pb compare` signals a difference through its exit status by
+default. It exits with 0 when the tables match, 1 when they differ, and 2 when the comparison can't
+be run, for example because a file is missing. Adding `--no-exit-code` makes a difference exit with
+0 as well, while an error still exits with 2. The `--output-html` option saves the report, and
+`--output-json` saves the results as JSON, or `--format json` prints them in the terminal instead of
+the tables. With sensitive data, `--no-samples` leaves the values of the differing rows out of the
+JSON, so that only the counts and the settings are kept.
 
 ## Applying standards with `pb standard`
 
