@@ -978,6 +978,13 @@ of quality, that answers the question of how strict the filter should be.
 
 ## Checking a RAG system
 
+A system of retrieval-augmented generation (RAG) answers a question in 2 stages. It retrieves the
+passages of a corpus that bear on the question, and a language model writes the answer from them.
+The quality of its answers depends on 2 sets of data: the corpus that the passages come from, and
+the evaluation set of questions with known answers, on which the system is tested. The `pb.rag`
+module has a function of checks for each. Each returns its checks as a `Steps` object, a collection
+of steps that the `add_steps()` method adds to a validation (@sec-steps-and-standards covers `Steps`
+in full).
 
 ### The corpus
 
