@@ -151,11 +151,9 @@ work the same way as with `pb validate`. If you pass a Python script to `pb run`
 file, the script loads its own data and builds the validation, and the CLI reports on it. That gives
 you the full flexibility of Python when a YAML plan is not enough.
 
-To start a new plan, `pb make-template my_validation.yaml` writes a YAML file with comments and
-example steps. The example steps refer to placeholder columns such as `column1` and
-`important_column`, and some of the commented-out examples need correcting before use, so edit the
-template before you run it. If a plan refers to a column that does not exist in the data, `pb run`
-currently stops with an error message instead of printing a report.
+A plan that refers to columns the data does not have still runs. Leaving out `--data`, so that the
+revenue checks meet the columns of `small_table`, gives a report in which none of the 4 steps could
+be evaluated.
 
 ```bash
 pb run revenue_checks.yaml
