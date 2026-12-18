@@ -11,9 +11,11 @@ drops. There is no Python prompt in either case, so validation has to work as a 
 Pointblank's command-line interface, run as `pb`, provides this. It lets you explore data, run quick
 checks, and run full validation plans from the shell.
 
-This chapter covers the commands the CLI offers and how to use them in automation. The examples are
-terminal commands rather than Python, and they use the built-in datasets by name so you can try them
-directly.
+This chapter covers the commands the CLI offers and how to use them in automation. We start with
+exploring a source and checking it, with checks given inline or with a full plan, and then turn to
+the commands that work beyond a single validation: reporting on the results of many runs, comparing
+two tables, and applying standards to every table in a source. The examples are terminal commands
+rather than Python, and most of them use the built-in datasets by name so you can try them directly.
 
 ## The command set
 
