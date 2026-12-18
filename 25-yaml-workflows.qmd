@@ -588,6 +588,9 @@ revenue_steps = pb.hydra_steps("revenue", vars={"max_session": 40}, config_dir="
 )
 ```
 
+The 2 steps of the `revenue` collection come first, with `max_session` filled in from `vars=`, and
+the null check written in Python follows them. The session duration step fails on the same 74 rows,
+so a rule kept in a collection checks the same thing whether a YAML plan or a Python plan uses it.
 
 ### More on composition
 
