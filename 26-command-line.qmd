@@ -284,6 +284,9 @@ them. Its `--fail-on` option works as it does for `pb run`, so it exits with sta
 latest run of `revenue_checks` reached the warning level.
 
 
+## Comparing tables with `pb compare`
+
+
 ```bash
 pb compare orders_old.csv orders_new.csv --key order_id
 ```
