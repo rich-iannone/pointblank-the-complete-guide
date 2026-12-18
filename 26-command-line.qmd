@@ -301,6 +301,12 @@ plans that compare a run with its history.
 
 ## Comparing tables with `pb compare`
 
+The `pb compare` command is the terminal version of `pb.compare()` from @sec-comparing-tables. It
+takes a source and a target, each of which can be any of the data sources above, and has an option
+for each setting of the function. Suppose `orders_old.csv` and `orders_new.csv` are two exports of
+the same 4 orders, made before and after a change to the system that produces them. In the new
+export, the amount of order `A2` has changed from 25.00 to 25.01, the country of `A3` has gained a
+trailing space, order `A4` is gone, and a new order `A5` has appeared.
 
 ```bash
 pb compare orders_old.csv orders_new.csv --key order_id
