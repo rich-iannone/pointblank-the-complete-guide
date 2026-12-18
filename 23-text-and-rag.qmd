@@ -536,6 +536,13 @@ has its problem in a column called `pb_reason_`.
 validation.get_data_extracts(i=1, frame=True).select("conv_id", "pb_reason_")
 ```
 
+Conversation 3 ends with a question from the user, which leaves the model nothing to learn from its
+last turn. In conversation 4, the assistant answers twice in a row, which often comes from a reply
+that was split in 2. Conversation 5 has a role, `agent`, that the format doesn't know, most likely
+the name that the support tool gave its staff, and conversation 6 has an empty reply. Conversation 1
+passes, since its system message comes first and its first turn is the user's. The problems are
+checked in a fixed order and each row gets the first one found, so a conversation with 2 problems
+shows the second only after the first is fixed.
 
 ### Personal information in messages
 
