@@ -154,6 +154,14 @@ ellipses for its 23 words, a ratio of 0.61 against a limit of 0.1.
 validation.get_data_extracts(i=7, frame=True).select("doc_id", "lang", "pb_score_")
 ```
 
+The menu and the promotional page have 1 stop word each, where 2 are needed. The other 2 rows have
+none, and they are the French article (`password`) and an article in German (`trash`). The French
+article is a false alarm, since the stop words are English. The German one is a real problem, which
+this step finds for the wrong reason: it is in the wrong language, and the check of language in a
+later section finds that directly. For a corpus in several languages, the rules are best applied to
+each language on its own, with a `pre=` function that keeps the rows of one language and
+`stop_words=` giving the common words of that language.
+
 
 ### Length in tokens
 
