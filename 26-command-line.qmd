@@ -191,6 +191,10 @@ steps:
     value: 40
 ```
 
+The `standard` preset sets the warning level at 0.05, so the 74 long sessions (a rate of about 0.04)
+stay below it and the plan passes. The `pb run` command accepts overrides after the file name that
+choose another option from a group or set a single value, and `pb compose` takes the same arguments
+but prints the composed plan instead of running it.
 
 ```bash
 pb run composed_config.yaml pointblank/thresholds=strict --fail-on warning
