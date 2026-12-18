@@ -1076,6 +1076,12 @@ rag.eval_checks(
 )
 ```
 
+The `query` argument names the column of questions, and `gold_doc_id=` names the id of the document
+that answers each (its *gold* document). The `corpus=` and `corpus_id=` arguments give the corpus
+where each gold document should be found and its column of ids, which by default has the same name
+as `gold_doc_id=`. The `passage=` argument names the column of passages, whose relevance to their
+questions `scorer=` scores, with `min_relevance=` as the lowest score allowed. We use the scorer of
+relevance from the previous section.
 
 ```{python}
 (
@@ -1094,6 +1100,19 @@ rag.eval_checks(
 )
 ```
 
+Three of the 5 steps find problems. Questions 1 and 5 are the same question with a different case
+and punctuation, which counts it twice in the system's score. The gold document of the question
+about restoring a deleted note, `restore`, isn't in the corpus. That agrees with what the scorer of
+the previous section found: the help center has no English article to answer it, and a question
+whose document was removed or never written can't be answered. The question about changing a plan
+has a passage from the wrong article. Its step got its scores from the cache, since the scorer and
+the rows are the same as before.
+
+The model that the check of relevance is meant for is a reranker, which scores how well a document
+answers a query. The `pb.scorers.reranker()` scorer uses the Rerank API of Cohere or a cross-encoder
+of the `sentence-transformers` package that runs locally. The Cohere key is read from the
+`CO_API_KEY` environment variable, so it never appears in the code. This call needs the key, so it
+isn't run here.
 
 ```{python}
 #| eval: false
