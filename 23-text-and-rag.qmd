@@ -262,6 +262,9 @@ by default. We start by expecting English everywhere.
 )
 ```
 
+Two articles fail, the one in French and the one in German. The French article is meant to be in
+French, and the `lang` column gives the language of each article, so `expected_column=` can take
+the expected language from there instead.
 
 ```{python}
 validation = (
