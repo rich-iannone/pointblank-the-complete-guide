@@ -848,6 +848,9 @@ reranker = pb.scorers.reranker(
 
 ### RAG checks in YAML
 
+Both functions can be used in a YAML plan (@sec-yaml-workflows), as entries named
+`rag.corpus_checks` and `rag.eval_checks`, alongside the text checks of this chapter. The plan below
+checks the language and the personal information of the articles and adds the checks of the corpus.
 
 ```{python}
 plan = """
