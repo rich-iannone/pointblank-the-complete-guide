@@ -602,6 +602,9 @@ queries = pl.DataFrame(
 )
 ```
 
+If the training conversations contain these questions, the model can learn their answers, and its
+score on them no longer says how well it does on new questions. This is called contamination, and
+the `rows_not_contaminated()` method checks for it.
 
 ```{.python filename="Method signature"}
 Validate.rows_not_contaminated(
