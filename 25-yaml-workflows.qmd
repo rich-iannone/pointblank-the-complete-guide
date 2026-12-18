@@ -589,6 +589,9 @@ revenue_steps = pb.hydra_steps("revenue", vars={"max_session": 40}, config_dir="
 ```
 
 
+### More on composition
+
+
 ```{python}
 #| include: false
 os.chdir(book_dir)
