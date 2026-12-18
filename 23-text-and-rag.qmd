@@ -347,6 +347,12 @@ first step, since they are fast and run anywhere.
 
 ## Finding near duplicates
 
+The `rows_distinct()` method of @sec-row-validations finds rows that are exactly the same. Text is
+often duplicated less exactly: a page saved twice with a different footer, an article copied with a
+line added, or a post quoted with its punctuation changed. Duplicates of this kind give a model the
+same text twice, which makes it more likely to repeat that text, and they fill the results of a
+search with copies. The `rows_near_distinct()` method finds them.
+
 
 ```{.python filename="Method signature"}
 Validate.rows_near_distinct(
