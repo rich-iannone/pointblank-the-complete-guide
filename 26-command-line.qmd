@@ -338,6 +338,10 @@ JSON, so that only the counts and the settings are kept.
 
 ## Applying standards with `pb standard`
 
+The `pb standard` command works with the standards of @sec-steps-and-standards, which are plans
+written once and applied to every table of a kind. It has 3 subcommands. The `list` subcommand shows
+the standards in a file or a directory, `tables` shows which tables of a source each standard
+applies to, and `apply` validates those tables.
 
 ```bash
 pb standard tables standards/ --source landing/
