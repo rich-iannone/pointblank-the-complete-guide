@@ -153,6 +153,7 @@ print(customer_rules)
 
 ### Writing a standard
 
+A standard is made with `pb.Standard`. Apart from its name, all of its arguments are optional.
 
 ```{.python filename="Class signature"}
 pb.Standard(
