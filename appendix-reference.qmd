@@ -248,6 +248,15 @@ These tools write checks once and use them in many plans and on many tables.
 These tools turn a plan into an agreement about one table and check it where the table changes
 hands.
 
+| To... | Use | See |
+|---|---|---|
+| describe checks as a shareable agreement | `pb.Contract` with `pb.Step` | @sec-data-contracts |
+| save a contract and read it back | `to_yaml()`, `Contract.from_yaml()` | @sec-data-contracts |
+| build a contract from shared parts | a `defaults` list in the contract file | @sec-data-contracts |
+| read or write dbt, Frictionless, JSON Schema, or ODCS contracts | `pb.import_contract()`, `pb.export_contract()` | @sec-data-contracts |
+| list or add contract formats | `pb.list_adapters()`, `pb.register_adapter()` | @sec-data-contracts |
+| check data before and after a transformation | `pb.Pipeline` | @sec-pipelines |
+| stop a pipeline when a contract fails | `on_violation="raise"` and `pb.ContractViolationError` | @sec-pipelines |
 
 ## Test data and clinical data
 
