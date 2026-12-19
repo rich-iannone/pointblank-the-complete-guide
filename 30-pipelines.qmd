@@ -238,6 +238,10 @@ version control.
 
 ## Composing pipelines
 
+The two sides of a pipeline often share rules. Here, both the raw orders and the cleaned orders need
+an order ID on every row and no ID twice. Like a contract file, a pipeline file that starts with a
+`defaults` list is composed with Hydra (@sec-yaml-workflows) when `from_yaml()` reads it, so a
+shared rule can be written once in a check collection.
 
 ```{python}
 #| include: false
