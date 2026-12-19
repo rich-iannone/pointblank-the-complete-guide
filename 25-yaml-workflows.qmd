@@ -278,6 +278,13 @@ keep a planned or suspended check without deleting it. Note that `label` is only
 top level of the plan. Steps do not accept it, just as step methods in Python do not have a `label=`
 argument, and a step with `label:` raises a `TypeError`.
 
+Some arguments take one of Pointblank's helpers instead of a literal value. In YAML a helper is
+written just as it is in Python, as a plain string that Pointblank recognizes. A `value` of
+`pb.col(...)` compares each row with another column, as in @sec-column-validations. A `pre` of
+`pb.where(...)` limits a step to some of the rows, an `active` of `pb.has_columns(...)` runs a step
+only when its columns exist, and a `columns` of `pb.list_len(...)` or `pb.elements(...)` checks a
+list column as in @sec-advanced-validation. Here are the first three helpers in a plan for
+`small_table`.
 
 ```{python}
 helpers = """
