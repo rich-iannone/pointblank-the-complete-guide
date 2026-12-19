@@ -178,3 +178,10 @@ their source datasets can only be checked across datasets, which is what the cro
 
 ## Summary
 
+Validating a clinical study goes from individual datasets to the whole submission. The
+`validate_sdtm()` function checks each dataset against its CDISC template. `MissingSpec.from_cdisc()`
+and `col_missing_coded()` check that missing values use null flavor codes rather than plain nulls. A
+check of lab subject IDs against the demographics table finds orphaned records. And
+`validate_sdtmig()` runs the conformance rules, with `issues()` and `to_excel()` for reviewing and
+sharing the results.
+
