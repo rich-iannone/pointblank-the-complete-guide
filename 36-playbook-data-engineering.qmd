@@ -7,6 +7,12 @@ import polars as pl
 pb.config(report_incl_header=True, report_incl_footer=False)
 ```
 
+On a data platform, tables are loaded, transformed, and served on schedules, and quality problems
+tend to show up as unannounced schema changes, feeds that stop updating, or row counts that are
+suddenly too low. This playbook covers validation in that setting: on a large warehouse table, on
+both sides of a pipeline, and in automated runs, with a second run that catches a partial load. It
+uses the `nycflights` dataset, which has 336,776 rows, loaded as a DuckDB table. Everything here
+uses checks from earlier chapters.
 
 ```{python}
 flights = pb.load_dataset(dataset="nycflights", tbl_type="duckdb")
@@ -15,6 +21,10 @@ print("rows:", pb.get_row_count(flights), "columns:", pb.get_column_count(flight
 
 ## Validating at scale
 
+A platform first needs validation that can handle large tables, which is where the database support
+of @sec-data-sources comes in. Because the table is in DuckDB, the checks are sent to the database
+as SQL and only the counts come back, so a plan can check hundreds of thousands of rows without
+loading them into memory.
 
 ```{python}
 (
