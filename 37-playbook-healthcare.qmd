@@ -71,6 +71,11 @@ catches structural problems before the larger conformance check runs.
 
 ## Coded missingness
 
+In clinical data, a missing value is usually recorded with a coded reason from the CDISC null
+flavors rather than left blank. The `MissingSpec.from_cdisc()` constructor from @sec-missing-data
+builds a spec with 14 of these codes, such as `NI` (no information), `UNK` (unknown), and `NASK`
+(not asked). The `col_missing_coded()` method then checks that every missing lab result uses one of
+the codes rather than being a plain null.
 
 ```{python}
 spec = pb.MissingSpec.from_cdisc()
