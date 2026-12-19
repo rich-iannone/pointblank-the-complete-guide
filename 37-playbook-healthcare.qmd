@@ -92,6 +92,10 @@ like this across every domain.
 
 ## Submission conformance
 
+The last step runs the conformance rules, using `validate_sdtmig()` from @sec-cdisc-conformance.
+We pass only the demographics table. Our simplified lab table lacks variables that a real `LB`
+dataset has, such as `STUDYID`, `DOMAIN`, and `LBSEQ`, so including it would mostly add failures
+about those.
 
 ```{python}
 report = pb.validate_sdtmig({"DM": dm})
