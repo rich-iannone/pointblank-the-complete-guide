@@ -719,3 +719,23 @@ hold everywhere, contracts for the few tables that other teams depend on, and co
 checks that the code of several pipelines shares.
 
 ## Summary
+
+This chapter covered writing checks once and using them for many tables. A `Steps` collection
+records validation steps with the same methods as `Validate`, without a table, and `add_steps()`
+appends them to a plan. Its `columns_map=` renames columns for tables that name them differently,
+`thresholds=` and `active=` replace those settings, and `exclude=` leaves out steps by method name
+or position. A `Step` stores a single step as data, so collections can be built from configuration,
+and since a collection's methods add to the collection itself, variations are best built from
+separate collections.
+
+A `Standard` holds steps along with governance metadata and an `applies_to=` table selector. Its
+`validate()` and `to_validate()` methods work on a single table, and `apply()` finds the tables of a
+dictionary, a database, a directory, or a set of files, validates each one, and returns a
+`StandardResult` with `passed`, `failing_tables()`, `not_applicable_tables()`, and every report and
+score of a `MultiValidate`. A step whose column selector matches nothing is not applicable to a
+table, while a column named with a string is required. Table selectors such as `tbl_starts_with()`
+and `in_schema()` combine with `&`, `|`, `-`, and `~`, and `find_tables()` shows what they select.
+Standards can be saved as YAML, collected in a `StandardsRegistry`, and applied all at once with
+`apply_all()` or with `pb standard apply` and its `--fail-on` exit code. The next chapter,
+@sec-data-contracts, turns to agreements about one particular table, with a schema, steps, and an
+owner, checked where the table is handed from one team to another.
