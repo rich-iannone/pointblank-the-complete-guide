@@ -292,6 +292,11 @@ key_standard.apply(tables).failing_tables()
 
 ### Choosing the tables
 
+A dictionary is handy for examples, but standards are meant for sources with many tables, and the
+most common one is a database. Here is a small DuckDB warehouse in the style of many teams. The
+default schema holds raw extracts whose names start with `raw_`, and a `marts` schema holds the
+dimension tables (`dim_`) and fact tables (`fct_`) that analysts use, along with a leftover table
+from a failed load.
 
 ```{python}
 import ibis
