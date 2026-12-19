@@ -81,6 +81,19 @@ for item in report.issues()[:3]:
 ## Day two: a controlled-terminology regression
 
 
+```{python}
+dm_cut2 = dm.with_columns(pl.Series("SEX", ["M", "F", "F", "M", "F", "M", "F", "Z"]))
+
+print("template plan passes:",
+      pb.validate_sdtm(dm_cut2, domain="DM").interrogate().all_passed())
+
+print("plan with SEX codelist passes:",
+      pb.validate_sdtm(dm_cut2, domain="DM")
+        .col_vals_in_set(columns="SEX", set=["M", "F", "U"])
+        .interrogate().all_passed())
+```
+
+
 ## Automation and what to watch for
 
 
