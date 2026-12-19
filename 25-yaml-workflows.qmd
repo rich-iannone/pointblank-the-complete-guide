@@ -148,6 +148,11 @@ for line in str(caught[0].message).splitlines():
     print(textwrap.fill(line, width=88, subsequent_indent="  "))
 ```
 
+The first step keeps its filter as `pb.where("f = 'high'")`. The second comes out as `pre: null`,
+and the warning names the step that lost its function. Reading this YAML back would check `d` in all
+13 rows for the second step, rather than in the high-priority rows only. So a plan that will be kept
+as YAML should use the helpers wherever it can. Later in this chapter we will see how the helpers
+are written in YAML, and how a YAML plan can hold Python code for the checks that no helper covers.
 
 ## Running a plan against data
 
