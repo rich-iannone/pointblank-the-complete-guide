@@ -366,6 +366,28 @@ print(fact_tables)
 print(dim_standard.find_tables(warehouse, applies_to=fact_tables))
 ```
 
+The printed selector shows the grouping, with the `-` taken first. It reads as the tables in `marts`
+that start with `fct_` but don't end with `_tmp`, which leaves `marts.fct_orders`. The result is the
+one we wanted, but parentheses would make the intent plain to the next reader, and they are worth
+adding whenever a selector mixes operators.
+
+A database is one of several kinds of sources. A standard can be applied to a dictionary of tables
+(which can also be paths to CSV and Parquet files), an Ibis connection, or a connection string
+without a `::table` part, such as `"duckdb:///warehouse.ddb"`. It can also be applied to a
+directory, whose CSV and Parquet files are the tables, or to a glob pattern like
+`"landing/*.parquet"`, or to a list of files. A file's table is named by its file name without the
+extension, and files are read lazily as Polars `LazyFrame` objects, so a large source isn't held in
+memory all at once. The tables of a database are those of its default schema, plus those of every
+schema named with `in_schema()` in the selector. A standard with no `in_schema()` in its selector
+covers the default schema only, so `tbl_everything()` on our warehouse selects just the 2 raw
+tables.
+
+::: {.callout-tip}
+## Tables are found on every run
+A standard finds its tables when it's applied, not when it's written. A new dimension table that
+lands in `marts` next month is validated on the first run after it appears, with no change to the
+standard. The `find_tables()` method shows what a run will cover before any table is read.
+:::
 
 ## Standards as files
 
