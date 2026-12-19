@@ -11,6 +11,29 @@ pb.config(report_incl_header=True, report_incl_footer=False)
 ## Building the study
 
 
+```{python}
+subjects = [f"S1-{k:03d}" for k in range(1, 9)]
+
+dm = pl.DataFrame({
+    "STUDYID": ["S1"] * 8, "DOMAIN": ["DM"] * 8, "USUBJID": subjects,
+    "SUBJID": [s.split("-")[1] for s in subjects],
+    "SITEID": ["01", "01", "02", "02", "03", "03", "01", "02"],
+    "SEX": ["M", "F", "F", "M", "F", "M", "F", "U"],
+    "ARMCD": ["A", "A", "B", "B", "A", "B", "A", "B"],
+    "ARM": ["Placebo", "Placebo", "Active", "Active", "Placebo", "Active", "Placebo", "Active"],
+    "COUNTRY": ["USA", "USA", "CAN", "CAN", "GBR", "GBR", "USA", "CAN"],
+})
+
+lab = pl.DataFrame({
+    "USUBJID": subjects + ["S1-099"],
+    "LBTESTCD": ["GLUC"] * 9,
+    "LBORRES": [5.2, None, 6.1, 4.8, 5.5, 6.0, 5.1, 4.9, 7.2],
+})
+
+pb.preview(dm)
+```
+
+
 ## The data and the stakes
 
 
