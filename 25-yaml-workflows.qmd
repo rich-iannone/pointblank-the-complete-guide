@@ -476,6 +476,11 @@ subject of the next section.
 
 ## Composing plans with Hydra
 
+As a project grows, its plans start to repeat each other. A nightly plan and a weekly plan check the
+same identifier columns, several tables share one set of thresholds, and a staging run differs from
+a production run only in its table. Hydra, a configuration library that is widely used in machine
+learning projects, builds a configuration from reusable parts, and Pointblank uses it to compose
+plans. It needs the `hydra` extra.
 
 ```bash
 pip install "pointblank[hydra]"
