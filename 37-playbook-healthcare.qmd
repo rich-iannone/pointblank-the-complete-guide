@@ -55,6 +55,17 @@ pb.Validate(lab, tbl_name="lab", label="Coded missingness").col_missing_coded(
 ## Traceability across domains
 
 
+```{python}
+(
+    pb.Validate(lab, tbl_name="lab", label="Subject traceability")
+    .col_vals_in_set(columns="USUBJID", set=dm["USUBJID"].to_list())
+    .interrogate()
+    .get_data_extracts(i=1, frame=True)
+    .select("USUBJID")
+)
+```
+
+
 ## Submission conformance
 
 
