@@ -308,9 +308,14 @@ leaves room for checks that belong to one table only, like the sign of a refund.
 )
 ```
 
+Steps 1 and 2 come from the standard and check `contact_email`, where `bo at example.org` fails the
+pattern. Step 3 is our own, and the negative refund fails it. The added step shares the thresholds
+of the standard, so with 1 failing row of 2 it reaches the error level as well.
 
 ### Applying a standard
 
+The `apply()` method is where a standard does its real work. It finds the tables of a source,
+selects the ones the standard applies to, and validates each of them separately.
 
 ```{.python filename="Method signature"}
 Standard.apply(
