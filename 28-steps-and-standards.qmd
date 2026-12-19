@@ -135,6 +135,8 @@ pb.Step(
 )
 ```
 
+The method name comes first, and the keyword arguments are those of the validation method. Here we
+imagine that 2 rules have come from a configuration file, each as a method name with its arguments.
 
 ```{python}
 rules = [
