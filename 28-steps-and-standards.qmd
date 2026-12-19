@@ -67,6 +67,13 @@ Validate.add_steps(
 )
 ```
 
+The collections go in `*steps`, in the order their steps should appear. The `columns_map=` argument
+renames columns in the added steps, `thresholds=` and `active=` replace those settings on every
+added step, and `exclude=` leaves out steps that don't apply. None of these change the collections
+themselves, so the same collection can be adapted in one way for one table and in another way for
+the next.
+
+Our first table comes from a CRM system, and its columns have the names the collections expect.
 
 ```{python}
 crm_customers = pl.DataFrame({
