@@ -40,6 +40,17 @@ print("rows:", pb.get_row_count(flights), "columns:", pb.get_column_count(flight
 ## Regression-testing the schema
 
 
+```{python}
+reference_schema = pb.Schema(tbl=flights)
+
+(
+    pb.Validate(flights, tbl_name="flights", label="Schema regression")
+    .col_schema_match(schema=reference_schema)
+    .interrogate()
+)
+```
+
+
 ## Enforcing quality at boundaries
 
 
