@@ -234,6 +234,22 @@ These tools check the data that trains a model and measure what each check does 
 These checks are for text that trains a model or that a model retrieves, and for the scores that a
 model gives each row.
 
+| To... | Use | See |
+|---|---|---|
+| check text against standard rules of quality | `col_vals_text_quality()` | @sec-text-and-rag |
+| check the length of text in tokens | `col_vals_token_len()` | @sec-text-and-rag |
+| check the language of text | `col_vals_in_language()` | @sec-text-and-rag |
+| find email addresses, phone numbers, and other personal information | `col_vals_no_pii()` | @sec-text-and-rag |
+| find near-duplicate text | `rows_near_distinct()` | @sec-text-and-rag |
+| check the structure of chat conversations | `col_vals_chat_format()` | @sec-text-and-rag |
+| find the questions of a benchmark in training text | `rows_not_contaminated()` | @sec-text-and-rag |
+| find near copies of text between splits | `pb.check_splits()` with `near=True` | @sec-text-and-rag |
+| measure the variety of synthetic text | `pb.check_synthetic()` with `text=` | @sec-text-and-rag |
+| score each row with a model and check the scores | `col_vals_scored()` | @sec-text-and-rag |
+| score with an embedding model, a classifier, a reranker, or a model of perplexity | `pb.scorers.embedding_similarity()`, `classifier()`, `reranker()`, `perplexity()` | @sec-text-and-rag |
+| make a scorer from a function of your own | `pb.scorers.from_function()` | @sec-text-and-rag |
+| empty the cache of scores | `pb.scorers.clear_cache()` | @sec-text-and-rag |
+| check the corpus or the evaluation set of a RAG system | `pb.rag.corpus_checks()`, `pb.rag.eval_checks()` | @sec-text-and-rag |
 
 ## Getting to know data
 
