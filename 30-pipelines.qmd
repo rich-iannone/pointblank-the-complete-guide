@@ -151,6 +151,14 @@ except pb.ContractViolationError as e:
     print("transform ran:", e.result.transform_output is not None)
 ```
 
+The run raises before the transformation, so `"published"` is never printed. The message names the
+contract and its side, and the error carries what the code that catches it needs: the failing
+validation as `validation` (the duplicate fails 2 test units in step 3), the contract as `contract`,
+and everything the run produced before it stopped as `result`. The error is a kind of
+`RuntimeError`, so code that catches `RuntimeError` catches it too. In a scheduled job, letting the
+error go uncaught makes the job fail, which is usually the right response to bad input. The
+pipeline's `validate_source()` and `validate_target()` methods, which check one side on its own,
+raise the same error for a contract with this setting.
 
 Short-circuiting is controlled by the `short_circuit=` argument of `pb.Pipeline`, which defaults to
 `True`. If you turn it off, the transformation runs even when the source contract fails, and both
