@@ -225,6 +225,18 @@ Python.
 The `pb` command does many of these tasks from a terminal or a CI job, and each of its commands has
 its own `--help`.
 
+| To... | Use | See |
+|---|---|---|
+| look at a table without any rules | `pb preview`, `pb scan`, `pb missing`, `pb info` | @sec-command-line |
+| run quick checks without a plan | `pb validate` | @sec-command-line |
+| run a YAML plan or a Python script | `pb run` | @sec-command-line |
+| make a CI job fail on bad data | `pb run --fail-on` or `pb validate --exit-code` | @sec-command-line |
+| run a plan that holds Python code | `pb run --allow-python` | @sec-command-line |
+| show a plan composed with Hydra | `pb compose` | @sec-command-line |
+| keep the results of each run and report on them | `pb run --write-results`, `pb report` | @sec-quality-over-time |
+| compare two tables | `pb compare` | @sec-comparing-tables |
+| apply the standards of a registry | `pb standard apply` | @sec-steps-and-standards |
+| run a quick Polars expression | `pb pl` | @sec-command-line |
 
 ## Reusable steps and standards
 
