@@ -657,6 +657,10 @@ result has its own report and scores, so each team can look at the standard it o
 
 ### From the command line
 
+A registry is most useful when it runs on a schedule, and the `pb` command-line tool of
+@sec-command-line has a `pb standard` command for that. Suppose the registry above is kept in a
+`standards/` directory under version control, and the 4 tables arrive as Parquet files in a
+`landing/` directory. The `list` subcommand shows what the registry holds.
 
 ```bash
 pb standard list standards/
