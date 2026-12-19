@@ -54,9 +54,15 @@ time, which finds the cancelled flights, since their `dep_time` is null.
 )
 ```
 
+The check finds 8,255 rows without a departure time out of 336,776. These are the cancelled flights.
+The database checked every row and returned only the counts, so the table was never copied into
+Python, which is what makes row-level checks practical on large tables.
 
 ## Regression-testing the schema
 
+For a stricter check than a column count, `col_schema_match()` confirms column names and types
+against a reference schema. This is how you check that a transformation's output keeps the same
+structure from one run to the next.
 
 ```{python}
 reference_schema = pb.Schema(tbl=flights)
