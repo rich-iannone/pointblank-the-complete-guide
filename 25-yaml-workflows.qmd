@@ -486,6 +486,9 @@ plans. It needs the `hydra` extra.
 pip install "pointblank[hydra]"
 ```
 
+The extra installs Hydra (the `hydra-core` package) along with `lerna`, a compatible package that
+Pointblank uses instead when the `POINTBLANK_CONFIG_BACKEND` environment variable is set to `lerna`.
+The examples in this section use a small project directory, `conf/`, with a few YAML files in it.
 
 ```{python}
 #| include: false
