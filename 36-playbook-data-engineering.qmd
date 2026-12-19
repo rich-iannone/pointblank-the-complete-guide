@@ -184,3 +184,15 @@ thorough but slow on a large table, so keep it for regression tests on small, fi
 
 ## Summary
 
+Validating a data platform means running the checks from this book on large tables, on both sides of
+transformations, and on a schedule. With a database table, checks run in the database and only
+counts come back. The `row_count_match()`, `col_count_match()`, `col_schema_match()`, and
+`tbl_match()` checks catch structural changes that break downstream work. A pipeline with source and
+target contracts checks the data before and after a transformation, and the contracts only check
+what they state.
+
+The day-two partial load shows why structural checks matter: a truncated table whose rows are all
+valid still fails `row_count_match()`, so the problem is caught before the partial table is used.
+Freshness checks catch a stalled feed, OpenTelemetry and the health score track quality over time,
+and the command line runs everything on a schedule. The next playbook, @sec-playbook-healthcare,
+covers healthcare data, following a clinical study from raw data to a conformance report.
