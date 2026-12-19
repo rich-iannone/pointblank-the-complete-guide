@@ -470,7 +470,9 @@ The `&strict` marks the anchor and `*strict` reuses it, so the second step gets 
 as the first without repeating the numbers. The report shows the effect. The null check on column
 `c` fails on 2 of 13 rows, a rate of about 0.15, which reaches the critical level of the strict
 thresholds. The third step does not use the anchor, so it gets the global warning threshold of 0.1.
-If you later change the strict thresholds, you only need to change them in one place.
+If you later change the strict thresholds, you only need to change them in one place. An anchor only
+works within one file, though. Sharing settings and steps between files takes composition, the
+subject of the next section.
 
 ## Composing plans with Hydra
 
