@@ -184,5 +184,5 @@ The rule catalog does not check relationships between datasets. The `SubmissionP
 `validate_conformance(engine="validate")` runs per-dataset plans that include cross-dataset checks.
 For the full official rule set, `validate_cdisc_submission()` runs the external CDISC rules engine
 when it is installed and produces the same kind of report. The next part of the book works through
-complete examples from different industries, starting with @sec-playbook-financial and the validation
-of financial data.
+complete examples from different industries, starting with @sec-playbook-financial and the
+validation of financial data.
