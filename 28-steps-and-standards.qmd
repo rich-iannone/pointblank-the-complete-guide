@@ -122,6 +122,16 @@ billing_accounts = pl.DataFrame({
 )
 ```
 
+The ID steps now check `cust_id`, and the pattern step checks `billing_email`. One account has no
+ID, and the address `di@example` has no domain suffix, so steps 1 and 3 each have a failing row and
+both reach the warning level. The mapping reaches every argument that names a column of the table,
+such as `columns=`, `columns_subset=`, `segments=`, and a `pb.col()` in `value=`. It leaves column
+selectors like `pb.starts_with()` as they are, since a selector already adapts to the table. The
+notes below the report record that each added step got thresholds of its own.
+
+The third table holds support tickets. A customer can open many tickets, so a customer ID that
+appears twice is normal here, and the table has no country column. The `exclude=` argument leaves
+out the 2 steps that don't fit, and the plan adds a uniqueness check of its own for the ticket ID.
 
 ```{python}
 support_tickets = pl.DataFrame({
