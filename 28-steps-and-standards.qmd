@@ -352,6 +352,11 @@ Printing the result gives the same verdicts as text, which suits a log file.
 print(result)
 ```
 
+There is a line for each table with its number of steps and its status. The `customers` table
+passed, `orders` and `refunds` reached the error level, and `regions` was not applicable. The last
+line gives the verdict for the source as a whole, where a table that the standard doesn't apply to
+counts as one that passed, since nothing in it broke the standard. The same answers are available in
+code, for a job that has to decide what to do next.
 
 ```{python}
 print(result.passed)
