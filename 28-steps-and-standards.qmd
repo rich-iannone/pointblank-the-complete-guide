@@ -336,6 +336,17 @@ result = email_standard.apply(tables)
 result
 ```
 
+The result is a `StandardResult`, and displaying it shows the validation of every table on one page.
+At the top, an overview counts the tables that passed, failed, and were not applicable, and gives
+the health score of all of them together. Below it is a line for each table that opens to the
+table's full report, and the lines of the failing tables start open. Each validation is named with
+the table's key, and a table that fails doesn't stop the others from being checked. The `regions`
+table has no column that matches `email`, so neither step applies to it. Its steps are kept as
+inactive steps with a note saying they are not applicable, which records that the standard
+considered the table. Steps that don't apply count neither for nor against a table, in its verdict
+or in its scores.
+
+Printing the result gives the same verdicts as text, which suits a log file.
 
 ```{python}
 print(result)
