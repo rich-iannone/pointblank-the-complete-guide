@@ -38,9 +38,16 @@ lab = pl.DataFrame({
 pb.preview(dm)
 ```
 
+The demographics table has the nine variables the `DM` template requires. We will use the lab
+table for the missing-value check and the check across datasets.
 
 ## The data and the stakes
 
+A clinical study is a set of standardized datasets that a regulator will check against a detailed
+set of conformance rules, and any problems mean rework and delay. There are three main concerns.
+Each dataset must match its CDISC template. Missing values must be coded the way clinical standards
+require, rather than left blank. And the datasets must be consistent with each other and pass the
+submission conformance rules. The workflow below covers each of these in turn.
 
 ## Per-domain structural validation
 
