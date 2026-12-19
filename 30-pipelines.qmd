@@ -297,6 +297,10 @@ steps:
     columns_subset: [order_id]
 ```
 
+The pipeline file selects the collection and a thresholds preset in its `defaults` list. Each
+contract then has a `checks` list naming the selected collections whose steps it starts with, so one
+collection can serve either side or both. Here both sides use `order_keys`, the source adds a
+schema, and the target adds its amount check.
 
 ```{.yaml filename="conf/orders_pipeline.yaml"}
 defaults:
