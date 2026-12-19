@@ -175,6 +175,12 @@ generation tools of @sec-test-data-generation can produce realistic input withou
 
 ## What to watch for
 
+Large tables bring a few things to watch for. Because the database does the work, the speed of a
+check depends on the database. Also, the failing-row extracts of a database table are numbered in
+the order of its first column (see @sec-data-sources), so look a failing row up by its key columns
+rather than by its row number. If you validate a view, the database runs the view's query each time,
+so the results reflect the data at that moment. And `tbl_match()` compares every value, which is
+thorough but slow on a large table, so keep it for regression tests on small, fixed fixtures.
 
 ## Summary
 
