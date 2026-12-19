@@ -62,6 +62,9 @@ involved yet, so nothing has been checked. Since the methods have the same signa
 
 ### Adding steps to a validation
 
+The `add_steps()` method of `Validate` appends the recorded steps to a plan, in order, as if each
+method had been called on the plan directly. It takes any number of collections, and its other
+arguments adapt the steps to the table at hand.
 
 ```{.python filename="Method signature"}
 Validate.add_steps(
