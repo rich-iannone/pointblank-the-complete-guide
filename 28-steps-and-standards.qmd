@@ -252,6 +252,15 @@ with its header, since the header carries the label that the standard gives the 
 )
 ```
 
+The selector found `customer_email`, so both steps check it. The missing address fails step 1, and
+it fails the pattern in step 2 as well, along with `di@example`. With 1 failing row of 5, step 1
+reaches the warning level, and step 2, with 2 of 5, passes the error threshold of a quarter. The
+label in the header is `Standard: email-fields v1.0.0`, and the line below the table gives the
+standard's owner, consumers, and version. These are also set as the `owner`, `consumers`, and
+`version` attributes of the `Validate` object, so they go wherever the validation goes.
+
+The `to_validate()` method builds the same validation but stops short of interrogating it. That
+leaves room for checks that belong to one table only, like the sign of a refund.
 
 ```{python}
 (
