@@ -202,6 +202,21 @@ model gives each row.
 
 ## Getting to know data
 
+These functions look at a table before any rules are written, and connect to the places where tables
+are kept.
+
+| To... | Use | See |
+|---|---|---|
+| load one of the example datasets | `pb.load_dataset()` | @sec-inspecting-data |
+| count rows and columns | `pb.get_row_count()`, `pb.get_column_count()` | @sec-inspecting-data |
+| look at the first and last rows | `pb.preview()` | @sec-inspecting-data |
+| profile every column | `pb.DataScan()`, `pb.col_summary_tbl()` | @sec-inspecting-data |
+| see where values are missing | `pb.missing_vals_tbl()` | @sec-inspecting-data |
+| save a profile and load it later | `save_to_json()`, `DataScan.load_from_json()` | @sec-inspecting-data |
+| compare two profiles to detect drift | `DataScan.compare()` | @sec-inspecting-data |
+| validate a database table | `pb.connect_to_table()`, a connection string, or an Ibis table | @sec-data-sources |
+| list the tables in a database | `pb.print_database_tables()` | @sec-data-sources |
+| validate a CSV or Parquet file, or a directory of them | a path or glob pattern given to `Validate(data=)` | @sec-data-sources |
 
 ## Plans outside Python code
 
