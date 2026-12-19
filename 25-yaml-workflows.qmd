@@ -307,6 +307,17 @@ steps:
 pb.yaml_interrogate(helpers)
 ```
 
+The first step compares `a` with `c` in each row and fails 5 of the 13 rows, while the two rows with
+a null `c` pass because of `na_pass`. The second step checks `d` in the 6 rows where `f` is
+`"high"`, and 1 of them is over 3000. The third step runs because `small_table` has an `e` column,
+and it finds no nulls. This is the same plan we would write in Python with the same helpers, and it
+runs without any Python code in the YAML file, a distinction that the next section explains.
+
+The missing-value specs of @sec-missing-data can be written in YAML as well. A spec is a mapping
+with the arguments of `MissingSpec`, and since a survey often uses the same codes in many columns, a
+plan can define its specs once in a top-level `missing_specs` block and then refer to each one by
+name. The plan below defines the age codes of the survey from @sec-missing-data and uses them in 3
+steps.
 
 ```{python}
 survey = pl.DataFrame({
