@@ -177,10 +177,11 @@ print("transform ran:", result.transform_output is not None)
 ```
 
 The source still fails on the duplicate, but this time the transformation runs. Because `to_clean()`
-removes duplicate orders, its output has four rows and meets the target contract, so
-`target_passed` is `True` (and this time the target contract really was checked). The run as a whole
-still fails because of the source. This lenient mode is mainly for investigating problems. In
-production, you usually want bad input to stop the pipeline.
+removes duplicate orders, its output has four rows and meets the target contract, so `target_passed`
+is `True` (and this time the target contract really was checked). The run as a whole still fails
+because of the source. This lenient mode is mainly for investigating problems. In production, you
+usually want bad input to stop the pipeline. A source contract set to `"raise"` still raises in this
+mode, but only after the target has been checked, so the error's `result` has both validations.
 
 ## Catching a bad output
 
