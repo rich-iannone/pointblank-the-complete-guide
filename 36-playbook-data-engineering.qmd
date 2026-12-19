@@ -37,6 +37,14 @@ loading them into memory.
 )
 ```
 
+The plan checks the table's dimensions and two column properties across all 336,776 rows, and every
+check passes. The dimension checks protect against structural changes. A `row_count_match()` check
+catches a load that brought in too few rows, and a `col_count_match()` check catches a table that
+gained or lost columns. Both kinds of change can break downstream queries even when every individual
+value is fine.
+
+Row-level checks are also sent to the database. Here we check whether every flight has a departure
+time, which finds the cancelled flights, since their `dep_time` is null.
 
 ```{python}
 (
