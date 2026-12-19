@@ -12,6 +12,26 @@ pb.config(report_incl_header=True, report_incl_footer=False)
 ## Building the feature sets
 
 
+```{python}
+def make_batch(nrows, rng, income_scale=1.0):
+    return pl.DataFrame({
+        "age": rng.integers(18, 91, nrows),
+        "income": np.round(np.clip(rng.normal(60000, 15000, nrows), 0, None) * income_scale, 2),
+        "plan": rng.choice(["basic", "pro", "enterprise"], nrows).tolist(),
+    })
+
+training = make_batch(500, np.random.default_rng(7))
+
+serving = make_batch(200, np.random.default_rng(11)).with_columns(
+    pl.when(pl.arange(0, 200) == 0).then(130).otherwise(pl.col("age")).alias("age"),
+    pl.when(pl.arange(0, 200).is_in([5, 6, 7, 8, 9])).then(None).otherwise(pl.col("income")).alias("income"),
+    pl.when(pl.arange(0, 200).is_in([20, 21, 22])).then(pl.lit("trial")).otherwise(pl.col("plan")).alias("plan"),
+)
+
+pb.preview(serving)
+```
+
+
 ## The data and the stakes
 
 
