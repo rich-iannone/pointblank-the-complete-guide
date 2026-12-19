@@ -121,20 +121,17 @@ print("transform ran:", result.transform_output is not None)
 ```
 
 The source contract fails because of the duplicate `A3`, so the pipeline stops. The overall result
-is a failure, and `transform_output` is `None` because the transformation never ran. One thing to
-watch for: in this situation `result.target_passed` reports `True`, even though the target contract
-was never checked (`result.target_validation` is `None`). So when a run might short-circuit, rely on
-`result.passed` rather than `target_passed`.
+is a failure, and `transform_output` is `None` because the transformation never ran. The target
+contract was never checked, so `result.target_validation` is `None`. In this situation
+`result.target_passed` is `True`, since it reports a failure only for a target that was checked and
+failed. So when a run might short-circuit, rely on `result.passed` rather than `target_passed`.
 
-A contract's `on_violation` field from @sec-data-contracts decides how a failure is reported. It can
-be `"warn"`, `"raise"`, or `"log"`. Both contracts here use the default, `"warn"`, so the failure
-above also issued a Python warning saying that contract `raw_orders` was violated. (We hide those
-warnings in the book's output with `#| warning: false`.) With `"log"`, the message goes to Python's
-logging system instead. Be aware that `run()` does not let a `"raise"` setting stop your program. It
-catches the error and simply short-circuits (or, for the target contract, carries on). The error
-does come through when you check one contract with the pipeline's `validate_source()` or
-`validate_target()` methods, which raise a `RuntimeError`. After `run()`, check `result.passed` and
-raise an error yourself if you want the program to stop.
+A contract's `on_violation` field from @sec-data-contracts decides what happens when it fails. It
+can be `"warn"`, `"raise"`, or `"log"`. Both contracts here use the default, `"warn"`, so the
+failure above also issued a Python warning saying that contract `raw_orders` was violated. (We hide
+those warnings in the book's output with `#| warning: false`.) With `"log"`, the message goes to the
+`pointblank.contract` logger of Python's logging system instead. With `"raise"`, a failing contract
+stops the run with a `ContractViolationError`. Here is the same source contract with that setting.
 
 ```{python}
 guarded = pb.Pipeline(
