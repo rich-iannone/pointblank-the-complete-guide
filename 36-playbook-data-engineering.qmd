@@ -54,6 +54,32 @@ reference_schema = pb.Schema(tbl=flights)
 ## Enforcing quality at boundaries
 
 
+```{python}
+flights_pl = pb.load_dataset(dataset="nycflights", tbl_type="polars")
+
+source = pb.Contract(
+    name="raw_flights", direction="source",
+    steps=[pb.Step("col_vals_not_null", columns="carrier"),
+           pb.Step("col_vals_gt", columns="distance", value=0)],
+)
+target = pb.Contract(
+    name="clean_flights", direction="target",
+    steps=[pb.Step("col_vals_not_null", columns="dep_time"),
+           pb.Step("col_vals_gt", columns="distance", value=0)],
+)
+
+def drop_cancelled(df):
+    return df.filter(pl.col("dep_time").is_not_null())
+
+pipeline = pb.Pipeline(source=source, target=target)
+result = pipeline.run(data=flights_pl, transform=drop_cancelled)
+
+print("source passed:", result.source_passed)
+print("target passed:", result.target_passed)
+print("rows in:", flights_pl.height, "rows out:", result.transform_output.height)
+```
+
+
 ## Day two: a partial load
 
 
