@@ -75,6 +75,12 @@ print("average income above the band:", bool(result.n_failed(i=3, scalar=True)))
 ```
 
 
+```{python}
+drift = pb.DataScan(serving_skewed).compare(pb.DataScan(training))
+drift.to_dict()["drift_scores"]["income"]
+```
+
+
 ## What to watch for
 
 
