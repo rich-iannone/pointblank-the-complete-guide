@@ -84,6 +84,11 @@ orphan. Here we use the demographics subject IDs as the set of allowed values fo
 )
 ```
 
+The extract shows subject `S1-099`, who has a lab result but no demographics record. Neither table
+looks wrong on its own, so no single-dataset check could find this. You could also write this check
+with `col_vals_in_table()` from @sec-advanced-validation, and for a full set of SDTM datasets,
+`SubmissionPackage.validate_conformance(engine="validate")` from @sec-cdisc-conformance runs checks
+like this across every domain.
 
 ## Submission conformance
 
