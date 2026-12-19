@@ -30,6 +30,10 @@ the next chapter.
 
 ### Recording steps
 
+A `Steps` object has the validation methods of `Validate`, with the same arguments, but each call
+only records a step. Here are 2 collections for customer data. The first covers identifiers, where
+each customer ID must be present and appear only once, and the second covers contact details, where
+an email address must look like one and the country must be one of 3 codes.
 
 ```{python}
 import polars as pl
