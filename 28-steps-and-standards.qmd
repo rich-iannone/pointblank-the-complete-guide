@@ -488,6 +488,14 @@ Applying the standard validates both.
 print(dim_standard.apply(warehouse))
 ```
 
+The `pb.everything()` selector expanded the second step into one step for each column, so each table
+has 4 steps. The missing email address fails `marts.dim_customers`, and since this standard has no
+thresholds, the status is a plain failure rather than a threshold level. The `marts.dim_products`
+table passed every step.
+
+The selector given to `apply()` takes precedence over the standard's own, which makes it easy to
+point a standard at other tables for a one-off check. Here we check the raw tables for duplicate
+rows and missing values too.
 
 ```{python}
 dim_standard.apply(warehouse, applies_to=pb.tbl_starts_with("raw_")).failing_tables()
