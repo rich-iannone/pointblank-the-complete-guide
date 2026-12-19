@@ -91,6 +91,19 @@ print("target passed:", result.target_passed)
 print("rows in:", flights_pl.height, "rows out:", result.transform_output.height)
 ```
 
+Both contracts pass. The source contract confirms that the raw data has a carrier and a positive
+distance on every row, the transformation removes the 8,255 cancelled flights (leaving 328,521), and
+the target contract confirms that every remaining row has a departure time. Because these rules are
+contracts, they can be saved and versioned in the repository alongside the pipeline code, so what
+each stage is expected to produce is written down rather than only implied by the code. If a later
+change to the transformation let a missing departure time through, the target contract would fail
+before the data moved downstream.
+
+A contract only checks what it states, though. The cleaned output still has 458 rows with no arrival
+time (`arr_time`), which are flights that departed but did not arrive at their destination as
+scheduled. The target contract does not mention `arr_time`, so it does not notice them. Whether that
+is a problem depends on what the next stage expects, and if it needs an arrival time, the contract
+should say so.
 
 ## Day two: a partial load
 
