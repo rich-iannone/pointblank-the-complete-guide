@@ -389,6 +389,9 @@ email_standard.to_yaml(standards_dir / "email-fields.yaml")
 pb.Standard.from_yaml(standards_dir / "email-fields.yaml") == email_standard
 ```
 
+The `to_yaml()` method created the `standards` directory, since it didn't exist yet, and the
+standard read from the file is equal to the one we wrote. The `from_dict()` and `to_dict()` methods
+do the same with a Python dictionary, for standards kept in some other store.
 
 ### A registry of standards
 
