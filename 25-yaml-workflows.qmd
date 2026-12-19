@@ -354,6 +354,11 @@ steps:
 pb.yaml_interrogate(coded_ages, set_tbl=survey).n_failed()
 ```
 
+The results match the ones from @sec-missing-data. The range check passes every row, since the codes
+and the null are set aside as missing values. The missing rate of 0.4 is under the limit of 0.5, and
+the only failure is the plain null in the `col_missing_coded()` step, which has no documented
+reason. A step can also give its spec inline, as a mapping under `missing:`, which is simpler when a
+spec is used only once.
 
 ## Python code in a plan
 
