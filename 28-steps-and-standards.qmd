@@ -365,6 +365,12 @@ print(result.not_applicable_tables())
 print(result.above_threshold(level="error"))
 ```
 
+The `passed` attribute is `True` only when every applicable step of every table had no failing rows
+and every table could be read, so thresholds play no part in it. For a verdict by threshold level,
+`above_threshold()` says whether any table reached the level given, which here it did. A
+`StandardResult` is a kind of the `MultiValidate` object from @sec-quality-over-time, with a run for
+each table, so the tools of that chapter work on it too. The health score of each table shows how
+far it is from meeting the standard.
 
 ```{python}
 result.get_health_score(by="tbl_name")
