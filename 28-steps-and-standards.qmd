@@ -456,5 +456,10 @@ a registry. The data contract of the next chapter is an agreement about one part
 adds a schema to the steps, names the table's owner and consumers, and is checked where the table
 passes from the team that produces it to the teams that use it.
 
+The 3 work together. A standard can take its steps from a collection, since `steps=` accepts a
+`Steps` object, and a contract compiled into a plan is an ordinary validation, so collections can be
+added to it with `add_steps()`. A common arrangement is a registry of standards for the rules that
+hold everywhere, contracts for the few tables that other teams depend on, and collections for the
+checks that the code of several pipelines shares.
 
 ## Summary
