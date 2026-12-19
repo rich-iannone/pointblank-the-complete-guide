@@ -101,6 +101,13 @@ for item in report.issues()[:3]:
     print(f"{item['rule_id']}: {item['message']}")
 ```
 
+Of the 426 rules, 408 pass, 6 fail, and 12 do not apply. Four of the failures are variables the
+rules require in `DM` that our table does not have, such as `RACE`, `ETHNIC`, `AGE`, and the
+reference start and end dates. The other two are whole domains the study is missing (`TS` and
+`TA`). Each issue has a rule ID that a reviewer can look up. This shows the difference between the
+two kinds of check: our `DM` table passes the template check, but the conformance rules expect more
+variables than the template requires. For teams that review conformance in a spreadsheet, the
+report can be saved with `to_excel()`.
 
 ## Day two: a controlled-terminology regression
 
