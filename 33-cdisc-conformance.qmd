@@ -109,8 +109,8 @@ that works in Excel.
 ## Checking relationships across datasets
 
 Some requirements only make sense across datasets, and the `SubmissionPackage` object handles them.
-You build it from the same dictionary of datasets, and it can answer questions that involve more than
-one domain.
+You build it from the same dictionary of datasets, and it can answer questions that involve more
+than one domain.
 
 ```{python}
 package = pb.SubmissionPackage(datasets=study, standard="sdtmig", standard_version="3.4")
