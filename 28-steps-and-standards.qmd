@@ -147,6 +147,22 @@ customer_rules = pb.Steps([pb.Step(method, **args) for method, args in rules])
 print(customer_rules)
 ```
 
+The listing is the same as for a collection built with method calls, and `customer_rules` can be
+added to any plan with `add_steps()`. A plan can be a source of steps too. Given a `Validate`
+object, `add_steps()` copies its steps as they were defined, whether or not it was interrogated,
+which turns a plan written for one table into the starting point of a plan for another.
+
+A few methods can't be recorded in a collection. These are the aggregate methods of
+@sec-aggregate-validations (`col_sum_*()`, `col_avg_*()`, and `col_sd_*()`), along with
+`specially()` and `prompt()`, and they are added to the plan directly instead.
+
+::: {.callout-warning}
+## Adding to a collection changes it
+Each method of a `Steps` object adds a step to the object it's called on and returns that same
+object. So `extended = id_checks.col_vals_gt(columns="customer_id", value=0)` adds the step to
+`id_checks` as well, and every plan that uses `id_checks` from then on gets it. To build variations,
+keep the shared parts in separate collections and add several of them to a plan.
+:::
 
 ## Standards for kinds of tables
 
