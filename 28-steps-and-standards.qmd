@@ -324,6 +324,9 @@ Standard.apply(
 )
 ```
 
+The `source=` can be a dictionary of tables, a database, or a directory of files, and an
+`applies_to=` selector given here takes the place of the standard's own. We start with a dictionary
+of our 4 tables, keyed by their names.
 
 ```{python}
 tables = {"customers": customers, "orders": orders, "refunds": refunds, "regions": regions}
