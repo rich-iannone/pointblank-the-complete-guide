@@ -548,6 +548,7 @@ line.
 
 ### Writing a standard to YAML
 
+The `to_yaml()` method returns a standard as YAML text, or writes it to a file when given a path.
 
 ```{python}
 print(email_standard.to_yaml())
