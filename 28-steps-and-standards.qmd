@@ -53,6 +53,12 @@ contact_checks = (
 print(contact_checks)
 ```
 
+Printing a collection lists its steps in order, each with the arguments that differ from the
+method's defaults, and `len(contact_checks)` gives the number of steps, which is 2. No table is
+involved yet, so nothing has been checked. Since the methods have the same signatures as those of
+`Validate`, a misspelled argument is caught where the collection is written. Calling
+`pb.Steps().col_vals_not_null(column="email")` raises a `TypeError` that asks whether we meant
+`columns`, so the mistake never reaches a plan that runs at night.
 
 ### Adding steps to a validation
 
