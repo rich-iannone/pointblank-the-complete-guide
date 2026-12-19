@@ -539,6 +539,12 @@ standard. The `find_tables()` method shows what a run will cover before any tabl
 
 ## Standards as files
 
+A standard written in Python lives in one team's code. The rules it holds usually belong to more
+than one team, though, and they change through review: someone proposes a stricter email pattern,
+others agree, and the change takes effect everywhere at once. Standards can be saved as YAML files,
+which makes them data that can be reviewed and versioned like any other change. This section saves
+and reads a standard, collects several in a registry, and applies the registry from the command
+line.
 
 ### Writing a standard to YAML
 
