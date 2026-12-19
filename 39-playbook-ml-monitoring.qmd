@@ -11,6 +11,10 @@ pb.config(report_incl_header=True, report_incl_footer=False)
 
 ## Building the feature sets
 
+There are two tables. The training set (500 rows) shows what normal data looks like, and the serving
+batch (200 rows) is new data that a deployed model is about to make predictions on. The serving batch
+has problems of the kind a production feature pipeline can introduce: an age of 130, five missing
+incomes, and three rows with a plan category, `"trial"`, that the model was never trained on.
 
 ```{python}
 def make_batch(nrows, rng, income_scale=1.0):
