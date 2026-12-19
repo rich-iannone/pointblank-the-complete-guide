@@ -8,6 +8,11 @@ pb.config(report_incl_header=True, report_incl_footer=False)
 ```
 
 
+```{python}
+flights = pb.load_dataset(dataset="nycflights", tbl_type="duckdb")
+print("rows:", pb.get_row_count(flights), "columns:", pb.get_column_count(flights))
+```
+
 ## Validating at scale
 
 
