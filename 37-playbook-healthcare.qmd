@@ -111,6 +111,10 @@ report can be saved with `to_excel()`.
 
 ## Day two: a controlled-terminology regression
 
+The workflow above is meant to run on every data cut, and here is why. Suppose a change in data
+entry means the next cut records one subject's sex with an invalid code, `"Z"`. The template plan
+does not catch it, because, as @sec-clinical-cdisc explained, it does not check every controlled
+terminology list.
 
 ```{python}
 dm_cut2 = dm.with_columns(pl.Series("SEX", ["M", "F", "F", "M", "F", "M", "F", "Z"]))
