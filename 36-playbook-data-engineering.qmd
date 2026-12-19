@@ -60,6 +60,11 @@ expensive on a large live table.
 
 ## Enforcing quality at boundaries
 
+On a platform, the natural places to validate are where data goes into and comes out of a
+transformation, which is what the contracts of @sec-data-contracts and the pipelines of
+@sec-pipelines are for. The transformation here removes the cancelled flights. The source contract
+describes the raw data, and the target contract requires every row of the cleaned output to have a
+departure time. The pipeline uses the Polars version of the dataset.
 
 ```{python}
 flights_pl = pb.load_dataset(dataset="nycflights", tbl_type="polars")
