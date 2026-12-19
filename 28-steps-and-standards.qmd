@@ -188,6 +188,12 @@ email_standard = pb.Standard(
 email_standard
 ```
 
+The summary shows the name, the version, the number of steps, and the tables the standard applies
+to, which is `tbl_everything()` since we gave no selector. The steps don't name a column. They use
+the `pb.matches()` selector from @sec-column-validations, which is resolved against the columns of
+each table in turn. So the same step checks the `email` column of one table and the `customer_email`
+column of another. The thresholds mix the 2 kinds that @sec-thresholds-actions describes. A single
+failing row is a warning, and a quarter of the rows failing is an error.
 
 ### Trying it on one table
 
