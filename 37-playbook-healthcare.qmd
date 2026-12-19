@@ -185,3 +185,7 @@ check of lab subject IDs against the demographics table finds orphaned records. 
 `validate_sdtmig()` runs the conformance rules, with `issues()` and `to_excel()` for reviewing and
 sharing the results.
 
+The day-two cut shows why this should run on every delivery: an invalid code that the template plan
+misses is caught by a plan with an added check, in the same cut that introduced it. This playbook
+covers trial data headed for a regulator, but a lot of health data comes from routine care instead.
+The next playbook, @sec-playbook-rwe, turns to this real-world data.
