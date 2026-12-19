@@ -577,6 +577,10 @@ steps:
     value: 40
 ```
 
+Each entry is written as `override /pointblank/...`, with the leading slash, because Pointblank's
+base configuration already has a place for each of its groups and the file replaces the empty
+default. The `_self_` entry puts the file's own keys after the selected options, so that the file
+has the last word. The `hydra_compose()` function shows the plan that results.
 
 ```{python}
 import yaml
