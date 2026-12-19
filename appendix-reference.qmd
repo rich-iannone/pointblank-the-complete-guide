@@ -251,3 +251,26 @@ hands.
 
 ## Test data and clinical data
 
+These tools generate data for testing plans, and validate clinical trial data against the CDISC
+standards.
+
+| To... | Use | See |
+|---|---|---|
+| generate data from a description of its columns | `pb.generate_dataset()` with `int_field()`, `string_field()`, and so on | @sec-test-data-generation |
+| set the type of a generated column | `dtype=` on `int_field()` or `float_field()` | @sec-test-data-generation |
+| add a set of realistic person columns | `pb.profile_fields()` | @sec-test-data-generation |
+| generate names and places from other countries | `country=` on `generate_dataset()` | @sec-test-data-generation |
+| build a generation schema from a real table | `pb.schema_from_tbl()` | @sec-test-data-generation |
+| list the built-in CDISC templates | `pb.list_sdtm_domains()`, `pb.list_adam_datasets()`, `pb.get_sdtm_domain()` | @sec-clinical-cdisc |
+| validate an SDTM domain | `pb.validate_sdtm()`, `pb.validate_sdtm_structure()` | @sec-clinical-cdisc |
+| validate an ADaM dataset | `pb.validate_adam()` | @sec-clinical-cdisc |
+| see or import the metadata of a standard | `pb.sdtm_to_metadata()`, `pb.import_metadata()` | @sec-clinical-cdisc |
+| check a submission against the SDTMIG rules | `pb.validate_sdtmig()` | @sec-cdisc-conformance |
+| list each record that fails a conformance rule | `findings_df()` | @sec-cdisc-conformance |
+| share conformance results as a spreadsheet | `to_excel()` | @sec-cdisc-conformance |
+| find subjects that are missing from demographics | `orphan_ids()` on a `pb.SubmissionPackage` | @sec-cdisc-conformance |
+| check links between clinical datasets | `validate_conformance(engine="validate")` | @sec-cdisc-conformance |
+| run the official CDISC rules engine | `pb.validate_cdisc_submission()` | @sec-cdisc-conformance |
+
+Terms used throughout these tables, such as test unit, threshold, and segment, are defined in
+@sec-appendix-glossary.
