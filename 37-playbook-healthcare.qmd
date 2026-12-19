@@ -7,6 +7,12 @@ import polars as pl
 pb.config(report_incl_header=True, report_incl_footer=False)
 ```
 
+In healthcare and life sciences, a clinical dataset that does not follow the required standards
+can delay a drug program, and the standards are strict. This playbook takes a small clinical study
+from its raw datasets through checks on coded missing values and on links between datasets, to a
+conformance report. It then shows a second data delivery (a "data cut") where a change in data entry
+introduces a problem that only a strengthened plan catches. It brings together the clinical chapters
+(@sec-clinical-cdisc and @sec-cdisc-conformance) and the missing data chapter (@sec-missing-data).
 
 ## Building the study
 
