@@ -128,6 +128,12 @@ print("plan with SEX codelist passes:",
         .interrogate().all_passed())
 ```
 
+The template plan still passes, while the plan with the added `SEX` check catches the `"Z"`. The
+generated plan is a starting point, and a submission-ready validation adds the controlled terminology
+and study-specific checks on top of it. Because the strengthened plan runs on every cut, the problem
+is caught in the cut that introduced it, not weeks later in a reviewer's findings. Controlled
+terminology also has versions, so the allowed values a check uses must match the terminology version
+the study uses, or the check will report problems that are not real.
 
 ## Automation and what to watch for
 
