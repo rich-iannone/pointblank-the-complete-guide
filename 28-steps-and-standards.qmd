@@ -676,6 +676,7 @@ them, as `find_tables()` does.
 pb standard tables standards/ --source landing/
 ```
 
+The `apply` subcommand applies the registry, and `--fail-on` turns its verdict into an exit code.
 
 ```bash
 pb standard apply standards/ --source landing/ --fail-on error
