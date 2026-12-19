@@ -126,6 +126,10 @@ support_tickets = pl.DataFrame({
 
 ### Steps as data
 
+Behind every recorded step is a `Step` object, which stores a method name and its arguments as data.
+A `Step` can also be made directly, and a list of them can start a collection. This is how a
+collection is built from rules that live outside Python code, in a configuration file or a table of
+rules kept by another team.
 
 ```{.python filename="Class signature"}
 pb.Step(
