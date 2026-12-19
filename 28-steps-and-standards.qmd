@@ -209,6 +209,9 @@ failing row is a warning, and a quarter of the rows failing is an error.
 
 ### Trying it on one table
 
+Here are 4 tables from a small shop, each with its address column under a different name, if it has
+one at all. The `orders` table has a missing address and a malformed one, the `refunds` table has an
+address written out in words and a negative refund, and the `regions` table has no addresses.
 
 ```{python}
 customers = pl.DataFrame({
