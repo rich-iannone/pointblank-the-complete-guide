@@ -16,6 +16,18 @@ print("rows:", pb.get_row_count(flights), "columns:", pb.get_column_count(flight
 ## Validating at scale
 
 
+```{python}
+(
+    pb.Validate(flights, tbl_name="flights", label="Warehouse structural checks")
+    .row_count_match(count=336776)
+    .col_count_match(count=18)
+    .col_vals_not_null(columns="carrier")
+    .col_vals_gt(columns="distance", value=0)
+    .interrogate()
+)
+```
+
+
 ## Regression-testing the schema
 
 
