@@ -242,6 +242,16 @@ its own `--help`.
 
 These tools write checks once and use them in many plans and on many tables.
 
+| To... | Use | See |
+|---|---|---|
+| record steps once to use in many plans | `pb.Steps` | @sec-steps-and-standards |
+| add a collection of steps to a plan | `add_steps()`, with `columns_map=` for tables that name columns differently | @sec-steps-and-standards |
+| store a single step as data | `pb.Step` | @sec-steps-and-standards |
+| define the checks for a kind of table | `pb.Standard` with `applies_to=` | @sec-steps-and-standards |
+| choose tables by name or by schema | `pb.tbl_starts_with()`, `pb.tbl_ends_with()`, `pb.tbl_contains()`, `pb.tbl_matches()`, `pb.tbl_everything()`, `pb.in_schema()` | @sec-steps-and-standards |
+| see which tables a standard covers | `find_tables()` | @sec-steps-and-standards |
+| apply a standard to many tables | `apply()`, then `failing_tables()` and `not_applicable_tables()` on the result | @sec-steps-and-standards |
+| apply every standard in a directory | `pb.StandardsRegistry` with `apply_all()` | @sec-steps-and-standards |
 
 ## Contracts and pipelines
 
