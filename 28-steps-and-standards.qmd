@@ -651,6 +651,9 @@ results = registry.apply_all(tables)
 {name: result.failing_tables() for name, result in results.items()}
 ```
 
+The email standard fails the same 2 tables as before. The ID standard fails `orders`, which has an
+order with no customer ID, and the amount standard fails `refunds` for its negative refund. Each
+result has its own report and scores, so each team can look at the standard it owns.
 
 ### From the command line
 
