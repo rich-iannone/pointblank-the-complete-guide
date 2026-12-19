@@ -167,6 +167,17 @@ pb.Standard(
 )
 ```
 
+The `name=` is a short name for the standard, and it becomes part of the label of every validation
+the standard makes. The `steps=` are a list of `Step` objects or a `Steps` collection, and they can
+use any validation method, the aggregate ones included. The `applies_to=` argument is a table
+selector, which we come to later in this section. Without one, a standard covers every table of the
+source it's applied to. The `version=`, `owner=`, and `consumers=` arguments are the standard's
+governance metadata, saying which revision it is, who looks after it, and who depends on the tables
+meeting it. A `description=` can explain its purpose at more length, and `thresholds=` sets the
+thresholds of each table's validation.
+
+Our first standard is for email columns, wherever they appear. An address must be present and must
+look like an address.
 
 ```{python}
 email_standard = pb.Standard(
