@@ -83,6 +83,20 @@ print("rows in:", flights_pl.height, "rows out:", result.transform_output.height
 ## Day two: a partial load
 
 
+```{python}
+partial_load = flights_pl.head(300000)
+
+(
+    pb.Validate(partial_load, tbl_name="flights", label="Nightly load check",
+                thresholds=pb.Thresholds(warning=1))
+    .row_count_match(count=336776)
+    .col_count_match(count=18)
+    .col_vals_not_null(columns="carrier")
+    .interrogate()
+)
+```
+
+
 ## Freshness, observability, and automation
 
 
