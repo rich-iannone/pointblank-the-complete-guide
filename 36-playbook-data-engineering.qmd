@@ -50,6 +50,13 @@ reference_schema = pb.Schema(tbl=flights)
 )
 ```
 
+Here `pb.Schema(tbl=flights)` builds the reference schema from the table itself, so the check
+passes. In practice you would save the reference schema in your repository and check each new load
+against it, so a column that is renamed or changes type upstream makes the plan fail. If `tailnum`
+were dropped, for example, the schema check would fail even though the remaining columns are all
+fine. The `tbl_match()` method from @sec-table-validations goes further and compares every value
+against a fixed reference table. That works well for a regression test on a small fixture, but it is
+expensive on a large live table.
 
 ## Enforcing quality at boundaries
 
