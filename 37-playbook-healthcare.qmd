@@ -69,6 +69,15 @@ pb.Validate(lab, tbl_name="lab", label="Coded missingness").col_missing_coded(
 ## Submission conformance
 
 
+```{python}
+report = pb.validate_sdtmig({"DM": dm})
+print("status counts:", report.summary()["status_counts"])
+
+for item in report.issues()[:3]:
+    print(f"{item['rule_id']}: {item['message']}")
+```
+
+
 ## Day two: a controlled-terminology regression
 
 
