@@ -107,6 +107,11 @@ should say so.
 
 ## Day two: a partial load
 
+The hardest failures to notice are the ones where nothing looks wrong, and a partial load is a
+common example. An overnight job is interrupted and delivers only part of the table, but every row
+it did deliver is valid, so row-level checks pass until a downstream report comes up short. A
+`row_count_match()` check catches this directly. Here the partial load is the first 300,000 rows,
+and the plan uses a count threshold of 1, so any failure reaches the warning level.
 
 ```{python}
 partial_load = flights_pl.head(300000)
