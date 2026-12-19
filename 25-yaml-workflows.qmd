@@ -708,6 +708,15 @@ so a rule kept in a collection checks the same thing whether a YAML plan or a Py
 
 ### More on composition
 
+A few more features round out composition. Options are looked up in the plan's own directory, in a
+directory given with `config_dir=`, and in the config trees of installed packages, so a team can
+publish its collections as a Python package. A file with the same name as one of Pointblank's own
+options is refused, so a local `strict.yaml` can't replace the built-in preset by accident. Hydra's
+`${oc.env:NAME}` interpolation reads an environment variable, which helps when a path or a label
+differs between machines. It can read any variable, secrets included, so compose only plans you
+trust. A mapping with a `_target_` key builds a Python object, and since that runs Python code, it
+needs `allow_python=True`.
+
 
 ```{python}
 #| include: false
