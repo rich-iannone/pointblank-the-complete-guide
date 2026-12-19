@@ -554,6 +554,17 @@ The `to_yaml()` method returns a standard as YAML text, or writes it to a file w
 print(email_standard.to_yaml())
 ```
 
+The fields of the standard are under a top-level `standard:` key, with the steps as a list of method
+names and their arguments. A selector is written as a `python:` block, here `pb.matches('email')`,
+and the `applies_to=` of a standard is written the same way. For `dim_standard`, it is
+`pb.in_schema('marts') & pb.tbl_starts_with('dim_')`. A step with no arguments is just its method
+name, as `rows_distinct` is in that standard.
+
+When a standard is read back, Python code that only calls the selector functions with literal
+arguments, and combines them with the 4 operators, is read without being run. Any other code, such
+as a `pre=` function, is only run with `allow_python=True`, the rule that @sec-yaml-workflows
+describes for validations in YAML. A standard from a file is then as safe to read as the selectors
+in it. Here we write the email standard to a file in a scratch directory and read it back.
 
 ```{python}
 import tempfile
