@@ -424,6 +424,12 @@ steps:
 pb.yaml_interrogate(dated).n_failed()
 ```
 
+The plan runs without `allow_python=True`, because building a date runs nothing else, and all 13
+dates are on or after January 1, 2016. This gives a simple rule for plans that will be shared. Write
+a check with a helper when there is one, so the plan stays plain configuration that anyone can run,
+and keep Python code for the checks that need it. Before running a plan that someone else wrote with
+`allow_python=True`, read the code in it. The `pb run` command follows the same rule and has an
+`--allow-python` option (@sec-command-line).
 
 ## Reducing repetition with anchors
 
