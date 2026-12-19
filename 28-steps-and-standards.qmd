@@ -681,6 +681,24 @@ pb standard tables standards/ --source landing/
 pb standard apply standards/ --source landing/ --fail-on error
 ```
 
+For each standard, the command prints its verdict and a table with a row for each table, giving its
+number of steps, how many passed and failed, its health score, and the highest threshold level it
+reached. For the email standard, `orders` has a health score of 70% and `refunds` one of 75%, both
+at the error level, while `customers` scores 100% and `regions` is marked as not applicable. Since a
+table reached the error level, the command exits with a status of 1, which fails the scheduled job
+or the build that ran it. The other levels of `--fail-on` are `critical`, `warning`, and `any`,
+where `any` also counts failing rows below every threshold, steps that couldn't be evaluated, and
+tables that couldn't be read.
+
+The `--source` option takes any kind of source that `apply()` does, such as a glob pattern or a
+connection string like `duckdb:///warehouse.ddb`, and it can be given more than once for several
+files. The `STANDARD` argument can be a single YAML file instead of a directory. With
+`--output-html reports/` (or `-o`), the report of each standard is saved in the directory, named by
+the standard. With `--write-results results/`, a results file is written for each table's
+validation, in a subdirectory for each standard, so the `pb report` command of
+@sec-quality-over-time can follow every table over time. The `--allow-python` option runs Python
+code in the standards beyond the selectors, and as with `allow_python=True`, it is only for
+standards we trust.
 
 ## Steps, standards, and contracts
 
