@@ -150,6 +150,13 @@ partial_load = flights_pl.head(300000)
 )
 ```
 
+The row count check fails and reaches the warning level, because the load has 300,000 rows instead
+of 336,776. The column count and the completeness check both pass, since the rows that did arrive
+are fine. That combination is the sign of a truncated load. In this data, the missing 36,776 rows
+are all 27,574 flights from September and the last 9,202 from August, so a monthly report built on
+this load would be badly wrong while every row-level check stayed green. A dropped or renamed column
+behaves in a similar way: `col_schema_match()` fails while the remaining columns still pass their
+checks. Structural checks are what catch these platform-level problems.
 
 ## Freshness, observability, and automation
 
