@@ -279,6 +279,15 @@ print(result.above_threshold(level="error"))
 result.get_health_score(by="tbl_name")
 ```
 
+The `customers` table scores 100, and the 2 failing tables score 70 and 75. The `regions` table is
+missing from the dictionary because it has no applicable steps to score. The validation of any one
+table is available by name, as in `result["orders"]`, with every method of a `Validate` object, from
+`get_step_report()` to `get_data_extracts()`. The `get_scorecard()` and `get_dataframe()` methods
+also work as they do in @sec-quality-over-time, and `write_results()` can save each table's
+validation to follow the tables over time.
+
+A selector makes a step optional for tables that lack the column, but a column named with a string
+is required. This standard checks the customer ID of every table by name.
 
 ```{python}
 key_standard = pb.Standard(
