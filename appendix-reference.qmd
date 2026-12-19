@@ -207,6 +207,27 @@ These tools use a language model, either to check the data or to help write a pl
 
 These tools check the data that trains a model and measure what each check does for the model.
 
+| To... | Use | See |
+|---|---|---|
+| train without the failing rows, or weight rows by their score | `get_row_flags()` | @sec-training-data |
+| check that splits share no rows and have the same labels and distributions | `pb.check_splits()` | @sec-training-data |
+| see the rows that two splits share | `get_overlap()` | @sec-training-data |
+| check synthetic data against the real data it imitates | `pb.check_synthetic()` | @sec-training-data |
+| see the synthetic rows that copy the real ones | `get_copies()` | @sec-training-data |
+| compare the metrics of a training run with reference runs | `col_vals_within_runs()` | @sec-training-data |
+| find spikes in logged metrics | `col_vals_not_outlier()` | @sec-training-data |
+| write a data card for a dataset | `to_data_card()` | @sec-training-data |
+| measure what each check does for a model | `pb.Ablation` with `drop_each()`, `drop_all()`, and `run()` | @sec-data-ablation |
+| get the effects and verdicts as data | `get_effects()` | @sec-data-ablation |
+| test checks in combination | `drop_all_but_each()`, `shapley()` | @sec-data-ablation |
+| remove the rows of chosen steps, or of each group | `drop_steps()`, `drop_groups()` | @sec-data-ablation |
+| find where a bound or a score cutoff belongs | `sweep_step()`, `sweep_score()` | @sec-data-ablation |
+| find how many bad rows a model tolerates and set thresholds from it | `inject()`, `suggest_thresholds()` | @sec-data-ablation |
+| write an evaluation function for a scikit-learn model | `pb.ablation.sklearn_evaluator()` | @sec-data-ablation |
+| check that a seed controls the training | `check_determinism()` | @sec-data-ablation |
+| train the models somewhere else | `export()`, `load_results()` | @sec-data-ablation |
+| add the results to the report and the data card | `annotate()`, `to_data_card(ablation=)` | @sec-data-ablation |
+| describe an ablation in YAML or compose it with Hydra | `pb.yaml_ablation()`, `pb.hydra_ablation()` | @sec-data-ablation |
 
 ## Text, model scores, and RAG
 
