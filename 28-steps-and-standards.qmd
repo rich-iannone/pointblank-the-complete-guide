@@ -92,6 +92,14 @@ crm_customers = pl.DataFrame({
 )
 ```
 
+The 4 recorded steps became steps 1 to 4 of the plan, in the order the collections were given. Every
+customer has an ID, but ID 103 appears twice, so both of its rows fail the `rows_distinct()` step.
+The address `cy-at-example.net` fails the pattern, and the customer in Brazil has a country code
+outside the set.
+
+A billing system keeps the same customers under other column names. Its ID column is `cust_id`, and
+its address column is `billing_email`. The billing team also wants to hear about any failure at all,
+so every added step gets a warning threshold of 1 failing row.
 
 ```{python}
 billing_accounts = pl.DataFrame({
