@@ -10,6 +10,11 @@ pb.config(report_incl_header=True, report_incl_footer=False)
 
 ## Building the study
 
+The study has a demographics domain and a lab results table for eight subjects. It is small enough
+to read in full, but the demographics table has the variables a real `DM` dataset needs. The lab
+table is simplified to three columns and has two planted problems: one result is a plain null
+instead of a coded reason, and one result belongs to a subject, `S1-099`, who is not in the
+demographics table.
 
 ```{python}
 subjects = [f"S1-{k:03d}" for k in range(1, 9)]
