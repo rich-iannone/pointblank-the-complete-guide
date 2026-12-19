@@ -61,9 +61,18 @@ pb.Validate(lab, tbl_name="lab", label="Coded missingness").col_missing_coded(
 ).interrogate()
 ```
 
+Eight rows pass and one fails: subject `S1-002`, whose lab result is a plain null rather than one of
+the codes. In a submission that expects every missing value to be explained, a null like this is a
+finding, and catching it here means it can be fixed before a reviewer sees it. (In a real SDTM `LB`
+dataset, the original result `LBORRES` is a character column, so a code like `"NI"` can be stored
+in it. Our simplified table uses a numeric column, which can hold a null but not a code.)
 
 ## Traceability across domains
 
+Some problems are between datasets rather than within one. Every lab record should belong to a
+subject in the demographics table, and a lab result for a subject with no demographics record is an
+orphan. Here we use the demographics subject IDs as the set of allowed values for the lab table's
+`USUBJID` column, then pull the failing rows.
 
 ```{python}
 (
