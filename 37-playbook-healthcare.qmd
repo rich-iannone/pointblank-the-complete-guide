@@ -44,11 +44,17 @@ pb.preview(dm)
 
 ## Per-domain structural validation
 
+The first step confirms each domain is well-formed, using the `validate_sdtm()` function from
+@sec-clinical-cdisc, which builds a plan from the domain's template.
 
 ```{python}
 pb.validate_sdtm(dm, domain="DM", label="DM structural validation").interrogate()
 ```
 
+The demographics table passes all 19 steps: the nine required variables are filled in, `DOMAIN` is
+always `"DM"`, and the nine character variables are within their length limits. (There is no date
+check this time, because this table has no date columns.) Running this check on each dataset first
+catches structural problems before the larger conformance check runs.
 
 ## Coded missingness
 
