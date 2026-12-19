@@ -38,6 +38,23 @@ pb.preview(serving)
 ## The validation plan
 
 
+```{python}
+plan = (
+    pb.Validate(serving, tbl_name="serving_features", label="Serving feature checks",
+                thresholds=pb.Thresholds(warning=0.02, error=0.05, critical=0.10))
+    .col_schema_match(schema=pb.Schema(tbl=training), dimension="validity")
+    .col_vals_between(columns="age", left=18, right=90, dimension="validity")
+    .col_vals_in_set(columns="plan", set=["basic", "pro", "enterprise"], dimension="validity")
+    .col_vals_not_null(columns="income", dimension="completeness")
+    .col_avg_ge(columns="income", value=55000, dimension="consistency")
+    .col_avg_le(columns="income", value=65000, dimension="consistency")
+    .interrogate()
+)
+
+plan
+```
+
+
 ## Day two: train-serve skew
 
 
