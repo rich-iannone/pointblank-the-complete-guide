@@ -383,6 +383,9 @@ dim_standard = pb.Standard(
 dim_standard.find_tables(warehouse)
 ```
 
+The selector chose the 2 dimension tables. A table outside the default schema is named with its
+schema, as in `marts.dim_customers`, so that tables of the same name in 2 schemas stay apart.
+Applying the standard validates both.
 
 ```{python}
 print(dim_standard.apply(warehouse))
