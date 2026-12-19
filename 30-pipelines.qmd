@@ -362,9 +362,12 @@ from `get_report()`, and the underlying `Validate` objects for full detail.
 
 By default, the pipeline stops before the transformation if the source contract fails, so bad input
 is never processed. Setting `short_circuit=False` runs the transformation anyway and checks both
-contracts, which helps when you are investigating a failure. The target contract catches problems the
-transformation itself introduces. Each contract's `on_violation` setting decides whether a failure
-warns, raises an error, or logs, although `run()` catches a raised error, so check `result.passed`
-after a run. The data engineering scenario in @sec-playbook-data-engineering shows
-pipelines in a larger example. The next chapter, @sec-test-data-generation, turns from validating
-data to generating it, which is useful for creating test data for a pipeline.
+contracts, which helps when you are investigating a failure. The target contract catches problems
+the transformation itself introduces. Each contract's `on_violation` setting decides whether a
+failure warns, logs, or raises a `ContractViolationError` that stops the run and carries the failing
+validation and the run's result. A pipeline's `thresholds=`, `actions=`, and `label=` apply to both
+sides, and a pipeline file with a `defaults` list is composed with Hydra, with a `checks` list on
+each contract that takes its first steps from shared check collections. The data engineering
+scenario in @sec-playbook-data-engineering shows pipelines in a larger example. The next chapter,
+@sec-test-data-generation, turns from validating data to generating it, which is useful for creating
+test data for a pipeline.
