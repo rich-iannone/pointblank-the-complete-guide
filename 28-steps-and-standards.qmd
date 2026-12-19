@@ -447,5 +447,14 @@ pb standard apply standards/ --source landing/ --fail-on error
 
 ## Steps, standards, and contracts
 
+Pointblank has 3 ways of describing checks apart from the plan itself, and they answer different
+questions. A `Steps` collection is a building block for Python code. It holds checks that several
+plans share, and each plan keeps its own table, thresholds, and actions, and decides which
+collections to add. A `Standard` is a rule for a kind of table. It chooses its own tables, adapts to
+their columns through selectors, carries an owner and a version, and can be kept in YAML and run as
+a registry. The data contract of the next chapter is an agreement about one particular table. It
+adds a schema to the steps, names the table's owner and consumers, and is checked where the table
+passes from the team that produces it to the teams that use it.
+
 
 ## Summary
