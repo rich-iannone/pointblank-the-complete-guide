@@ -804,3 +804,10 @@ Python code, and `validate_yaml()` checks a document's structure before you run 
 `brief`, `active`, and `thresholds` as in Python, missing-value specs can be defined once in a
 `missing_specs` block, and anchors let you reuse values such as thresholds within a file.
 
+A plan can hold Python code in `python:` blocks and in the `expr`, `pre`, and `active` arguments,
+but that code only runs with `allow_python=True`, while the helpers and value constructors always
+work. For sharing between files, Hydra composes a plan from config groups, such as the built-in
+tables and threshold presets, and from check collections of your own, with overrides that change a
+plan for one run. The `hydra_compose()`, `hydra_interrogate()`, and `hydra_steps()` functions
+compose, run, and reuse these parts. The next chapter, @sec-command-line, covers running these plans
+and other validation tasks from the terminal.
