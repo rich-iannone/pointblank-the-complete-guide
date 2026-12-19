@@ -613,6 +613,11 @@ precedence over the file.
 
 ### Check collections
 
+The biggest savings come from sharing steps. A check collection is a file of steps in the
+`pointblank/checks` group, which you write in a `pointblank/checks` directory next to your plans.
+Each collection starts with a `# @package checks.NAME` comment, which gives the collection a name of
+its own, and has a `steps` list. Here are 2 collections, one for the identifier columns and one for
+the revenue rules.
 
 ```{.yaml filename="conf/pointblank/checks/ids.yaml"}
 # @package checks.ids
