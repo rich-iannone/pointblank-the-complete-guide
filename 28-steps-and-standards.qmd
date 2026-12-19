@@ -333,6 +333,21 @@ for name, table in mart_tables.items():
 warehouse.list_tables(), warehouse.list_tables(database="marts")
 ```
 
+The default schema has the 2 raw tables, and `marts` has the other 4. One of the raw tables has a
+problem already, since order 5002 was extracted twice.
+
+Tables are chosen with table selectors, which work like the column selectors of
+@sec-column-validations but test table names. The `pb.tbl_starts_with()`, `pb.tbl_ends_with()`, and
+`pb.tbl_contains()` selectors test the name for a piece of text, `pb.tbl_matches()` tests it against
+a regular expression, and `pb.tbl_everything()` selects every table. All of them ignore case unless
+given `case_sensitive=True`, and they test the bare name of a table, without its schema. The
+`pb.in_schema()` selector picks the tables of a schema. Selectors combine with `&` for tables that
+meet both conditions, `|` for either, `-` for the first but not the second, and `~` for the tables a
+selector leaves out.
+
+Our standard for dimension tables says that each must have unique rows and complete columns. It
+applies to the tables of `marts` whose names start with `dim_`. Before applying it, the
+`find_tables()` method shows which tables it would cover, without reading any of them.
 
 ```{python}
 dim_standard = pb.Standard(
