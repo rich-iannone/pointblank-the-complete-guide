@@ -60,6 +60,17 @@ The method names and argument names are the same as in Python, so there is nothi
 line `tbl: small_table` refers to a built-in dataset by name, so the plan can load its own data. As
 we will see, you can also supply the data when you run the plan.
 
+A plan can also carry the other settings that `Validate` takes, each as a top-level key with the
+name of its argument. The `owner`, `consumers`, and `version` keys record who is responsible for the
+plan and who depends on it, as in the contracts of @sec-data-contracts. The `actions` and
+`final_actions` keys hold the actions of @sec-thresholds-actions, `brief: true` gives every step an
+automatic brief, `lang` and `locale` set the language of the report, and `df_library` chooses
+whether a named dataset is loaded with Polars or Pandas. The `reference` key names the earlier table
+that the aggregate checks of @sec-aggregate-validations compare against, and `history` names the
+directory of past results that the trends of @sec-quality-over-time read. The `missing_specs` key
+holds the missing-value codes of @sec-missing-data, which we come back to later in this chapter, and
+an `ablation` block describes an ablation of the plan's checks (@sec-data-ablation) without changing
+what the plan itself checks.
 
 ## From Python to YAML and back
 
