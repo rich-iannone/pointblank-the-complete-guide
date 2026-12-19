@@ -16,6 +16,14 @@ negative, whatever the table and whatever the column is called in it. When each 
 rules out again, the copies drift apart. One team tightens the email pattern, another never hears
 about it, and a new table arrives with no plan at all.
 
+This chapter covers the 2 ways that Pointblank has of writing rules once and using them in many
+places. The first is the `Steps` object, a collection of steps recorded with the same methods as
+`Validate` but not attached to any table, which a plan takes in with `add_steps()`. The second is
+the `Standard`, which goes further. It holds steps together with a choice of tables, finds those
+tables in a database or a directory each time it runs, and validates every one of them. We then save
+standards as YAML files, collect them in a registry that applies them all at once, and run the
+registry from the command line. A last section compares steps, standards, and the data contracts of
+the next chapter.
 
 ## Collections of steps
 
