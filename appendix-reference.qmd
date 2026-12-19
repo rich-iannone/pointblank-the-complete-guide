@@ -205,6 +205,20 @@ model gives each row.
 
 ## Plans outside Python code
 
+These tools keep a plan in a file, so that it can be reviewed, shared, and run without writing
+Python.
+
+| To... | Use | See |
+|---|---|---|
+| save a plan as YAML | `to_yaml()` | @sec-yaml-workflows |
+| write a plan out as Python code | `to_code()` | @sec-advanced-validation |
+| run a YAML plan | `pb.yaml_interrogate()` | @sec-yaml-workflows |
+| run one YAML plan on different tables | `set_tbl=` on `yaml_interrogate()` | @sec-yaml-workflows |
+| check a YAML file's structure | `pb.validate_yaml()` | @sec-yaml-workflows |
+| turn a YAML plan into Python code | `pb.yaml_to_python()` | @sec-yaml-workflows |
+| run the Python code in a YAML plan | `allow_python=True` | @sec-yaml-workflows |
+| compose a plan from shared parts with Hydra | `pb.hydra_compose()`, `pb.hydra_interrogate()` | @sec-yaml-workflows |
+| use a check collection from YAML in Python | `pb.hydra_steps()` | @sec-yaml-workflows |
 
 ## Running from the terminal
 
