@@ -326,6 +326,7 @@ target:
       value: 0
 ```
 
+Reading the file gives an ordinary pipeline, which runs with the same transformation as before.
 
 ```{python}
 composed = pb.Pipeline.from_yaml("conf/orders_pipeline.yaml")
