@@ -28,6 +28,15 @@ print("rows:", pb.get_row_count(flights), "columns:", pb.get_column_count(flight
 ```
 
 
+```{python}
+(
+    pb.Validate(flights, tbl_name="flights", label="Departure completeness")
+    .col_vals_not_null(columns="dep_time")
+    .interrogate()
+)
+```
+
+
 ## Regression-testing the schema
 
 
