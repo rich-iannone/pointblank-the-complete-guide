@@ -605,6 +605,11 @@ print("standard warnings:", standard_run.warning())
 print("strict warnings:", strict_run.warning())
 ```
 
+Both runs find 74 rows in step 3 with a `session_duration` of 40 or more, 3.7 percent of the 2,000
+rows. That is under the standard warning level of 0.05 but over the strict level of 0.01, so only
+the strict run warns. An override can also set a single value, as in `thresholds.warning=0.02` or
+`steps.1.col_vals_lt.value=60`, which change one number for one run. Overrides always take
+precedence over the file.
 
 ### Check collections
 
