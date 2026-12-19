@@ -76,6 +76,14 @@ The `direction` field marks each contract's role. The two schemas are different 
 transformation changes the data's shape, replacing the integer `amount_cents` with a decimal
 `amount`.
 
+A pipeline can also carry settings that apply to both sides. Its `thresholds=` argument replaces the
+thresholds of each contract, which lets the same contracts be applied more or less strictly in
+different settings, and `actions=` and `final_actions=` attach the actions of
+@sec-thresholds-actions to both validations. The `label=` argument names the pipeline, and each
+validation is labeled with it and its side, as in `"Orders [source]"`. None of these settings
+changes whether a side passes. A side passes only when every test unit passes, so a single failing
+row fails it even when it is well below the warning level.
+
 ## Running the pipeline
 
 The `run()` method takes the data and the transformation function. It checks the data against the
