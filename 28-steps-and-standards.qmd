@@ -123,6 +123,13 @@ support_tickets = pl.DataFrame({
 )
 ```
 
+The plan has 3 steps, 2 from the collections and 1 of its own, and all of them pass. A method name
+in `exclude=` leaves out every step of that method. The list can also hold 1-based positions, but a
+position counts within each collection, so `exclude=[2]` would leave out the second step of both
+collections. Here that happens to be the same 2 steps, though names say more clearly which ones were
+meant. The last option, `active=`, sets whether the added steps run. With `False` they appear in the
+report as inactive steps, and a function such as `pb.has_columns()` from @sec-table-validations
+decides when the plan is interrogated.
 
 ### Steps as data
 
