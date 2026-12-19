@@ -27,6 +27,11 @@ the next chapter.
 
 ## Collections of steps
 
+A plan built from method calls is tied to the table given to `Validate`. Often what we want to share
+is not a plan but a part of one: the checks of customer IDs, say, which belong in the plan of every
+table that has customers in it. The `Steps` object, which @sec-validation-workflow introduced
+briefly, holds such a part. This section covers recording steps, adding them to plans that don't
+quite match the table they were written for, and building collections from data.
 
 ### Recording steps
 
