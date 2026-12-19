@@ -358,6 +358,11 @@ print(dim_standard.apply(warehouse))
 dim_standard.apply(warehouse, applies_to=pb.tbl_starts_with("raw_")).failing_tables()
 ```
 
+The duplicated order fails `raw_orders` in the uniqueness step, and `raw_customers` passes.
+
+Combined selectors follow the precedence of Python's operators, where `-` comes before `&`, and `&`
+comes before `|`. A selector for the fact tables that leaves out the temporary ones shows how this
+plays out.
 
 ```{python}
 fact_tables = pb.in_schema("marts") & pb.tbl_starts_with("fct_") - pb.tbl_ends_with("_tmp")
