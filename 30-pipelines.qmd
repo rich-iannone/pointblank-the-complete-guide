@@ -340,6 +340,11 @@ print("labels:", result.source_validation.label, "|", result.target_validation.l
 print("overall passed:", result.passed)
 ```
 
+The source contract has the 2 steps of the collection, and the target has the same 2 followed by its
+own amount check. The selected `standard` preset became the pipeline's thresholds, and the label
+from the file names both validations. On clean data the run passes. The `overrides=` and
+`config_dir=` arguments of `from_yaml()` work as they do for contracts, so a single file can run
+with strict thresholds in production and lenient ones in development.
 
 ```{python}
 #| include: false
