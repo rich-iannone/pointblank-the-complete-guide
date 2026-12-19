@@ -425,6 +425,9 @@ that each standard would cover.
 registry.find_tables(tables)
 ```
 
+The email and ID standards have no selector, so they cover all 4 tables, and the amount standard
+covers only `orders` and `refunds`. The `apply_all()` method applies every standard and returns a
+`StandardResult` for each one, keyed by the standard's name.
 
 ```{python}
 results = registry.apply_all(tables)
