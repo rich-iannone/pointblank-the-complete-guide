@@ -617,6 +617,11 @@ do the same with a Python dictionary, for standards kept in some other store.
 
 ### A registry of standards
 
+A `StandardsRegistry` reads every standard in a directory and applies them all to a source at once.
+The files of subdirectories are read too, so standards can be grouped by domain or by team. Here we
+add 2 more standards to our directory. The data platform team requires every `*_id` column to be
+complete, and the finance team, in a subdirectory of its own, requires every `*_amount` column of
+the orders and refunds tables to be at least zero.
 
 ```{python}
 pb.Standard(
