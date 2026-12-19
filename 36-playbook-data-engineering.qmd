@@ -160,6 +160,18 @@ checks. Structural checks are what catch these platform-level problems.
 
 ## Freshness, observability, and automation
 
+Two more concerns go beyond a single run. The first is freshness. A feed that has stopped updating
+keeps serving old data that looks perfectly valid, and `data_freshness()` from
+@sec-table-validations checks that the newest timestamp is recent enough. The second is tracking
+quality over time. The OpenTelemetry export of @sec-notifications-observability sends each run's
+results as metrics and traces to the monitoring system that watches the rest of the platform, and
+the health score of @sec-quality-scoring gives a dashboard a single number to follow from run to
+run.
+
+The validations run on a schedule through the command line of @sec-command-line. A `pb run` command
+runs a YAML plan on each load, and `--fail-on error` makes the job fail when quality drops too far,
+in the same way a failing test stops a code deployment. To test the pipeline itself, the data
+generation tools of @sec-test-data-generation can produce realistic input without using real data.
 
 ## What to watch for
 
