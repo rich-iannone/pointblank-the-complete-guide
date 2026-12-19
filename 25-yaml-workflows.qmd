@@ -403,6 +403,12 @@ chat channel, the `namespaces=` argument makes modules available, either as a li
 or as a mapping from an alias to a module name. Like the code itself, `namespaces=` only has an
 effect with `allow_python=True`.
 
+Not everything that starts with `pb.` counts as code. The helpers in the previous section only build
+an object from literal values, so Pointblank recognizes them and uses them without permission. The
+same is true of `pb.load_dataset()`, `pb.ref()`, `pb.baseline()`, `pb.anomaly()`, `pb.seg_group()`,
+and `pb.has_rows()`, of the column selectors of @sec-column-validations, and of the table selectors
+of @sec-steps-and-standards. The constructors for values that YAML has no way to write are allowed
+too, inside a `python:` block. These are `Decimal()`, `ZoneInfo()`, and the `datetime` types.
 
 ```{python}
 dated = """
