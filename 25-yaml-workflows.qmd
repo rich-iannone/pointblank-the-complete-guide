@@ -390,6 +390,10 @@ except Exception as e:
     print(textwrap.fill(f"{type(e).__name__}: {e}", width=88))
 ```
 
+Pointblank refuses to run the plan. Python code in a YAML file can do anything a Python script can,
+from reading and writing files to running commands, so a plan with code is treated like a script and
+runs only when you say that you trust it. The `allow_python=True` argument of `yaml_interrogate()`
+is how you say so.
 
 ```{python}
 pb.yaml_interrogate(with_code, allow_python=True)
