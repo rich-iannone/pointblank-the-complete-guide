@@ -24,7 +24,8 @@ is why it is worth checking both sides rather than only the input.
 
 This chapter covers `pb.Pipeline`, which combines a source contract and a target contract around a
 transformation, and `PipelineResult`, the object a pipeline run returns. Everything here builds on
-the contracts of @sec-data-contracts. Our example is a raw orders feed and a function that cleans it.
+the contracts of @sec-data-contracts. Our example is a raw orders feed and a function that cleans
+it.
 
 ```{python}
 def raw_orders(with_duplicate):
