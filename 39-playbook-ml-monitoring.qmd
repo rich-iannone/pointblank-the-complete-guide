@@ -58,6 +58,23 @@ plan
 ## Day two: train-serve skew
 
 
+```{python}
+serving_skewed = serving.with_columns((pl.col("income") * 1.5).alias("income"))
+
+result = (
+    pb.Validate(serving_skewed, tbl_name="serving_features", label="Serving feature checks",
+                thresholds=pb.Thresholds(warning=0.02, error=0.05, critical=0.10))
+    .col_vals_not_null(columns="income", dimension="completeness")
+    .col_avg_ge(columns="income", value=55000, dimension="consistency")
+    .col_avg_le(columns="income", value=65000, dimension="consistency")
+    .interrogate()
+)
+
+print("missing incomes:", result.n_failed(i=1, scalar=True))
+print("average income above the band:", bool(result.n_failed(i=3, scalar=True)))
+```
+
+
 ## What to watch for
 
 
