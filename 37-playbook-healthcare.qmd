@@ -137,6 +137,16 @@ the study uses, or the check will report problems that are not real.
 
 ## Automation and what to watch for
 
+In production this workflow runs on each data cut through the command line of @sec-command-line,
+so that a structural failure, an uncoded null, an orphaned subject, or an invalid code stops the cut
+from moving forward. Running it on every cut means conformance problems are found as they appear,
+rather than all at once near the submission deadline.
+
+Clinical data has a few pitfalls. Controlled terminology versions must match, as the day-two example
+showed. SAS transport files can store empty strings in a way that different tools read either as
+missing or as blank, which affects the missing-value checks. And links between analysis datasets and
+their source datasets can only be checked across datasets, which is what the cross-dataset checks of
+@sec-cdisc-conformance are for.
 
 ## Summary
 
