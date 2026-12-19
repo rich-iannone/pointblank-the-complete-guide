@@ -666,6 +666,11 @@ A registry is most useful when it runs on a schedule, and the `pb` command-line 
 pb standard list standards/
 ```
 
+It prints a table with a row for each standard, giving its name, version, owner, number of steps,
+the tables it applies to, and its file. A file that can't be read as a standard is an error that
+names the file, so this command also makes a quick check of a registry before a change is merged.
+The `tables` subcommand lists the tables of a source that each standard selects, without reading
+them, as `find_tables()` does.
 
 ```bash
 pb standard tables standards/ --source landing/
