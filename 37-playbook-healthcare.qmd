@@ -40,6 +40,11 @@ pb.preview(dm)
 ## Per-domain structural validation
 
 
+```{python}
+pb.validate_sdtm(dm, domain="DM", label="DM structural validation").interrogate()
+```
+
+
 ## Coded missingness
 
 
