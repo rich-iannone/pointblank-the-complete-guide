@@ -414,6 +414,12 @@ registry = pb.StandardsRegistry(standards_dir)
 registry.list_standards()
 ```
 
+The registry found all 3 standards, in the order of their files, with those of a directory before
+those of its subdirectories. The names of the standards must be unique within a registry, and a
+single standard is available by name, as in `registry["id-columns"]`. Files whose names start with a
+dot are skipped, and so, with a warning, is a YAML file that holds something other than a standard,
+such as a validation or a contract. A registry has its own `find_tables()`, which lists the tables
+that each standard would cover.
 
 ```{python}
 registry.find_tables(tables)
