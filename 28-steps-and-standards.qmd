@@ -289,6 +289,12 @@ key_standard = pb.Standard(
 key_standard.apply(tables).failing_tables()
 ```
 
+The `orders` table fails because of its missing customer ID. The `refunds` and `regions` tables fail
+too, though, because they have no `customer_id` column, so the step can't be evaluated there, and a
+step that can't be evaluated counts as a failure in any validation. The rule of thumb is to use a
+selector for a column that some tables don't have, and a name for a column that every table must
+have. A selector that matches one name exactly, such as `pb.matches("^customer_id$")`, gives the
+first behavior for a single column.
 
 ### Choosing the tables
 
