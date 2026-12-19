@@ -150,6 +150,14 @@ print(customer_rules)
 
 ## Standards for kinds of tables
 
+Collections still leave the choice of tables to us. Each plan names its table and calls
+`add_steps()`, which is fine for 3 tables but not for a warehouse of 200, or for a directory where
+new files keep arriving. What we want there is a rule that says which tables it covers and checks
+them wherever they are. A `Standard` is that rule. Where a data contract (the subject of
+@sec-data-contracts) describes one particular table, a standard describes every table of a kind:
+every email column holds valid addresses, every dimension table has unique rows, every `*_id` column
+is complete. This section writes a standard, tries it on one table, applies it to many, and then
+chooses the tables of a database with selectors.
 
 ### Writing a standard
 
