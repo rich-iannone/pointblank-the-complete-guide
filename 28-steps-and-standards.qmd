@@ -219,6 +219,9 @@ regions = pl.DataFrame({
 })
 ```
 
+Before applying a standard to a whole source, it helps to see what it does to one table. The
+`validate()` method builds the validation of a single table and interrogates it. We show this report
+with its header, since the header carries the label that the standard gives the validation.
 
 ```{python}
 (
