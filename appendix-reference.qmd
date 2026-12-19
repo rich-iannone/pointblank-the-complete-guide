@@ -188,6 +188,20 @@ These tools keep the results of each run and use them to judge the next one.
 
 These tools use a language model, either to check the data or to help write a plan.
 
+| To... | Use | See |
+|---|---|---|
+| have a language model judge each row | `prompt()` | @sec-semantic-validation |
+| have several models judge each row and combine their verdicts | `prompt()` with a list in `model=` and `aggregate=` | @sec-semantic-validation |
+| measure how well a semantic check agrees with a person | `calibrate_prompt()` | @sec-semantic-validation |
+| have a language model draft a plan | `pb.DraftValidation` | @sec-ai-authoring |
+| draft a plan that follows a data dictionary | `attachments=` on `DraftValidation` | @sec-ai-authoring |
+| build a plan from a description | `from_prompt()` | @sec-ai-authoring |
+| revise a plan from an instruction | `pb.EditValidation` | @sec-ai-authoring |
+| find gaps in an existing plan | `suggest_improvements()` | @sec-ai-authoring |
+| review and apply a proposed change | `diff()`, `changed_steps()`, `review()`, `accept()` | @sec-ai-authoring |
+| check the code of a drafted plan yourself | `validate_syntax()` | @sec-ai-authoring |
+| talk through what a table needs | `pb.assistant()` | @sec-ai-authoring |
+| let an AI assistant run validations | the MCP server (`python -m pointblank.mcp`) | @sec-mcp-server |
 
 ## Data for machine learning
 
