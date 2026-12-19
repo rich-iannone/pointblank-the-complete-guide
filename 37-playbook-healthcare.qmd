@@ -43,6 +43,15 @@ pb.preview(dm)
 ## Coded missingness
 
 
+```{python}
+spec = pb.MissingSpec.from_cdisc()
+
+pb.Validate(lab, tbl_name="lab", label="Coded missingness").col_missing_coded(
+    columns="LBORRES", missing=spec
+).interrogate()
+```
+
+
 ## Traceability across domains
 
 
