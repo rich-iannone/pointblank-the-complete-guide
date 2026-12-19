@@ -717,6 +717,12 @@ differs between machines. It can read any variable, secrets included, so compose
 trust. A mapping with a `_target_` key builds a Python object, and since that runs Python code, it
 needs `allow_python=True`.
 
+Composition reaches beyond validation plans. The `pointblank/ablation` group holds ablations, which
+`hydra_ablation()` composes and runs (@sec-data-ablation), and the contracts and pipelines of
+@sec-data-contracts and @sec-pipelines can be composed from a `defaults` list in the same way. From
+the terminal, `pb run` composes a plan that has a `defaults` list and `pb compose` prints the
+composed result (@sec-command-line). The `yaml_interrogate()` function doesn't compose, and given a
+plan with a `defaults` list it raises an error that points to the Hydra functions.
 
 ```{python}
 #| include: false
