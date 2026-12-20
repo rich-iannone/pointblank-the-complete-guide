@@ -701,6 +701,11 @@ which is a good argument for comparing two sources of the same location whenever
 The same spatial functions work in `pb.where()` to limit a step to the rows that meet a spatial
 condition.
 
+The point checks on the stations run in DuckDB too, after `con.create_table("stations", stations)`.
+The bounding-box comparisons and validity checks become SQL, and a country or polygon region is
+cut into the cells of a grid so the database can join each point to the piece of the region it
+might fall in. Since the database view has no CRS, a plan like this one should check the CRS on
+the GeoParquet file itself, as in the previous section.
 
 ### PostGIS and GeoPolars
 
