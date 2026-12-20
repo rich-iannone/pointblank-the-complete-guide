@@ -43,6 +43,11 @@ format, text in the WKT (well-known text) format, a GeoArrow column, or the spat
 database such as DuckDB or PostGIS. Pointblank reads all of these, and the methods in this chapter
 take either form.
 
+The numbers in either form mean nothing without a coordinate reference system (CRS), which says
+what the coordinates measure. A geographic CRS gives positions as angles on the Earth, in degrees
+of longitude and latitude. A projected CRS flattens part of the Earth onto a plane and gives
+positions in metres from an origin. The three that come up in this chapter cover the usual cases.
+
 
 ## A field survey
 
