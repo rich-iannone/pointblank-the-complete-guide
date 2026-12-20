@@ -159,6 +159,11 @@ station_check = (
 station_check
 ```
 
+The report shows the point as `point(lon, lat)` in its COLUMNS cell, and the notes below it explain
+each step. The first step fails 3 stations. S07 and S09 have latitudes beyond 90, and S08 is at
+exactly (0, 0), a spot in the Gulf of Guinea nicknamed Null Island because so many missing
+locations end up there. The step report gives the reason for each failing row in a `pb_reason_`
+column.
 
 ```{python}
 station_check.get_step_report(i=1)
