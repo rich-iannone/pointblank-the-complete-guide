@@ -658,6 +658,11 @@ stations_gp = stations.with_columns(location=gp.point("lon", "lat", crs="EPSG:43
 
 ## Geo steps in YAML and CI
 
+A survey season repeats every year, so the trust keeps its checks as a YAML file
+(@sec-yaml-workflows) that runs whenever new field data is loaded. The geospatial methods work in
+YAML like any others, and the `pb.geo` helpers are written exactly as in Python. They are safe to
+use without `allow_python=True`, as is any region except a table of polygons. A bounding box is a
+list, and a polygon region can be WKT, GeoJSON, or the path of a `.geojson` file.
 
 ```{python}
 stations.write_csv("stations.csv")
