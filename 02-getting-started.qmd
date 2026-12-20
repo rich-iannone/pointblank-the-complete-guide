@@ -41,9 +41,9 @@ pip install "pointblank[postgres]"  # PostgreSQL via Ibis
 The more specialized features each have an extra of their own. The AI-assisted features of
 @sec-ai-authoring and @sec-semantic-validation need the generation extra, which is also the only
 install that brings in the model providers' client libraries, so a core install stays free of them.
-The MCP server of @sec-mcp-server, the scikit-learn evaluator used for data ablation in
-@sec-data-ablation, and the Hydra composition of YAML configs in @sec-yaml-workflows each have an
-extra too.
+The geometry checks of @sec-geospatial-data, the MCP server of @sec-mcp-server, the scikit-learn
+evaluator used for data ablation in @sec-data-ablation, and the Hydra composition of YAML configs in
+@sec-yaml-workflows each have an extra too.
 
 ```{python}
 #| eval: false
