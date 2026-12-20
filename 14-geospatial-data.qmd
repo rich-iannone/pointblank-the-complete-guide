@@ -73,6 +73,14 @@ stations = pl.DataFrame(
 )
 ```
 
+Five of the stations have the faults described at the start of the chapter. S05 lost the minus
+sign of its latitude, which moves it to the North Pacific. S06 was looked up by its region name and
+landed in Wellington, New South Wales, in Australia. S07 has its latitude and longitude swapped,
+S08 had no location and was filled in with (0, 0), and S09 has a misplaced decimal point in its
+latitude. Two of the correct stations are there to test the checks themselves. S04 is on the
+Chatham Islands, which lie east of the 180° meridian, so its longitude of -176.559 is right even
+though it has the opposite sign from every other station. S10 is in Greymouth, on the coast.
+
 
 ```{python}
 import geopandas as gpd
