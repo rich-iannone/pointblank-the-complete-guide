@@ -470,6 +470,10 @@ schema that says `Binary` for it now needs `geometry` instead.
 
 ## Points in areas
 
+A country or a box answers whether a point is in roughly the right place. Many rules are more
+specific. The trust may only survey on land whose owners have signed an access agreement, so every
+count station has to be inside one of the agreed blocks. The region of `col_vals_geo_in_region()`
+can be a table of polygons, and a point passes when it is inside any of them.
 
 ```{.python filename="Method signature"}
 Validate.col_vals_geo_in_region(
