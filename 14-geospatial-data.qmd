@@ -397,6 +397,13 @@ nztm_check = (
 nztm_check
 ```
 
+The CRS step fails, and its note says the column is in EPSG:2193. The region step does not run at
+all. It is marked with an evaluation error, and its note explains that the column is in EPSG:2193
+while the region is in EPSG:4326, so the two cannot be compared until one is transformed to the
+CRS of the other. Coordinates in metres mean nothing against a country drawn in degrees, so rather
+than report counts that look precise but are wrong, the step refuses. A region step whose column
+and region both have a known CRS always gets this protection.
+
 
 ### Where the CRS comes from
 
