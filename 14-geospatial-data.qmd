@@ -653,6 +653,10 @@ validity check as `undecodable`.
 
 ### Geometries in DuckDB
 
+On a database table, the steps run in the database when it has spatial functions, so the
+geometries never leave it. DuckDB's `spatial` extension reads GeoParquet directly. Its geometry
+type carries the CRS (as `GEOMETRY('EPSG:4326')`), which Ibis cannot read at present, so we create
+a view that casts the column to a plain `GEOMETRY`.
 
 ```{python}
 import ibis
