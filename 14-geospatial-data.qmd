@@ -709,6 +709,9 @@ the GeoParquet file itself, as in the previous section.
 
 ### PostGIS and GeoPolars
 
+A PostGIS table works the same way through Ibis, and its `geometry` and `geography` columns keep
+their SRID, so `col_geo_crs_match()` can read it and a region step can protect against a mismatch.
+The example below is not run here, since it needs a server.
 
 ```{python}
 #| eval: false
