@@ -661,6 +661,12 @@ pb run stations.yaml --fail-on any
 
 ## What the checks do not cover
 
+Every geospatial method checks each row on its own, against a fixed region or rule. Two kinds of
+check fall outside that design. One compares a row with the other rows, such as plots that overlap
+or near-duplicate geometries. The other compares a row with a region given in the same row, such as
+a plot's outline and its own recorded centre, which we wrote in SQL for DuckDB above. For a table
+in memory, `specially()` from @sec-advanced-validation handles both, since it runs a function of
+your own on the whole table. Here is an overlap check that uses shapely's spatial index.
 
 ```{python}
 def no_overlaps(df):
