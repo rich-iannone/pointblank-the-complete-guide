@@ -14,7 +14,7 @@ ACTIVATE := source $(VENV)/bin/activate
 # what readers get from PyPI. Bump the pin when the book is updated for a new
 # release. Override for a local editable checkout, for example:
 #   make setup PB_SPEC="-e /path/to/pointblank"
-PB_SPEC ?= pointblank==1.4.0
+PB_SPEC ?= "pointblank[geo]==1.5.0"
 
 .DEFAULT_GOAL := help
 .PHONY: help render preview chapter audit clean setup
@@ -45,5 +45,7 @@ setup: ## Create .venv and install the dependencies needed to render
 	$(ACTIVATE) && pip install jupyter $(PB_SPEC) polars pandas numpy "ibis-framework[duckdb]" duckdb
 	# The machine learning chapters train models with scikit-learn (the `ml` extra), the
 	# YAML chapter composes configs with Hydra (the `hydra` extra), and the text chapter
-	# identifies languages with langid.
-	$(ACTIVATE) && pip install "scikit-learn>=1.4.2" "hydra-core>=1.3" "lerna>=2.0.4" langid
+	# identifies languages with langid. The geospatial chapter and the logistics playbook
+	# build their layers with GeoPandas (shapely and pyproj come with the `geo` extra).
+	$(ACTIVATE) && pip install "scikit-learn>=1.4.2" "hydra-core>=1.3" "lerna>=2.0.4" langid \
+	  "geopandas>=1.0"
