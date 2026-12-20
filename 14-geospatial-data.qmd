@@ -212,6 +212,12 @@ S10, in Greymouth, which sits on the shore of the Tasman Sea. The Chatham Island
 without any help, because New Zealand's boundary includes its outlying islands on both sides of
 the 180° meridian.
 
+The margin is a trade-off. It keeps coastal stations, ports, and border towns from failing, at the
+cost of passing a point a few kilometres offshore. For a survey whose stations must be on land, or
+any rule that needs a precise edge, give your own polygon as the region, as we do for the trust's
+access blocks later in the chapter. A list of codes (`region=["NZ", "AU"]`) checks against the
+union of several countries, and the report labels it `NZ or AU`.
+
 
 ### Bounding boxes and the antimeridian
 
