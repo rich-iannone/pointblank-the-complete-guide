@@ -425,6 +425,10 @@ CRS is a guess about what the coordinates mean.
 )
 ```
 
+The first and last steps pass (an integer is read as an EPSG code), and the strict comparison
+fails, with a note that the two match only with `exact=False`. The default suits most plans, since
+the difference in axis order rarely changes how data is read. The strict form is for the cases
+where it does, such as a service that reads EPSG:4326 coordinates latitude first.
 
 ### Geometry in a schema
 
