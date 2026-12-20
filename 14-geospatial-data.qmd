@@ -858,3 +858,14 @@ greater than `xmax` crosses the antimeridian), a country from the bundled bounda
 pass with their coordinates swapped or a sign changed. The `col_vals_geo_type()` method checks the
 kind of geometry, and `col_geo_crs_match()` checks a column's CRS with a single test unit.
 
+The `pb.geo` helpers turn geometries into numbers for the comparison and aggregate methods. Areas
+and lengths are in the units of the CRS, so a WGS 84 layer needs either `pre=` with a projection or
+`geodesic=True` for square metres. The CRS also guards the region checks, which stop with an
+evaluation error rather than compare coordinates in different systems. Geometry columns can be
+described in a `Schema`, and the steps run on GeoPandas, Polars, DuckDB, PostGIS, GeoPolars, and
+the other backends, in YAML, and from the command line. Checks that compare rows with each other
+or with a region of their own are left to `specially()` and spatial SQL.
+
+This chapter completes the tour of validation methods in this part of the book. The next part
+moves from writing checks to acting on their results, starting with @sec-thresholds-actions, which
+covers classifying failures by severity and responding to them automatically.
