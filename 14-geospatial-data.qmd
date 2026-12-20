@@ -264,6 +264,13 @@ Validate.col_vals_geo_type(
 )
 ```
 
+The `types=` argument takes one geometry type or a list of them, from `"Point"`, `"LineString"`,
+`"Polygon"`, `"MultiPoint"`, `"MultiLineString"`, `"MultiPolygon"`, and `"GeometryCollection"`. A
+type does not include its multi form, so a layer of countries, where any country with islands is a
+multipolygon, needs both `"Polygon"` and `"MultiPolygon"`. Each of the trust's plots should be a
+single polygon. We also check the number of points in each outline with `pb.geo.n_points()`, since
+a plot marked by 4 corner pegs has an outline of exactly 5 points (the first corner is repeated to
+close the ring).
 
 ```{python}
 plot_check = (
