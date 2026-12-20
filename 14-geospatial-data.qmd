@@ -599,6 +599,11 @@ pg = ibis.postgres.connect(
 )
 ```
 
+On other databases, and on PySpark DataFrames, the steps collect the distinct geometries or points,
+check them in memory, and join the results back to the table, so they work everywhere but are
+fastest where the database can do the spatial work. GeoPolars, which adds native geometry types
+such as `PointXY` and `PolygonXY` to Polars, also works with every step and keeps its CRS. It
+needs Polars 2, so this example is not run either.
 
 ```{python}
 #| eval: false
