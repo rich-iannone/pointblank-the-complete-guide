@@ -404,6 +404,12 @@ CRS of the other. Coordinates in metres mean nothing against a country drawn in 
 than report counts that look precise but are wrong, the step refuses. A region step whose column
 and region both have a known CRS always gets this protection.
 
+The protection is deliberately loose about geographic CRSs. WGS 84 and NZGD2000 (EPSG:4167, the
+New Zealand datum that government data often uses) differ by no more than a couple of metres, so a
+layer in NZGD2000 passes a region check against `"NZ"` without complaint. A CRS step with
+`crs="EPSG:4326"` fails that same layer, which is the point of having both. The region step asks
+whether the locations are in the right place, and the CRS step asks whether the layer is in the
+system the plan promises, which matters when another tool will treat its coordinates as WGS 84.
 
 ### Where the CRS comes from
 
