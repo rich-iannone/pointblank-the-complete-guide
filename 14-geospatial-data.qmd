@@ -162,6 +162,11 @@ Validate.col_vals_geo_valid(
 )
 ```
 
+A pair of numeric columns is given to `columns=` as a point, with `pb.geo.point()`. Its arguments
+are keyword-only, so the call always says which column is the longitude and which is the latitude,
+since mixing the two up is the very mistake these checks are meant to catch. We check that each
+station is a valid point and, in a second step, that it lies inside New Zealand, given by its ISO
+country code.
 
 ```{python}
 station_point = pb.geo.point(lon="lon", lat="lat")
