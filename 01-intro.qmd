@@ -283,8 +283,9 @@ The book is organized into ten parts that build your expertise progressively. Pa
 library, how to inspect and profile data, and the anatomy of the validation workflow. Part II,
 "Building Validation Plans", surveys the validation methods themselves: column values, column
 aggregates, whole rows, table structure and freshness, comparisons between two versions of a
-table, coded missing data, per-segment validation, and custom checks for rules that no built-in
-method captures.
+table, coded missing data, per-segment validation, custom checks for rules that no built-in
+method captures, and the checks for geospatial data, from coordinates and regions to geometries and
+coordinate reference systems.
 
 Part III, "Responding to Results", shifts focus from expressing checks to acting on them:
 thresholds grade failures by severity, actions respond automatically to those grades, quality
