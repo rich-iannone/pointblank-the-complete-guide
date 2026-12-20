@@ -150,6 +150,21 @@ Freshness
 : Whether the newest data in a table is recent enough. Checked with `data_freshness()`. See
   @sec-table-validations.
 
+Geodesic measure
+: An area, length, or distance measured on the ellipsoid that models the shape of the Earth, which
+  gives square metres or metres whatever the units of the coordinates. Set with `geodesic=True` in
+  the `pb.geo` measures. See @sec-geospatial-data.
+
+Geometry
+: A value that holds a whole shape, such as a point, a line, or a polygon, in a GeoDataFrame, as WKB
+  or WKT, or in a database's spatial type. Checked with `col_vals_geo_valid()` and
+  `col_vals_geo_type()`. See @sec-geospatial-data.
+
+GeoParquet
+: A Parquet file whose metadata records which columns hold geometries and the CRS of each.
+  Pointblank reads the CRS when it is given the file's path. See @sec-geospatial-data and
+  @sec-data-sources.
+
 Gopher rules
 : Simple rules of text quality, on the number and length of words, symbols, bullets, common words,
   and repeated lines, that DeepMind used to filter web pages for the training data of its Gopher
