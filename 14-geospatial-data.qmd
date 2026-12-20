@@ -619,6 +619,9 @@ the step. That keeps a typo in a region from turning into a plan that fails ever
 
 ## Other backends
 
+The examples so far used Polars for points and GeoPandas for geometries, but the same steps run
+on every table Pointblank supports. What changes from one backend to the next is how geometries
+are stored and where the work is done.
 
 ### Geometries as text in Polars
 
