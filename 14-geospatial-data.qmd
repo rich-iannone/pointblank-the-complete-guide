@@ -251,6 +251,11 @@ any rule that needs a precise edge, give your own polygon as the region, as we d
 access blocks later in the chapter. A list of codes (`region=["NZ", "AU"]`) checks against the
 union of several countries, and the report labels it `NZ or AU`.
 
+The other arguments behave as they do elsewhere. A missing coordinate in either column makes a
+missing point, which fails unless `na_pass=True`. If (0, 0) is a real location in your data, as it
+might be for a grid of synthetic test points, `allow_null_island=True` lets it pass the validity
+check. The country check is the stricter of the two steps, so a plan for real coordinates usually
+has both.
 
 ### Bounding boxes and the antimeridian
 
