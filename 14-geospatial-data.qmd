@@ -255,6 +255,14 @@ type(invalid_plots).__name__, invalid_plots.crs.to_string()
 ```
 
 
+## Measuring geometries
+
+The `pb.geo` helpers turn each geometry into a number: `pb.geo.area()`, `pb.geo.length()` (a
+polygon's perimeter, or a line's length), `pb.geo.n_points()`, and, for point geometries,
+`pb.geo.x()` and `pb.geo.y()`. A helper goes in the `columns=` argument of any comparison or
+aggregate method, and the step then checks the measure as if it were a numeric column. A plot
+should be 400 m², so we allow 350 to 450. Here is that check three ways.
+
 ```{python}
 area_check = (
     pb.Validate(data=plots, tbl_name="plots")
