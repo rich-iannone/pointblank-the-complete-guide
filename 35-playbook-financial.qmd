@@ -126,6 +126,10 @@ scheduled job, this is what stops a feed with too many problems from being poste
 
 ## Day two: a reconciliation breaks
 
+A validation plan that runs every day proves its worth on the day something changes. Suppose an
+upstream change overnight introduces a bug that drops the cents from the first 40 transactions,
+turning 644.50 into 644, for example. Every amount is still a plausible number, so the row-level
+checks see nothing new, but the feed no longer adds up to the ledger figure.
 
 ```{python}
 day_two = transactions.with_columns(
