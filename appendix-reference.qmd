@@ -128,6 +128,27 @@ to each group separately.
 | run a check separately for each group | `segments=` | @sec-segmented-validation |
 | combine several values into one group | `pb.seg_group()` | @sec-segmented-validation |
 
+## Geospatial data
+
+These tools check locations and shapes, from points made of 2 numeric columns to polygons in a
+GeoDataFrame, a GeoParquet file, or a spatial database.
+
+| To... | Use | See |
+|---|---|---|
+| check that coordinates or geometries are valid | `col_vals_geo_valid()` | @sec-geospatial-data |
+| make a point from separate longitude and latitude columns | `pb.geo.point(lon=, lat=)` in `columns=` | @sec-geospatial-data |
+| check that points or shapes are inside a country, a bounding box, or a polygon | `col_vals_geo_in_region()` | @sec-geospatial-data |
+| decide whether a point on a region's edge counts as inside | `boundary=` on `col_vals_geo_in_region()` | @sec-geospatial-data |
+| check that geometries are of the allowed types | `col_vals_geo_type()` | @sec-geospatial-data |
+| check a layer's coordinate reference system | `col_geo_crs_match()`, with `exact=True` for a strict match | @sec-geospatial-data |
+| check areas, lengths, vertex counts, or coordinates | `pb.geo.area()`, `pb.geo.length()`, `pb.geo.n_points()`, `pb.geo.x()`, `pb.geo.y()` in `columns=` of any comparison or aggregate method | @sec-geospatial-data |
+| measure areas and lengths in metres on the ellipsoid | `geodesic=True` on `pb.geo.area()` or `pb.geo.length()` | @sec-geospatial-data |
+| read geometries stored as text | `format="wkt"` on a geospatial step or helper | @sec-geospatial-data |
+| require a geometry column, and its CRS, in a schema | `"geometry"` or `"geometry[EPSG:4326]"` in a `pb.Schema` | @sec-geospatial-data |
+| check each row's point against the polygon in the same row | `col_vals_sql()` with `ST_Contains()` on DuckDB or PostGIS | @sec-geospatial-data |
+| check each row's point against the region of its own group | one region step per group, each with a `pre=` filter | @sec-playbook-logistics |
+| check that no 2 shapes overlap | `specially()` with a shapely spatial index | @sec-geospatial-data |
+
 ## Severity, responses, and notifications
 
 These tools grade failures and respond to them, whether by running code, failing a test, or telling
@@ -284,6 +305,7 @@ Python.
 | turn a YAML plan into Python code | `pb.yaml_to_python()` | @sec-yaml-workflows |
 | run the Python code in a YAML plan | `allow_python=True` | @sec-yaml-workflows |
 | compose a plan from shared parts with Hydra | `pb.hydra_compose()`, `pb.hydra_interrogate()` | @sec-yaml-workflows |
+| build a composed plan without running it, or for another table | `pb.hydra_validate()`, with `set_tbl=` | @sec-yaml-workflows |
 | use a check collection from YAML in Python | `pb.hydra_steps()` | @sec-yaml-workflows |
 
 ## Running from the terminal
