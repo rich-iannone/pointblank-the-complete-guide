@@ -146,6 +146,12 @@ print("negative amounts found:", result.n_failed(i=1, scalar=True))
 print("reconciliation failures:", result.n_failed(i=2, scalar=True))
 ```
 
+The amount check finds the same 3 negative amounts as on day one, so the bug adds nothing new at the
+row level. The reconciliation, which passed yesterday, now has 1 failure (its single test unit). Dropping the cents from 40 amounts
+has lowered the total by 20.00, which is more than the tolerance of 1. This is what the sum check is
+for: catching a problem that is spread across many rows, where no single row looks wrong. A team
+watching only row-level checks would have posted the feed and found the shortfall days later in a
+downstream reconciliation.
 
 ## Reporting, alerting, and automation
 
