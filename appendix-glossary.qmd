@@ -331,6 +331,10 @@ Short-circuit
 : A pipeline stopping before its transformation runs because the source data failed its contract.
   On by default. See @sec-pipelines.
 
+SRID
+: The spatial reference identifier that a spatial database such as PostGIS stores with a geometry
+  column to record its CRS, usually an EPSG code. See @sec-geospatial-data.
+
 Standard
 : A set of steps for every table of a kind, together with governance metadata and a table selector
   that says which tables it covers. Created with `pb.Standard`. Compare with a contract, which
