@@ -319,6 +319,18 @@ The result matches, but the files were never loaded into Python. This is a good 
 lake made up of many exported files, since DuckDB reads through them and returns only what the
 validation needs.
 
+## Tables with geometries
+
+Tables that hold locations come from the same sources, with a few additions. A GeoPandas
+GeoDataFrame is validated like any other Pandas DataFrame, and its geometry column keeps its
+coordinate reference system (CRS), so a step can check it. A GeoParquet file given as a path is
+read with its geometry column and CRS intact. A Polars table can hold geometries as WKB in a
+`Binary` column, which the geometry checks recognize from its type, or as WKT text, which they read
+when a step says `format="wkt"`. On DuckDB with its `spatial` extension and on PostgreSQL with
+PostGIS, the geometry checks run in the database. On other backends they collect the distinct
+geometries, check them in memory, and join the results back to the table. @sec-geospatial-data
+covers each of these, including where each backend finds the CRS and what happens when it has none.
+
 ## Choosing a backend
 
 The right backend depends on where the data already is and how big it is. For data that fits in
@@ -358,7 +370,9 @@ table.
 
 You can validate a CSV or Parquet file by giving its path to `Validate`, and a Parquet path can be a
 glob pattern or a directory that covers many files. For collections too large for memory, DuckDB can
-read the files where they are. Because the validation methods do not change with the backend, a plan
-developed against a local sample runs unchanged against production. Differences in types, nulls, and
-regular expressions are the reason to test against a sample from the real backend. The next chapter,
-@sec-yaml-workflows, moves validation plans out of Python code and into YAML configuration files.
+read the files where they are. Tables with a geometry column, from GeoDataFrames and GeoParquet
+files to spatial tables in DuckDB and PostGIS, are validated in the same way. Because the validation
+methods do not change with the backend, a plan developed against a local sample runs unchanged
+against production. Differences in types, nulls, and regular expressions are the reason to test
+against a sample from the real backend. The next chapter, @sec-yaml-workflows, moves validation
+plans out of Python code and into YAML configuration files.
