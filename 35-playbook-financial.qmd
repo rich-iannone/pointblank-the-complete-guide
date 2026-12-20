@@ -158,6 +158,15 @@ downstream reconciliation.
 
 ## What to watch for
 
+Financial data has a few pitfalls to watch for. Be careful with the reconciliation tolerance.
+`col_sum_eq()` treats a `tol` below 1 as a proportion of the target, not an absolute amount, so an
+allowance of one dollar is written `tol=1`, and there is no way to allow less than a whole unit on a
+large total (see @sec-aggregate-validations). Adding different currencies into one total, as our
+example does for simplicity, gives a meaningless number, so a real plan reconciles each currency
+separately, for example with one `col_sum_eq()` per currency using `pre=` to filter the rows.
+Timestamps need a consistent time zone, or a transaction can land on the wrong side of a reporting
+cutoff. And the failing-row extracts that make debugging easy also contain sensitive data such as
+card numbers, so control where they are saved and who can read them.
 
 ## Summary
 
