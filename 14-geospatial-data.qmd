@@ -357,6 +357,9 @@ is the same anywhere on Earth, which suits a national dataset with outlying site
 already in a projected CRS, `geodesic=True` gives an evaluation error, since the plain measure in
 metres is the right one there.
 
+A measure works in the aggregate methods of @sec-aggregate-validations as well. A summary of the
+whole layer catches a plot that is far too large even without a per-plot range, since 10 plots of
+400 m² should come to about 4,000 m².
 
 ```{python}
 (
