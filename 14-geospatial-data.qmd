@@ -177,6 +177,14 @@ pb.preview(station_check.get_data_extracts(i=2, frame=True))
 
 ### The country boundaries and their margin
 
+Pointblank bundles the boundaries of 239 countries and territories from Natural Earth, so a
+country check works offline and needs no downloads. Those boundaries are simplified to about 1 km,
+which would fail points right on a coast, so each one is widened by 0.05° (about 5 km). The last
+sentence of the second step's note is about this margin: 1 point passed only within it. That is
+S10, in Greymouth, which sits on the shore of the Tasman Sea. The Chatham Islands station passes
+without any help, because New Zealand's boundary includes its outlying islands on both sides of
+the 180° meridian.
+
 
 ### Bounding boxes and the antimeridian
 
