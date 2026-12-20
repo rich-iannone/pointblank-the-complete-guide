@@ -257,6 +257,11 @@ Population stability index (PSI)
   usually count as stable, and values above about 0.25 as a significant change. See
   @sec-inspecting-data and @sec-playbook-ml-monitoring.
 
+Projected CRS
+: A CRS that flattens part of the Earth onto a plane and gives positions in metres from an origin,
+  such as NZTM2000 (EPSG:2193) for New Zealand. Compare with a geographic CRS, which gives positions
+  in degrees. See @sec-geospatial-data.
+
 Query pushdown
 : Sending a check to a database as SQL so that the database does the work and returns only counts,
   rather than copying the table into memory. See @sec-data-sources.
