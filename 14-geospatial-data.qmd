@@ -23,6 +23,15 @@ itself, an area that was never drawn is stored as an empty geometry, and a layer
 different coordinate reference system moves every feature by hundreds of kilometres while each
 coordinate still looks like a reasonable number.
 
+Pointblank has four validation methods for this kind of data. The `col_vals_geo_valid()` method
+checks that each point or geometry is usable, `col_vals_geo_in_region()` checks that it lies inside
+a bounding box, a country, or a set of polygons, `col_vals_geo_type()` checks what kind of geometry
+it is, and `col_geo_crs_match()` checks the coordinate reference system of a column. Alongside
+them, the measures in `pb.geo` (area, length, number of points, and the coordinates of a point)
+turn a geometry column into numbers that any comparison or aggregate method from the earlier
+chapters can check. This chapter works through all of them on a single survey dataset, along with
+the coordinate systems they depend on, the backends they run on, and the checks they leave to you.
+
 
 ## Points, geometries, and coordinate systems
 
