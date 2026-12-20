@@ -420,6 +420,10 @@ DuckDB `GEOMETRY` column read through Ibis, so a CRS step on such a column fails
 says the column has no CRS. That failure is worth keeping in a plan, because data with no recorded
 CRS is a guess about what the coordinates mean.
 
+Two CRSs match when they have the same authority code. The one exception is that EPSG:4326 also
+matches OGC:CRS84, which describes the same datum with the axes in longitude-latitude order, the
+order nearly all software uses. With `exact=True`, which needs pyproj, the two must be identical
+in every respect, axis order included.
 
 ```{python}
 (
