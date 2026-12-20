@@ -343,6 +343,12 @@ converts the table to NZTM2000 before measuring, so the areas are in square metr
 gets square metres another way, with `geodesic=True`, which measures each area on the ellipsoid
 instead of on a map.
 
+The last two steps agree. Both fail 5 plots: P04 at about 40,000 m², P07 at 2 m², the line P06 and
+the bow tie P03 at 0 (the two halves of a bow tie cancel out), and the empty P05, which has no area
+at all. Their notes add that one geometry is invalid, so its area may be wrong. The traced P09
+passes at about 400 m², as does P10, whose outline is the right size even though it is in the
+wrong place.
+
 
 ```{python}
 (
