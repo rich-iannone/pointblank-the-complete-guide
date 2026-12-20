@@ -263,14 +263,15 @@ was. The third step fails, and the step report shows why.
 drift_check.get_step_report(i=3)
 ```
 
-The latest load's revenue total is about 6,151 against about 2,537 for the reference, and the
-DIFFERENCE of about 3,360 is measured from the top of the allowed range (the target plus 10
-percent). Nothing is wrong with the data. The latest load covers 1,420 rows and the
-reference only 580, and a sum grows with the number of rows. That makes the lesson of this example:
-compare averages and standard deviations against a reference of a different size, and compare
-sums only when both tables cover the same thing, such as the same day's transactions from two
-systems. When the reference column has a different name, `value=pb.ref("revenue_usd")` names it
-explicitly.
+The latest load's revenue total is about 6,151 against about 2,537 for the reference. The TOL
+column shows the tolerance as ±10%, since a `tol=` below 1 is a proportion of the target, while an
+absolute tolerance such as `tol=1` appears as ±1. The DIFFERENCE of about 3,360 is measured from
+the top of the allowed range (the target plus 10 percent). Nothing is wrong with the data. The
+latest load covers 1,420 rows and the reference only 580, and a sum grows with the number of rows.
+That makes the lesson of this example: compare averages and standard deviations against a
+reference of a different size, and compare sums only when both tables cover the same thing, such
+as the same day's transactions from two systems. When the reference column has a different name,
+`value=pb.ref("revenue_usd")` names it explicitly.
 
 A single reference table compares a run with one earlier run. Comparing it with many earlier runs
 is the job of `pb.baseline()`, which makes the target the last or the typical value of the
