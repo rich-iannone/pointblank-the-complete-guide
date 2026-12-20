@@ -336,6 +336,13 @@ area_check = (
 area_check
 ```
 
+The first step fails every plot. An area is measured in the units of the CRS, and the plots are
+in WGS 84, so their areas are in square degrees, about 0.00000004 for a correct plot. The note on
+the step says so and suggests projecting first. That is the second step, where the `pre=` function
+converts the table to NZTM2000 before measuring, so the areas are in square metres. The third step
+gets square metres another way, with `geodesic=True`, which measures each area on the ellipsoid
+instead of on a map.
+
 
 ```{python}
 (
