@@ -289,6 +289,10 @@ helps whoever reads the report later.
 
 ## Checking geometries
 
+Polygons can be wrong in more ways than points. Their coordinates can be out of range, as a
+point's can, but an outline can also cross itself, be empty, or be a different kind of shape
+altogether. The `col_vals_geo_valid()` method handles the first group, and `col_vals_geo_type()`
+handles the last.
 
 ```{.python filename="Method signature"}
 Validate.col_vals_geo_type(
