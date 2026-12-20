@@ -198,6 +198,12 @@ the 180° meridian.
 )
 ```
 
+The first box fails 6 stations, one more than the country check, and the extra one is the Chatham
+Islands station. Its longitude of -176.559 is east of the 180° meridian (the antimeridian), so the
+box that stops at 179 leaves it out. The note on that step makes the case look worse than it is:
+it counts S04 among the points that would pass with a sign changed, since 176.559 is inside the
+box. That hint is a guess about a likely fault, and here the fault is in the region, not the data.
+
 
 ## Checking geometries
 
