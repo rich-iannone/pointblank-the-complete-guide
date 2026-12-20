@@ -582,6 +582,10 @@ con.raw_sql(
 plots_db = con.table("plots")
 ```
 
+The plan below repeats the geometry checks and adds one that the geospatial methods cannot express.
+The digitized outline of each plot should contain the centre the field team recorded, and that
+compares two locations in the same row. DuckDB's spatial functions work in `col_vals_sql()`, so the
+rule can be written in SQL.
 
 ```{python}
 (
