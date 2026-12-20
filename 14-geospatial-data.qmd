@@ -77,6 +77,8 @@ survey in New Zealand. Volunteers carry out 5-minute bird counts at fixed count 
 trust's staff measure vegetation in permanent plots nearby. Both tables come together each season
 from field sheets, phone apps, and a desktop GIS, which is how location faults usually arrive.
 
+The `stations` table has one row per count station, with its coordinates in two numeric columns
+typed in from the field sheets.
 
 ```{python}
 import polars as pl
