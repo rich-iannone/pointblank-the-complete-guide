@@ -495,6 +495,7 @@ list and `pb.elements()` checks the elements, with each row still counting as on
 `col_vals_in_table()` method checks that every key in one table exists in another. Of these pieces,
 only the SQL conditions and the list helpers survive being exported to code or YAML intact.
 
-This chapter finishes the tour of validation methods in this part of the book. The next part moves
-from writing checks to acting on their results, starting with @sec-thresholds-actions, which covers
-classifying failures by severity and responding to them automatically.
+The next chapter, @sec-geospatial-data, closes this part of the book with the methods for
+locations and shapes, which check coordinates against regions, geometries for validity and type,
+and layers for their coordinate reference system. Several of the pieces from this chapter return
+there, from `pre=` filters to `specially()` and spatial SQL in `col_vals_sql()`.
