@@ -361,6 +361,10 @@ the distances that vehicles recorded.
 
 ## Checking the CRS
 
+Every check so far has assumed the CRS we were told. The trust keeps its master plots layer in WGS
+84, but for the field tablets someone exports a copy in NZTM2000, and sooner or later the wrong
+file gets picked up. Both versions are saved as GeoParquet, a Parquet file whose metadata records
+the geometry column and its CRS.
 
 ```{python}
 plots.to_parquet("plots.parquet")
@@ -385,6 +389,8 @@ Validate.col_geo_crs_match(
 )
 ```
 
+Given the path of a GeoParquet file, Pointblank reads the CRS from the file's metadata. We check
+the tablet copy against WGS 84 and, in the same plan, run a region check on it.
 
 ```{python}
 nztm_check = (
