@@ -367,6 +367,9 @@ plots.to_parquet("plots.parquet")
 plots.to_crs("EPSG:2193").to_parquet("plots_nztm.parquet")
 ```
 
+The `col_geo_crs_match()` method checks the CRS of a column. Unlike the other geospatial methods,
+it has a single test unit for the column as a whole, and its default dimension is consistency
+rather than validity.
 
 ```{.python filename="Method signature"}
 Validate.col_geo_crs_match(
