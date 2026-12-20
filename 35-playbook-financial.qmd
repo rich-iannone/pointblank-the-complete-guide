@@ -19,19 +19,117 @@ or a finding in an audit, so there is very little room for mistakes.
 ## Building a realistic feed
 
 
+```{python}
+def luhn_card(rng):
+    body = [4] + [int(x) for x in rng.integers(0, 10, 14)]
+    s = sum((d * 2 - 9 if d * 2 > 9 else d * 2) if i % 2 == 0 else d
+            for i, d in enumerate(reversed(body)))
+    return "".join(map(str, body + [(10 - s % 10) % 10]))
+
+rng = np.random.default_rng(23)
+n = 250
+accounts_master = [f"AC{k:03d}" for k in range(1, 41)]
+
+transactions = pl.DataFrame({
+    "txn_id":   [f"T{k:05d}" for k in range(1, n + 1)],
+    "account":  [accounts_master[int(rng.integers(0, 40))] for _ in range(n)],
+    "card":     [luhn_card(rng) for _ in range(n)],
+    "amount":   np.round(rng.uniform(5, 2000, n), 2),
+    "currency": [["USD", "EUR", "GBP"][int(rng.integers(0, 3))] for _ in range(n)],
+    "status":   [["posted", "settled", "pending", "reversed"][int(rng.integers(0, 4))]
+                 for _ in range(n)],
+})
+
+def corrupt(col, idx, val):
+    return (pl.when(pl.arange(0, n).is_in(idx))
+              .then(pl.lit(val)).otherwise(pl.col(col)).alias(col))
+
+transactions = transactions.with_columns(corrupt("amount", [30, 90, 175], -1.0))
+transactions = transactions.with_columns(corrupt("currency", [45, 120, 160, 210, 240], "XYZ"))
+transactions = transactions.with_columns(corrupt("account", [5, 75, 199], "AC999"))
+
+bad_cards = transactions["card"].to_list()
+for i in [10, 60, 140, 200]:
+    c = list(bad_cards[i]); c[-1] = str((int(c[-1]) + 1) % 10); bad_cards[i] = "".join(c)
+transactions = transactions.with_columns(pl.Series("card", bad_cards))
+transactions = pl.concat([transactions, transactions.head(2)])
+
+control_total = round(transactions["amount"].sum(), 2)
+pb.preview(transactions)
+```
+
+
 ## The data and the stakes
 
 
 ## The validation plan
 
 
+```{python}
+plan = (
+    pb.Validate(transactions, tbl_name="transactions", label="Daily transactions feed",
+                thresholds=pb.Thresholds(warning=0.02, error=0.05, critical=0.10))
+    .rows_distinct(columns_subset=["txn_id"], dimension="uniqueness")
+    .col_vals_gt(columns="amount", value=0, dimension="validity")
+    .col_vals_within_spec(columns="card", spec="credit_card", dimension="validity")
+    .col_vals_in_set(columns="currency", set=["USD", "EUR", "GBP"], dimension="validity")
+    .col_vals_in_set(columns="account", set=accounts_master, dimension="consistency")
+    .col_sum_eq(columns="amount", value=control_total, tol=1, dimension="consistency")
+    .interrogate()
+)
+
+plan
+```
+
+
 ## Reading the findings
+
+
+```{python}
+plan.get_data_extracts(i=3, frame=True).select(["txn_id", "card", "amount"])
+```
+
+
+```{python}
+plan.get_scorecard()
+```
 
 
 ## Stopping the run on low scores
 
 
+```{python}
+try:
+    plan.assert_dimension_scores(
+        thresholds={"validity": 99, "uniqueness": 99, "consistency": 99}
+    )
+    print("all dimensions cleared their minimums")
+except AssertionError as e:
+    print(str(e).splitlines()[0])
+```
+
+
 ## Day two: a reconciliation breaks
+
+
+```{python}
+day_two = transactions.with_columns(
+    pl.when(pl.arange(0, transactions.height) < 40)
+      .then(pl.col("amount").floor())
+      .otherwise(pl.col("amount")).alias("amount")
+)
+
+result = (
+    pb.Validate(day_two, tbl_name="transactions", label="Daily transactions feed",
+                thresholds=pb.Thresholds(warning=0.02, error=0.05, critical=0.10))
+    .col_vals_gt(columns="amount", value=0, dimension="validity")
+    .col_sum_eq(columns="amount", value=control_total, tol=1, dimension="consistency")
+    .interrogate()
+)
+
+print("negative amounts found:", result.n_failed(i=1, scalar=True))
+print("reconciliation failures:", result.n_failed(i=2, scalar=True))
+```
 
 
 ## Reporting, alerting, and automation
