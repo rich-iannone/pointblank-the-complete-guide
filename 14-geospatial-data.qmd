@@ -477,5 +477,29 @@ pb run stations.yaml --fail-on any
 ## What the checks do not cover
 
 
+```{python}
+def no_overlaps(df):
+    geoms = shapely.make_valid(df.geometry.to_numpy())
+    left, right = shapely.STRtree(geoms).query(geoms, predicate="intersects")
+    shared = shapely.area(shapely.intersection(geoms[left], geoms[right]))
+    overlapping = set(left[(left != right) & (shared > 0)])
+    return [i not in overlapping for i in range(len(df))]
+
+
+overlap_check = (
+    pb.Validate(data=plots, tbl_name="plots")
+    .specially(expr=no_overlaps, brief="No plot overlaps another")
+    .interrogate()
+)
+
+overlap_check
+```
+
+
+```{python}
+#| include: false
+os.chdir(book_dir)
+```
+
 ## Summary
 
