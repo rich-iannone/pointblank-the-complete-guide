@@ -230,6 +230,11 @@ Not applicable
   have. It is counted apart from passes and failures. See @sec-steps-and-standards and
   @sec-cdisc-conformance.
 
+Null Island
+: The point at longitude 0 and latitude 0, in the Gulf of Guinea, where so many missing locations
+  end up that it has a name. `col_vals_geo_valid()` fails it with the reason `null_island`. See
+  @sec-geospatial-data and @sec-playbook-logistics.
+
 Orphan
 : A record that refers to something that does not exist in another table, such as an order for a
   customer ID that is not in the customer table. See @sec-advanced-validation and
