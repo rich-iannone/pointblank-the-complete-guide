@@ -58,6 +58,12 @@ control_total = round(transactions["amount"].sum(), 2)
 pb.preview(transactions)
 ```
 
+The `luhn_card()` helper generates card numbers that pass the Luhn checksum, so the four we alter
+afterward are truly invalid rather than just random digits. The feed ends up with 252 rows, since
+the first two rows are appended again to create the duplicate IDs. The `control_total` variable,
+251,785.25, stands in for the day's total from the accounting system. We compute it from the feed
+here for convenience, but in practice it would come from the ledger.
+
 
 ## The data and the stakes
 
