@@ -310,6 +310,8 @@ invalid_plots = plot_check.get_data_extracts(i=1, frame=True)
 type(invalid_plots).__name__, invalid_plots.crs.to_string()
 ```
 
+The same holds for sundered data and row flags, which keeps the geometry column usable at every
+stage. Finding the two size faults needs the measures that are the subject of the next section.
 
 ## Measuring geometries
 
