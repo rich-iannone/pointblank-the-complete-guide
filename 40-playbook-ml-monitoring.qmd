@@ -1,0 +1,176 @@
+# Playbook: Machine Learning & Feature Monitoring {#sec-playbook-ml-monitoring}
+
+```{python}
+#| include: false
+import pointblank as pb
+import polars as pl
+import numpy as np
+pb.config(report_incl_header=True, report_incl_footer=False)
+```
+
+A machine learning model depends on the data it receives, both when it is trained and every time it
+makes a prediction. The inputs to a model, called features, are a dataset like any other, and many of
+the problems that hurt a model are data quality problems. A feature might fall outside the range the
+model was trained on, a category might appear that the model never saw, missing values might be
+filled in with a default, or the data the model now sees might have a different distribution
+from its training data. This playbook validates features against the training data, and its day-two
+example is a change in distribution that no row-level check can see.
+
+## Building the feature sets
+
+There are two tables. The training set (500 rows) shows what normal data looks like, and the serving
+batch (200 rows) is new data that a deployed model is about to make predictions on. The serving batch
+has problems of the kind a production feature pipeline can introduce: an age of 130, five missing
+incomes, and three rows with a plan category, `"trial"`, that the model was never trained on.
+
+```{python}
+def make_batch(nrows, rng, income_scale=1.0):
+    return pl.DataFrame({
+        "age": rng.integers(18, 91, nrows),
+        "income": np.round(np.clip(rng.normal(60000, 15000, nrows), 0, None) * income_scale, 2),
+        "plan": rng.choice(["basic", "pro", "enterprise"], nrows).tolist(),
+    })
+
+training = make_batch(500, np.random.default_rng(7))
+
+serving = make_batch(200, np.random.default_rng(11)).with_columns(
+    pl.when(pl.arange(0, 200) == 0).then(130).otherwise(pl.col("age")).alias("age"),
+    pl.when(pl.arange(0, 200).is_in([5, 6, 7, 8, 9])).then(None).otherwise(pl.col("income")).alias("income"),
+    pl.when(pl.arange(0, 200).is_in([20, 21, 22])).then(pl.lit("trial")).otherwise(pl.col("plan")).alias("plan"),
+)
+
+pb.preview(serving)
+```
+
+The training set gives us the reference values for every check: ages from 18 to 90, an average
+income of about 58,700, and three plan categories. A real monitoring job would receive a batch like
+the serving batch each time the model runs, and checking it against the training data is how you
+notice when the feature pipeline no longer produces what the model expects.
+
+## The data and the stakes
+
+When a feature arrives in bad shape, a model does not raise an error. It still makes a prediction,
+just a worse one, so the cost shows up as poor decisions rather than a crash. There are two kinds of
+concern. The first is whether each record is valid: every feature present, within range, and from a
+known set of categories. This protects against a single bad row producing a nonsense prediction. The
+second is whether the serving data as a whole still looks like the training data. This protects
+against train-serve skew, which reduces a model's accuracy even when every individual row looks
+fine. A monitoring plan needs both, because only the first kind of problem is visible row by row.
+
+::: {.callout-note}
+## Train-serve skew, defined
+
+Train-serve skew is any difference between the data a model was trained on and the data it sees in
+production. It can be a shifted distribution, a feature calculated differently in the two settings,
+or a category that only appears in production. The model does not fail on this input. It just
+predicts less well, so accuracy drops with no error to trace. A shifted distribution is invisible to
+row-level checks and only shows up when the serving data is compared with the training data as a
+whole, which is what this playbook's aggregate checks do.
+:::
+
+## The validation plan
+
+The plan checks the serving batch against the training data, using a schema check from
+@sec-table-validations, value checks from @sec-column-validations, and average checks from
+@sec-aggregate-validations. It confirms that the feature columns are present with the right types,
+that ages are within the training range, that every plan category is one the model saw, that income
+is filled in, and that the average income is between 55,000 and 65,000, a range around the training
+average. Each step is tagged with a quality dimension.
+
+```{python}
+plan = (
+    pb.Validate(serving, tbl_name="serving_features", label="Serving feature checks",
+                thresholds=pb.Thresholds(warning=0.02, error=0.05, critical=0.10))
+    .col_schema_match(schema=pb.Schema(tbl=training), dimension="validity")
+    .col_vals_between(columns="age", left=18, right=90, dimension="validity")
+    .col_vals_in_set(columns="plan", set=["basic", "pro", "enterprise"], dimension="validity")
+    .col_vals_not_null(columns="income", dimension="completeness")
+    .col_avg_ge(columns="income", value=55000, dimension="consistency")
+    .col_avg_le(columns="income", value=65000, dimension="consistency")
+    .interrogate()
+)
+
+plan
+```
+
+The schema matches, since `pb.Schema(tbl=training)` was built from the training data and the
+serving batch has the same columns and types. The range check flags the age of 130, the category
+check flags the three `"trial"` rows, and the completeness check flags the five missing incomes. Only
+the completeness check reaches a threshold (5 of 200 is 0.025, above the 0.02 warning level). The two
+average income checks pass, because the serving batch's average income is about 60,400, inside the
+expected range. So on this run a few rows have problems, but the distribution as a whole is fine,
+which is exactly the distinction the two kinds of check are meant to show.
+
+## Day two: train-serve skew
+
+The main reason to monitor a model's data is to catch problems that no row-level check can see.
+Suppose an upstream change multiplies every income by 1.5. Each income is still a plausible positive
+number, so the row-level checks find nothing new, but the model is now receiving data from a
+different distribution than the one it learned from.
+
+```{python}
+serving_skewed = serving.with_columns((pl.col("income") * 1.5).alias("income"))
+
+result = (
+    pb.Validate(serving_skewed, tbl_name="serving_features", label="Serving feature checks",
+                thresholds=pb.Thresholds(warning=0.02, error=0.05, critical=0.10))
+    .col_vals_not_null(columns="income", dimension="completeness")
+    .col_avg_ge(columns="income", value=55000, dimension="consistency")
+    .col_avg_le(columns="income", value=65000, dimension="consistency")
+    .interrogate()
+)
+
+print("missing incomes:", result.n_failed(i=1, scalar=True))
+print("average income above the band:", bool(result.n_failed(i=3, scalar=True)))
+```
+
+The completeness check finds the same five missing incomes as before, so it has nothing new to say.
+But the upper average check now fails, because the average income has risen to about 90,600, well
+above 65,000. This is train-serve skew caught as soon as it appears, and only the average check could
+catch it, since no single row looks wrong. A monitoring job that watched only row-level checks would
+have sent the whole batch to the model, and the damage would have shown up later as an unexplained
+drop in accuracy.
+
+A range on the average is the simplest way to detect this kind of drift. If you want to know how far
+the distribution has moved, not just whether it crossed a line, the `DataScan` comparison from
+@sec-inspecting-data measures it by profiling the serving batch against the training data.
+
+```{python}
+drift = pb.DataScan(serving_skewed).compare(pb.DataScan(training))
+drift.to_dict()["drift_scores"]["income"]
+```
+
+The comparison gives a population stability index (PSI) of about 2.69 for `income`, far above 0.25,
+the usual rule of thumb for a significant shift, and a Kolmogorov-Smirnov statistic of about 0.66
+with a p-value of 0. Run on the original serving batch instead, the same comparison gives an income
+PSI of about 0.09, just under the 0.1 level usually treated as no real change. So the drift scores
+agree with the average checks on both runs, and they also show how large the shift is. A monitoring
+job can save the training profile once with `save_to_json()` and compare each serving batch against
+it, sending an alert when any feature's PSI goes above a chosen level.
+
+## What to watch for
+
+Feature validation has some pitfalls specific to machine learning. Train-serve skew, shown above,
+is the main one, and it is the reason to check aggregate statistics and not only individual rows. A
+new category, like the `"trial"` plan here, is a common problem that is easy to miss, because a model
+that one-hot encodes categories may simply ignore a category it has never seen. Another is missing
+values being filled in with a default, such as 0 or the mean, before the data reaches you. That hides
+the missing values from a completeness check, so it is worth validating the raw data before any
+filling happens. And label leakage, where a feature contains information about the outcome the model
+is supposed to predict, can be guarded against by checking that such a feature is missing or null at
+prediction time, when the outcome is not yet known.
+
+## Summary
+
+Validating machine learning features means treating a model's inputs as a dataset and checking new
+data against the training data. Row-level checks confirm that features are present, within range, and
+from categories the model knows, and a schema check confirms that the expected columns are present
+with the right types. The training data provides the reference values for all of these checks.
+
+Checks on the distribution are the other half. In the day-two example, multiplying every income by
+1.5 moves the average well above the expected range, which the average check catches even though
+every individual value looks plausible. A range on the average is the simplest way to detect drift,
+and a `DataScan` comparison measures the size of the shift with the PSI and Kolmogorov-Smirnov
+statistics. Watch also for new categories, missing values filled in with defaults, and label leakage. The
+next playbook, @sec-playbook-iot-sensors, covers another kind of machine-generated data: sensor
+readings from manufacturing and IoT devices.
