@@ -23,6 +23,10 @@ Anomaly check
 : A check whose expected value is the range of values that earlier runs of the plan have shown to
   be normal, written with `pb.anomaly()`. See @sec-quality-over-time.
 
+Antimeridian
+: The meridian at 180° longitude, where longitudes jump from 180 to -180. A bounding box that
+  crosses it is written with its `xmin` greater than its `xmax`. See @sec-geospatial-data.
+
 Backend
 : The library or database that holds the data being validated, such as Polars, Pandas, DuckDB, or
   PostgreSQL. The same validation methods work across backends. See @sec-data-sources.
@@ -35,6 +39,11 @@ Baseline
 Brief
 : A short plain-language description attached to a validation step so that the report explains what
   the step checks. Set with the `brief=` argument. See @sec-validation-workflow.
+
+Bounding box
+: A rectangle given by its lowest and highest longitude and latitude, `(xmin, ymin, xmax, ymax)`,
+  which is the simplest and fastest region for `col_vals_geo_in_region()`. See
+  @sec-geospatial-data.
 
 Business key
 : A combination of real attributes that identifies a record, such as a session, an event type, and a
