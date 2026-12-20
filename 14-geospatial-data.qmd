@@ -373,6 +373,34 @@ plots_csv = pl.DataFrame(
 ### Geometries in DuckDB
 
 
+```{python}
+import ibis
+
+con = ibis.duckdb.connect()
+con.load_extension("spatial")
+con.raw_sql(
+    """
+    CREATE VIEW plots AS
+    SELECT * REPLACE (CAST(geometry AS GEOMETRY) AS geometry)
+    FROM read_parquet('plots.parquet')
+    """
+)
+plots_db = con.table("plots")
+```
+
+
+```{python}
+(
+    pb.Validate(data=plots_db, tbl_name="plots")
+    .col_vals_geo_valid(columns="geometry")
+    .col_vals_geo_type(columns="geometry", types="Polygon")
+    .col_vals_between(columns=pb.geo.area("geometry", geodesic=True), left=350, right=450)
+    .col_vals_sql(condition="ST_Contains(geometry, ST_Point(centre_lon, centre_lat))")
+    .interrogate()
+)
+```
+
+
 ### PostGIS and GeoPolars
 
 
