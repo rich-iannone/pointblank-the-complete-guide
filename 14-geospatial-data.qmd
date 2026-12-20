@@ -448,6 +448,12 @@ for path in ["plots.parquet", "plots_nztm.parquet"]:
     print(path, schema_check.all_passed())
 ```
 
+The master file passes and the tablet copy fails, and the step report of the failing check marks
+the geometry row, showing `geometry[EPSG:2193]` where the schema expected `geometry[EPSG:4326]`.
+With plain `geometry` in the schema, both files would pass, which is the better choice for a
+schema that has to fit the same table in a GeoDataFrame, a file, and a database. Before Pointblank
+1.5, a GeoParquet geometry column read by path had the type `Binary` in a schema, so an older
+schema that says `Binary` for it now needs `geometry` instead.
 
 ## Points in areas
 
