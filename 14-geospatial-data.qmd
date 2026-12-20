@@ -648,6 +648,11 @@ with open("stations.yaml", "w") as f:
 pb.yaml_interrogate("stations.yaml")
 ```
 
+The results are the ones we saw earlier: 3 invalid points, 5 outside the country, and 5 outside
+the antimeridian-crossing box. A plan built in Python goes the other way with `to_yaml()` or
+`to_code()`, which write out the helpers, the regions, and the CRS arguments of these steps as
+text. In a scheduled job, the command line (@sec-command-line) runs the file and exits with an
+error code when any step has a failing test unit.
 
 ```bash
 pb run stations.yaml --fail-on any
