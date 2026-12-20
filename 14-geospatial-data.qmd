@@ -726,6 +726,15 @@ overlap_check = (
 overlap_check
 ```
 
+The function first repairs invalid geometries with `make_valid()`, which splits the bow tie of P03
+into its two triangles, since shapely cannot intersect a polygon that crosses itself. The index
+then finds each pair of geometries that touch, and a pair counts as overlapping when the area they
+share is greater than 0, so plots that only meet along an edge do not. The function returns one
+boolean per row, so the step has 10 test units, and it fails P02 and P10, the original and the
+pasted copy. P02 passed every earlier check, and P10 was caught only by the SQL comparison with its
+recorded centre, so in a layer without recorded centres this check would be the only one to find a
+duplicated outline. The same approach, a tree query with a distance instead of
+an intersection, finds count stations placed too close together to be independent.
 
 ```{python}
 #| include: false
