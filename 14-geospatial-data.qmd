@@ -754,6 +754,9 @@ stations_gp = stations.with_columns(location=gp.point("lon", "lat", crs="EPSG:43
 )
 ```
 
+The first two steps fail the same stations as the `pb.geo.point()` version, and the third passes.
+Whatever the backend, then, a plan written once can follow the data, which matters most when the
+same layer moves between a GIS, a file, and a database over its life.
 
 ## Geo steps in YAML and CI
 
