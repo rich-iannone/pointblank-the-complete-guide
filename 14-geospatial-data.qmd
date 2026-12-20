@@ -570,6 +570,11 @@ plots_db = con.table("plots")
 )
 ```
 
+The first three steps fail the same plots as they did in memory, with the geodesic areas measured
+by DuckDB on the WGS 84 ellipsoid. Two of the notes differ. The reason for P03 is a plain
+`invalid`, without the point where the outline crosses itself, and the area note says the column
+was taken to be in WGS 84, since the cast in the view dropped its CRS.
+
 
 ### PostGIS and GeoPolars
 
