@@ -218,6 +218,12 @@ column.
 station_check.get_step_report(i=1)
 ```
 
+The reasons are `out_of_range` for the two impossible latitudes and `null_island` for the zeros. A
+valid point is not necessarily a correct one, though, and the second step finds what the first
+cannot. It fails 5 stations, the 3 from the first step and two more: S05, which is a valid point
+in the North Pacific, and S06, which is a valid point in Australia. The note on that step goes
+further and says that 1 failing point would be inside New Zealand with its latitude and longitude
+swapped, and 1 with the sign of a coordinate changed. The extract of failing rows says which.
 
 ```{python}
 pb.preview(station_check.get_data_extracts(i=2, frame=True))
