@@ -1,0 +1,193 @@
+# Playbook: Real-World Evidence {#sec-playbook-rwe}
+
+```{python}
+#| include: false
+import pointblank as pb
+import polars as pl
+from datetime import datetime
+pb.config(report_incl_header=True, report_incl_footer=False)
+```
+
+The previous playbook validated clinical trial data headed for a regulator, collected under a study
+protocol and formatted according to the CDISC standards. Real-world evidence comes instead from data
+created during routine care, such as electronic health records, insurance claims, and disease
+registries, and it is increasingly used to study how treatments work in everyday practice. This data
+is observational and much messier than trial data, and it is usually converted into a common data
+model such as OMOP so that the same study can run across data from different sources. This playbook
+validates a small example of such a model.
+
+## Building the study
+
+The example has two tables, `person` and `visit_occurrence`. As in OMOP, each clinical event refers
+to a person and records its condition as a concept ID from a standard vocabulary. The visit table
+has the kinds of problems real-world data tends to have: a visit for a person who is not in the
+person table, conditions whose codes could not be mapped to the vocabulary, a visit that ends before
+it starts, and visits recorded after the patient's death.
+
+::: {.callout-note}
+## What is OMOP?
+
+OMOP, the Observational Medical Outcomes Partnership common data model, is a standard format for
+observational health data, maintained by the OHDSI community. It reorganizes records from different
+health record and claims systems into a fixed set of tables, such as `person`, `visit_occurrence`,
+and `condition_occurrence`, with clinical facts stored as concept IDs from standard vocabularies.
+The goal is to let the same analysis run unchanged on data from different institutions, so data has
+to follow the model correctly before a study that combines several sources can begin.
+:::
+
+```{python}
+person = pl.DataFrame({
+    "person_id": [f"P{k}" for k in range(1, 9)],
+    "gender": ["M", "F", "F", "M", "F", "M", "F", "X"],
+    "birth_datetime": [datetime(y, 1, 1) for y in [1950, 1960, 1972, 1985, 1990, 1948, 2001, 1966]],
+    "death_datetime": [None, None, datetime(2019, 6, 1), None, None, None, None, None],
+})
+
+visit = pl.DataFrame({
+    "visit_id": [f"V{k:02d}" for k in range(1, 13)],
+    "person_id": ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8", "P1", "P3", "P4", "P99"],
+    "visit_start": [datetime(2021, 3, 1), datetime(2021, 4, 2), datetime(2020, 1, 5), datetime(2022, 2, 2),
+                    datetime(2021, 7, 7), datetime(2022, 8, 8), datetime(2021, 9, 9), datetime(2022, 10, 10),
+                    datetime(2021, 11, 11), datetime(2021, 1, 1), datetime(2022, 5, 5), datetime(2022, 6, 6)],
+    "visit_end": [datetime(2021, 3, 3), datetime(2021, 4, 1), datetime(2020, 1, 7), datetime(2022, 2, 4),
+                  datetime(2021, 7, 8), datetime(2022, 8, 9), datetime(2021, 9, 10), datetime(2022, 10, 12),
+                  datetime(2021, 11, 12), datetime(2021, 1, 2), datetime(2022, 5, 6), datetime(2022, 6, 7)],
+    "condition_concept_id": [201826, 4329847, 0, 320128, 0, 317009, 4063381, 255848,
+                             201826, 44054006, 320128, 317009],
+})
+
+visit_with_death = visit.join(person.select(["person_id", "death_datetime"]), on="person_id", how="left")
+pb.preview(visit)
+```
+
+In OMOP, a `condition_concept_id` of 0 means the source code could not be mapped to a standard
+concept, so the two zeros (visits `V03` and `V05`) are conditions whose original codes the mapping
+did not recognize. The `visit_with_death` table joins each visit to the patient's death date, so a
+single plan can check all four problems.
+
+## The data and the stakes
+
+Real-world evidence informs decisions by regulators and insurers, so the quality of the data affects
+conclusions about whether a treatment works. The concerns are different from those of a trial.
+Codes must map to a standard vocabulary, because an analysis that groups by condition cannot see an
+unmapped code. Dates must make sense, since a visit that ends before it starts or happens after a
+death points to an error in the data or in how records were linked. And every clinical event must
+belong to a real person.
+
+## The validation plan
+
+The plan runs on the joined visit table. It checks that every visit refers to a known person (a set
+check against the person IDs), that every condition code was mapped (a concept ID greater than 0),
+that no visit ends before it starts, and that no visit happens after the patient's recorded death.
+The last two use expression checks from @sec-advanced-validation. Each step is tagged with a quality
+dimension.
+
+```{python}
+plan = (
+    pb.Validate(visit_with_death, tbl_name="visit_occurrence", label="RWE visit checks",
+                thresholds=pb.Thresholds(warning=0.05, error=0.10, critical=0.20))
+    .col_vals_in_set(columns="person_id", set=person["person_id"].to_list(), dimension="consistency")
+    .col_vals_gt(columns="condition_concept_id", value=0, dimension="validity")
+    .col_vals_expr(pl.col("visit_end") >= pl.col("visit_start"), dimension="consistency")
+    .col_vals_expr(
+        pl.col("death_datetime").is_null() | (pl.col("visit_start") <= pl.col("death_datetime")),
+        dimension="consistency")
+    .interrogate()
+)
+
+plan
+```
+
+The report shows all four problems. Visit `V12` refers to person `P99`, who does not exist. Visits
+`V03` and `V05` have unmapped condition codes. Visit `V02` ends on April 1, the day before it starts.
+And visits `V03` and `V10` are for person `P3`, who died in June 2019, but they took place in 2020
+and 2021. (So `V03` fails two checks.) With 12 visits, one failure is a rate of about 0.08 and two
+failures about 0.17, so the steps with one failure reach the warning level and the steps with two
+reach the error level. The check for visits after death is typical of real-world data, since it
+encodes a fact about the world that no simple range or format check could express. The dimension
+scores show where the problems are concentrated.
+
+```{python}
+print("health:", plan.get_health_score())
+print("dimensions:", plan.get_dimension_scores())
+```
+
+The overall score is 87.5. Validity, which covers the unmapped codes, is lower at 83.33, and
+consistency, which covers the missing person and the date problems, is 88.89. In a real study,
+unmapped codes are often the most serious problem, because a condition that was not mapped simply
+disappears from any group of patients defined by that condition.
+
+## Vocabulary mapping deserves its own attention
+
+Coded fields need checking throughout an OMOP dataset, not just condition codes. The gender field in
+the person table is a smaller example: its values must come from a fixed list.
+
+```{python}
+pb.Validate(person, tbl_name="person", label="Person vocabulary").col_vals_in_set(
+    columns="gender", set=["M", "F"]
+).interrogate().get_data_extracts(i=1, frame=True).select(["person_id", "gender"])
+```
+
+The extract shows person `P8`, whose gender is recorded as `X`, which is not in the list. Checks like
+this apply to gender, race, visit type, and every other coded field in an OMOP dataset, and they are
+the real-world equivalent of the CDISC controlled terminology checks from @sec-clinical-cdisc. (In a
+full OMOP dataset, gender is itself stored as a concept ID, so the allowed set would be concept IDs
+rather than letters.)
+
+## Day two: a vocabulary version drifts
+
+A common problem in real-world data pipelines is a change of vocabulary version. When a source
+system updates its coding scheme, or the mapping tables fall behind it, codes that used to map stop
+mapping, and a group of patients shrinks without any warning. Suppose a new extract arrives after
+such a change, and four visits (`V06` through `V09`) that previously had valid concepts now come
+through unmapped.
+
+```{python}
+day_two = visit.with_columns(
+    pl.when(pl.col("visit_id").is_in(["V06", "V07", "V08", "V09"]))
+      .then(0).otherwise(pl.col("condition_concept_id"))
+      .alias("condition_concept_id")
+)
+
+result = (
+    pb.Validate(day_two, tbl_name="visit_occurrence", label="RWE visit checks",
+                thresholds=pb.Thresholds(warning=0.05, error=0.10, critical=0.20))
+    .col_vals_gt(columns="condition_concept_id", value=0, dimension="validity")
+    .interrogate()
+)
+
+print("unmapped concepts:", result.n_failed()[1], "of", result.n(i=1, scalar=True))
+```
+
+The number of unmapped concepts goes from 2 to 6, half of the visits, and the mapping check reaches
+the critical level (a rate of 0.5 against a critical threshold of 0.20). None of the rows looks
+malformed, since 0 is a perfectly valid integer, so only a check that knows 0 means "unmapped" will
+catch this. A study team that runs this check on every extract sees the change on the day it
+arrives, rather than finding out months later that a group of patients shrank when a vocabulary was
+updated.
+
+## What to watch for
+
+Real-world data has a few pitfalls. Keep track of vocabulary versions, as the day-two example
+showed, since a mapping check only makes sense against a known version. Missing values are common
+and can mean something, such as a test that was never ordered, so the missing-value tools of
+@sec-missing-data are as useful here as for survey data. Dates are often imprecise, recorded only to
+the month or year, so date checks need to allow for the precision the source actually has. And when
+data comes from several sites, keep track of which site each record came from, since a problem at
+one site is different from a problem everywhere. Segmenting checks by site, as in
+@sec-segmented-validation, shows which it is.
+
+## Summary
+
+Validating real-world evidence focuses on the ways observational data goes wrong, which are
+different from the conformance concerns of a trial submission. A set check confirms that every
+clinical event belongs to a real person, a check that the concept ID is greater than 0 catches codes
+that were not mapped, and expression checks confirm that visits do not end before they start or
+happen after a death. Checks on coded fields such as gender apply throughout.
+
+The day-two example shows why these checks matter: a change in a coding scheme leaves a batch of
+conditions unmapped, which shrinks any group of patients defined by those conditions, and only a
+check that treats 0 as a failure catches it. Watch for vocabulary versions, meaningful missing
+values, imprecise dates, and differences between sites. The next playbook,
+@sec-playbook-ml-monitoring, turns from data about people to the data that machine learning models
+use.
