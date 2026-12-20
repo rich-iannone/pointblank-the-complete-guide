@@ -565,6 +565,10 @@ Validate.col_vals_geo_in_region(
 )
 ```
 
+The blocks are a small GeoDataFrame in WGS 84. The Chatham Islands block was digitized as an
+outline that was never closed, so it was saved as a LineString instead of a polygon. The eastern
+edge of the West Coast block was drawn along a road at longitude 171.21, which is exactly where
+station S10 stands.
 
 ```{python}
 blocks = gpd.GeoDataFrame(
