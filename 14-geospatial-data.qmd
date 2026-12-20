@@ -35,6 +35,14 @@ the coordinate systems they depend on, the backends they run on, and the checks 
 
 ## Points, geometries, and coordinate systems
 
+Location data reaches a table in one of two forms. The simpler one is a pair of numeric columns, a
+longitude and a latitude, as a GPS unit or a geocoding service writes them. The other is a geometry
+column, where each value is a whole shape: a point, a line, a polygon, or a collection of them. A
+geometry column can be a GeoPandas `GeoSeries`, binary values in the WKB (well-known binary)
+format, text in the WKT (well-known text) format, a GeoArrow column, or the spatial type of a
+database such as DuckDB or PostGIS. Pointblank reads all of these, and the methods in this chapter
+take either form.
+
 
 ## A field survey
 
