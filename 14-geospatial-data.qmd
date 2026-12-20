@@ -196,6 +196,11 @@ station_check.get_step_report(i=1)
 pb.preview(station_check.get_data_extracts(i=2, frame=True))
 ```
 
+S05 is "inside with a sign changed" and S07 is "inside with lat/lon swapped", which points straight
+at the fix for each. S06, S08, and S09 are simply outside, and no simple repair would bring them
+in. Read together, the two steps divide the faults sensibly. The validity check finds coordinates
+that cannot be anywhere, and the region check finds coordinates that are somewhere, just not where
+the data says.
 
 ### The country boundaries and their margin
 
