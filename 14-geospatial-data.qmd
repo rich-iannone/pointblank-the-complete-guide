@@ -534,6 +534,11 @@ plots_csv = pl.DataFrame(
 )
 ```
 
+The first two steps fail the same plots as they did on the GeoDataFrame. The geodesic area step
+has an extra note, that the outlines were taken to be in WGS 84 because text has no CRS, and the
+CRS step fails for the same reason. A column of WKB in a Polars `Binary` column works the same way
+and is recognized from its type. A WKT or WKB value that cannot be decoded at all fails the
+validity check as `undecodable`.
 
 ### Geometries in DuckDB
 
