@@ -352,6 +352,12 @@ instead of on a map.
 )
 ```
 
+The step fails, because the total is about 42,000 m², nearly all of it from P04. The empty P05 has
+no area, so it is left out of the sum, and the note says so. The other measures work the same way.
+A plot's perimeter should be about 80 m, a transect should be no longer than the route that was
+planned, and the x and y of a point geometry can be held to a range of their own. Measuring lines
+comes up again in @sec-playbook-logistics, where the lengths of delivery routes are checked against
+the distances that vehicles recorded.
 
 ## Checking the CRS
 
