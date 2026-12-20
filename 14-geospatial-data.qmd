@@ -302,6 +302,8 @@ points. P09 is a valid polygon of about the right size, so the point count is th
 far that notices it was traced rather than pegged. Two faults remain hidden: P04 and P07 are valid
 squares of 5 points, and the problem with them is their size.
 
+The failing rows can be collected as usual. From a GeoDataFrame, the extract is a GeoDataFrame too,
+with its CRS intact, so it can go straight back into the GIS for fixing.
 
 ```{python}
 invalid_plots = plot_check.get_data_extracts(i=1, frame=True)
