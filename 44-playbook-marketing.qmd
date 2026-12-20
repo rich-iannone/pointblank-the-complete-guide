@@ -1,0 +1,190 @@
+# Playbook: Marketing & Digital Analytics {#sec-playbook-marketing}
+
+```{python}
+#| include: false
+import pointblank as pb
+import polars as pl
+from datetime import datetime, timedelta
+pb.config(report_incl_header=True, report_incl_footer=False)
+```
+
+Digital analytics is built on event data: a stream of page views, clicks, and purchases recorded by
+tracking code (tags) as people use a website or app. The data records behavior rather than
+transactions, and its problems come from how it is collected. A tag can fire twice and count one
+purchase as two, the lists of campaigns and event types change as marketing teams add new ones, bots
+inflate traffic, and events have to be grouped correctly into sessions. Because marketing decisions
+and advertising budgets are based on these numbers, a data quality problem can mean money spent in
+the wrong place. This playbook validates a clickstream (a table of events), and its day-two example
+is a tracking change that inflates the number of purchases.
+
+## Building the clickstream
+
+The data has 20 events across five sessions, following the usual sequence of views, clicks,
+additions to a cart, and purchases (often called a funnel). It has the kinds of problems a real
+event stream picks up: an event type that is not in the defined list, an event credited to a
+campaign that is not in the list of campaigns, an event with no user ID, and one session that looks
+like a bot.
+
+```{python}
+t0 = datetime(2026, 2, 1, 9, 0, 0)
+
+def event(eid, session, user, minute, event_type, campaign):
+    return {"event_id": eid, "session_id": session, "user_id": user,
+            "event_time": t0 + timedelta(minutes=minute),
+            "event_type": event_type, "campaign_id": campaign}
+
+rows = [
+    event("E001", "S1", "U1", 0, "view", "CMP1"), event("E002", "S1", "U1", 1, "click", "CMP1"),
+    event("E003", "S1", "U1", 2, "add_to_cart", "CMP1"), event("E004", "S1", "U1", 3, "purchase", "CMP1"),
+    event("E005", "S2", "U2", 0, "view", "CMP2"), event("E006", "S2", "U2", 1, "hover", "CMP2"),
+    event("E007", "S3", "U3", 0, "view", "CMP3"), event("E008", "S3", "U3", 1, "add_to_cart", "CMP3"),
+    event("E009", "S3", "U3", 2, "checkout", "CMP3"), event("E010", "S3", "U3", 3, "purchase", "CMP9"),
+    event("E011", "S4", None, 0, "view", "CMP2"), event("E012", "S4", "U4", 1, "click", "CMP2"),
+    event("E013", "S4", "U4", 2, "add_to_cart", "CMP2"),
+]
+for i in range(7):
+    rows.append(event(f"E{14 + i:03d}", "S5", "U5", i, "view", "CMP1"))
+
+events = pl.DataFrame(rows)
+campaigns = ["CMP1", "CMP2", "CMP3", "CMP4"]
+funnel = ["view", "click", "add_to_cart", "checkout", "purchase"]
+
+pb.preview(events)
+```
+
+Each row is one tracked event. The problems come from how the data was collected rather than from
+typing mistakes. `hover` (event `E006`) is an event type the analytics setup does not define, `CMP9`
+(event `E010`) is a campaign the marketing team never registered, the first view in session `S4`
+(event `E011`) was recorded before the user was identified, and session `S5` is seven views, one per
+minute, with no other activity, which is typical of a bot.
+
+## The data and the stakes
+
+Event data is used for dashboards, for attribution models (which decide which campaign gets credit
+for a sale), and for the budget decisions that follow, so an inflated purchase count or a wrongly
+tagged campaign sends money to the wrong place. There are four concerns. Events must be unique,
+since a tag that fires twice counts one action as two. The event type and campaign must come from
+their defined lists, because an unrecognized value is left out of every report grouped by that
+field. Events must have the IDs that link them to sessions and users. And the traffic must come from
+real people, since bots distort every metric. The plan checks the first three directly, and we check
+for bots by looking at the number of events in each session.
+
+## The validation plan
+
+The plan checks that every event ID is unique, that no event was recorded twice, that event types
+and campaigns come from their defined lists, and that every event has a user ID. The check for
+events recorded twice uses the session, event type, and time together, since those are what a tag
+that fires twice repeats, even when the second copy gets a new event ID.
+
+::: {.callout-note}
+## Business key versus surrogate key
+
+A surrogate key is an ID that a system assigns, like an event ID that counts up automatically. It is
+unique by design but has no meaning of its own. A business key is a combination of real attributes
+that identifies something, here a session, an event type, and a time together. Checking uniqueness
+on a surrogate key only catches exact copies, since a tag that fires again gets a new ID. Checking
+uniqueness on the business key catches the same event no matter how many IDs it was given.
+:::
+
+```{python}
+plan = (
+    pb.Validate(events, tbl_name="events", label="Clickstream checks",
+                thresholds=pb.Thresholds(warning=0.05, error=0.10, critical=0.20))
+    .rows_distinct(columns_subset=["event_id"], dimension="uniqueness")
+    .rows_distinct(columns_subset=["session_id", "event_type", "event_time"], dimension="uniqueness")
+    .col_vals_in_set(columns="event_type", set=funnel, dimension="validity")
+    .col_vals_in_set(columns="campaign_id", set=campaigns, dimension="consistency")
+    .col_vals_not_null(columns="user_id", dimension="completeness")
+    .interrogate()
+)
+
+plan
+```
+
+Both uniqueness checks pass, so the event IDs are all different and no event was recorded twice. The
+event type check flags `hover`, the campaign check flags `CMP9`, and the completeness check flags the
+event with no user ID. Each of these is 1 of 20 events, a rate of 0.05, which is exactly the warning
+threshold, so each of these steps reaches the warning level. It matters that the business key check
+passes on this data, because that is the normal state we compare against on day two.
+
+## Detecting bots by session shape
+
+A bot does not produce malformed events, it produces too many of them, so to catch it we look at
+whole sessions rather than individual rows. We count the events in each session and check that no
+session has more than a plausible maximum, here 5. This means validating a table we build from the
+events, the same approach as the disclosure control check in @sec-playbook-public-sector.
+
+```{python}
+session_counts = events.group_by("session_id").len().rename({"len": "events"}).sort("session_id")
+
+(
+    pb.Validate(session_counts, tbl_name="session_counts", label="Bot detection")
+    .col_vals_le(columns="events", value=5)
+    .interrogate()
+    .get_data_extracts(i=1, frame=True)
+)
+```
+
+The check flags session `S5`, with seven events in seven minutes. The other sessions have between 2
+and 4 events. Real bot detection is more involved and looks at timing, the browser or device
+reported, and behavior, but a simple maximum on events per session catches the most obvious cases,
+and running it on every batch shows a surge as soon as it starts.
+
+## Day two: a tag double-fires
+
+One of the most damaging problems in analytics is a tracking change that starts recording an event
+twice. Purchases are often affected, and a double-counted purchase inflates the number budgets are
+judged by. Suppose a new tag release fires every purchase twice, and each copy gets a new event ID
+(the original ID with `_DUP` added), so the event ID check cannot see it.
+
+```{python}
+duplicates = events.filter(pl.col("event_type") == "purchase").with_columns(
+    (pl.col("event_id") + "_DUP").alias("event_id")
+)
+day_two = pl.concat([events, duplicates])
+
+result = (
+    pb.Validate(day_two, tbl_name="events", label="Clickstream checks",
+                thresholds=pb.Thresholds(warning=0.05, error=0.10, critical=0.20))
+    .rows_distinct(columns_subset=["event_id"], dimension="uniqueness")
+    .rows_distinct(columns_subset=["session_id", "event_type", "event_time"], dimension="uniqueness")
+    .interrogate()
+)
+
+print("event_id uniqueness still passes:", not bool(result.n_failed()[1]))
+print("rows sharing session, type, and time:", result.n_failed()[2])
+```
+
+The event ID check still passes, because every copy has a new ID, so a uniqueness check on the ID
+alone would have missed the problem. The business key check fails on 4 rows: the two purchases
+(`E004` and `E010`) and their two copies, since `rows_distinct()` counts every copy of a duplicate.
+That is 4 of 22 rows, about 0.18, which reaches the error level. Without this check, the reported
+number of purchases would have doubled from 2 to 4, the advertising platforms would have been told
+the campaigns worked twice as well as they did, and budget decisions would have followed the fake
+purchases. Catching this on the day of the release means one day of wrong numbers instead of months.
+
+## What to watch for
+
+Marketing data has a few pitfalls. Attribution depends on joining events into each person's journey
+correctly, and a broken join gives credit to the wrong channel without any error, so the join checks
+from @sec-analysis-loop are useful here. Advertising spend should be reconciled across platforms,
+comparing the spend each platform reports with what was recorded, using a sum check like the one in
+@sec-playbook-financial. Bots change their behavior over time, so a fixed maximum on events per
+session is only a starting point. The rules for grouping events into sessions differ between
+analytics tools, and changing them shifts every per-session metric. And the lists of campaigns and
+event types change often as teams add new tags, so the set checks need to be updated to match.
+
+## Summary
+
+Validating a clickstream focuses on the problems that come from how event data is collected.
+Uniqueness is checked both on the event ID and on a business key of session, event type, and time,
+which catches a tag that fires twice even when the copy has a new ID. Set checks keep event types
+and campaigns to their defined lists, and a completeness check confirms that every event has a user
+ID. A check on the number of events per session flags likely bots.
+
+The day-two example shows why the business key check matters: a tracking release records every
+purchase twice with new IDs, which a check on the ID alone cannot see, but the business key check
+catches. Also watch for attribution joins, reconciling spend across platforms, changing bot
+behavior, session rules, and changing lists of campaigns and event types. The last playbook,
+@sec-playbook-logistics, turns to parcel delivery, where the values to check are locations: the
+positions of scans, the zones of depots, and the routes of vans.
