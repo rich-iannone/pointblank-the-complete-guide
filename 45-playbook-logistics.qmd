@@ -1,0 +1,10 @@
+# Playbook: Logistics & Delivery {#sec-playbook-logistics}
+
+```{python}
+#| include: false
+import pointblank as pb
+import polars as pl
+from datetime import datetime, timedelta
+pb.config(report_incl_header=True, report_incl_footer_timings=False)
+```
+
