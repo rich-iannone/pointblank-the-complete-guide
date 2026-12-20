@@ -115,7 +115,9 @@ through 3, it can only produce three distinct values, so it cannot fill 200 rows
 `generate_dataset()` raises a `ValueError` saying it could not generate 200 unique values and only
 managed 3. To fix it, widen the range or ask for fewer rows. The `unique` setting works with presets
 too, so `string_field(preset="email", unique=True)` gives a column of distinct email addresses,
-which suits a fixture for a plan that checks a key column with `rows_distinct()`.
+which suits a fixture for a plan that checks a key column with `rows_distinct()`. When the rows are
+mixed from several countries, as described later in this chapter, the values are unique across all
+of them and not only within each country.
 
 ## Profiling a real table into a schema
 
@@ -179,6 +181,40 @@ instead, in the order the codes are given. The `output=` argument chooses the ty
 which can be `"polars"` (the default), `"pandas"`, or `"dict"`. The `GeneratorConfig` class holds
 these same settings plus some finer controls for advanced use.
 
+The address presets include `latitude` and `longitude`, and in each row the position is in or near
+that row's city, so positions are as consistent with the country as names are. They come out as
+text, and once cast to numbers they make test data for the region checks of @sec-geospatial-data.
+Here are 200 positions from the same 3 countries, checked against all 3 at once.
+
+```{python}
+import polars as pl
+
+located = pb.Schema(
+    city=pb.string_field(preset="city"),
+    lat=pb.string_field(preset="latitude"),
+    lon=pb.string_field(preset="longitude"),
+)
+
+positions = pb.generate_dataset(located, n=200, seed=1, country=["US", "DE", "JP"])
+positions = positions.with_columns(pl.col("lat", "lon").cast(pl.Float64))
+
+position_check = (
+    pb.Validate(data=positions)
+    .col_vals_geo_in_region(
+        columns=pb.geo.point(lon="lon", lat="lat"), region=["US", "DE", "JP"]
+    )
+    .interrogate()
+)
+
+pb.preview(position_check.get_data_extracts(i=1, frame=True))
+```
+
+All but 1 of the 200 positions are inside their countries. The one that is not is in Los Angeles,
+a little way out to sea, because each position is drawn from a box around its city, and the box of
+a coastal city takes in some water beyond the margin of the country boundaries. A fixture meant to
+pass a region check should therefore be run through that check once, so that the few offshore rows
+can be replaced or allowed for with a small threshold.
+
 A seed makes generation repeatable. With the same seed, `generate_dataset()` gives the same rows in
 every session, including rows mixed from several countries. Each column draws from its own random
 sequence, which depends on the column's name, so adding a column to a schema leaves the values in
@@ -206,10 +242,11 @@ have. A generation schema uses the field helpers (`int_field()`, `float_field()`
 presets, regular expression patterns, uniqueness, and nullability. The `profile_fields()` function
 adds a set of person columns in one step. The `generate_dataset()` function turns a schema into rows
 that follow every constraint, uses presets for realistic values that go together within a row, and
-supports different countries through `country=`. A seed gives the same rows in every session, and
-each column has its own random sequence, so a schema can gain columns without changing the others. A
-generated table makes a good test fixture, since you know it is valid, and a modified copy lets you
-test that a plan rejects bad data.
+supports different countries through `country=`, with positions near each row's city that suit
+tests of region checks once the few offshore ones are allowed for. A seed gives the same rows in
+every session, and each column has its own random sequence, so a schema can gain columns without
+changing the others. A generated table makes a good test fixture, since you know it is valid, and a
+modified copy lets you test that a plan rejects bad data.
 
 To imitate existing data, `schema_from_tbl()` builds a field schema from a table's ranges, values,
 and null rates, and `generate_dataset()` then produces a lookalike. No rows are copied, but columns
