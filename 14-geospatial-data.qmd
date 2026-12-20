@@ -603,6 +603,13 @@ by DuckDB on the WGS 84 ellipsoid. Two of the notes differ. The reason for P03 i
 `invalid`, without the point where the outline crosses itself, and the area note says the column
 was taken to be in WGS 84, since the cast in the view dropped its CRS.
 
+The SQL step fails 4 plots. P05 and P06 contain nothing, P03's recorded centre sits on the crossing
+point of its bow tie and so is not strictly inside it, and P10 fails because its outline is the
+pasted copy of P02, more than 500 km from where its centre was recorded. No other check found P10,
+which is a good argument for comparing two sources of the same location whenever a table has both.
+The same spatial functions work in `pb.where()` to limit a step to the rows that meet a spatial
+condition.
+
 
 ### PostGIS and GeoPolars
 
