@@ -162,6 +162,10 @@ how Pointblank displays a geometry column.
 pb.preview(plots)
 ```
 
+Each geometry appears as its WKT, cut short after the first few coordinates with a count of its
+points, so that a long outline does not take over the table. Reports and data extracts show
+geometries in the same way. With the two tables in hand, we can start with the simplest checks,
+the ones on the stations' coordinates.
 
 ## Checking coordinates
 
