@@ -404,6 +404,43 @@ plots_db = con.table("plots")
 ### PostGIS and GeoPolars
 
 
+```{python}
+#| eval: false
+import os
+
+pg = ibis.postgres.connect(
+    host="gis.example.org",
+    database="survey",
+    user="analyst",
+    password=os.environ["PGPASSWORD"],
+)
+
+(
+    pb.Validate(data=pg.table("plots"), tbl_name="plots")
+    .col_geo_crs_match(columns="geom", crs="EPSG:4326")
+    .col_vals_geo_valid(columns="geom")
+    .col_vals_geo_in_region(columns="geom", region="NZ")
+    .interrogate()
+)
+```
+
+
+```{python}
+#| eval: false
+import geopolars as gp
+
+stations_gp = stations.with_columns(location=gp.point("lon", "lat", crs="EPSG:4326"))
+
+(
+    pb.Validate(data=stations_gp, tbl_name="stations")
+    .col_vals_geo_valid(columns="location")
+    .col_vals_geo_in_region(columns="location", region="NZ")
+    .col_geo_crs_match(columns="location", crs="EPSG:4326")
+    .interrogate()
+)
+```
+
+
 ## Geo steps in YAML and CI
 
 
