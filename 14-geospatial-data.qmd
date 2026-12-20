@@ -259,6 +259,10 @@ has both.
 
 ### Bounding boxes and the antimeridian
 
+A bounding box is the fastest region of all: `(xmin, ymin, xmax, ymax)` in degrees, checked with 4
+comparisons that run on every backend and need nothing installed. A box is also the natural region
+when the rule is about a study area rather than a country. The obvious box for New Zealand runs
+from longitude 166 to 179, and it leads us straight into the one place where boxes need care.
 
 ```{python}
 (
