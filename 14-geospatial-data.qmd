@@ -349,6 +349,14 @@ at all. Their notes add that one geometry is invalid, so its area may be wrong. 
 passes at about 400 m², as does P10, whose outline is the right size even though it is in the
 wrong place.
 
+The choice between the two is a choice between a projection and none. A projected area is exact
+for the CRS but carries that projection's distortion. NZTM2000 is designed to keep it small on the
+main islands, where it stays well under 1 percent, but it does not cover the Chatham Islands,
+which have a projection of their own (EPSG:3793). The geodesic area needs no projection at all and
+is the same anywhere on Earth, which suits a national dataset with outlying sites. For geometries
+already in a projected CRS, `geodesic=True` gives an evaluation error, since the plain measure in
+metres is the right one there.
+
 
 ```{python}
 (
