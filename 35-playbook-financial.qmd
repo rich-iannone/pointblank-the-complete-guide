@@ -87,6 +87,12 @@ plan = (
 plan
 ```
 
+The report shows every planted problem. The uniqueness step flags four rows, since both copies of
+each duplicated ID fail. The amount check finds the three negative amounts, the card check finds the
+four invalid numbers, the currency check finds the five `XYZ` codes, and the account check finds the
+three references to `AC999`. The reconciliation passes, which is expected here, since the control
+total was computed from this same feed.
+
 
 ## Reading the findings
 
