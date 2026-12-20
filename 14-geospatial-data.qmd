@@ -295,6 +295,13 @@ centre. P05 is `empty`. Validity follows the OGC Simple Features standard, the s
 shapely's `is_valid()` and a database's `ST_IsValid()` apply, so a geometry that passes here will
 also be accepted by the spatial tools further down the line.
 
+The type step fails P06, the transect, which is a LineString, and P05 again. An empty geometry has
+no type, so the step treats it as missing, and it fails unless `na_pass=True`. The point count
+fails P05 a third time, along with P06 (a line of 2 points) and P09, whose GPS trace has 161
+points. P09 is a valid polygon of about the right size, so the point count is the only check so
+far that notices it was traced rather than pegged. Two faults remain hidden: P04 and P07 are valid
+squares of 5 points, and the problem with them is their size.
+
 
 ```{python}
 invalid_plots = plot_check.get_data_extracts(i=1, frame=True)
