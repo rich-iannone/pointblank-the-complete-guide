@@ -32,6 +32,15 @@ turn a geometry column into numbers that any comparison or aggregate method from
 chapters can check. This chapter works through all of them on a single survey dataset, along with
 the coordinate systems they depend on, the backends they run on, and the checks they leave to you.
 
+::: {.callout-note}
+## What needs to be installed
+
+Checks on points made from two numeric columns, bounding boxes included, need nothing beyond
+Pointblank. Geometry columns in memory, country and polygon regions, and the area and length
+measures need shapely, and geodesic measures and exact CRS comparisons need pyproj. Both come with
+the `geo` extra (`pip install "pointblank[geo]"`), and this chapter also uses GeoPandas to build
+its tables of polygons.
+:::
 
 ## Points, geometries, and coordinate systems
 
