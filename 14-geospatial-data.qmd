@@ -57,6 +57,18 @@ what the coordinates measure. A geographic CRS gives positions as angles on the 
 of longitude and latitude. A projected CRS flattens part of the Earth onto a plane and gives
 positions in metres from an origin. The three that come up in this chapter cover the usual cases.
 
+| CRS | Code | Units | Typical use |
+|----|----|----|----|
+| WGS 84 | EPSG:4326 | degrees | GPS readings, GeoJSON, most data exchange |
+| NZTM2000 | EPSG:2193 | metres | mapping and measuring in New Zealand |
+| Web Mercator | EPSG:3857 | metres | tiles for web maps |
+
+Each check depends on knowing the CRS. A longitude has to be between -180 and 180 only when the
+coordinates are degrees, an area in square degrees is a different size at every latitude, and a
+region drawn in WGS 84 cannot be compared with coordinates in metres. One more convention matters
+for the swaps this chapter hunts for: in a geometry, the x coordinate is the longitude and the y
+coordinate is the latitude, so a point is written longitude first, even though people usually say
+latitude first.
 
 ## A field survey
 
