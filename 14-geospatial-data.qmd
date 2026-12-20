@@ -13,6 +13,16 @@ book_dir = os.getcwd()
 os.chdir(tempfile.mkdtemp())
 ```
 
+A location is one of the few values in a table that you can check by looking at a map, and it is
+also one of the easiest to get wrong without any range check noticing. A latitude typed into the
+longitude field is still a number between -180 and 180. A coordinate that lost its minus sign puts
+a site in the other hemisphere, a missing location filled in with zeros puts it in the Gulf of
+Guinea, and a site matched by its name can land in a town of the same name on another continent.
+Shapes have failures of their own. An outline whose corners were entered in the wrong order crosses
+itself, an area that was never drawn is stored as an empty geometry, and a layer saved in a
+different coordinate reference system moves every feature by hundreds of kilometres while each
+coordinate still looks like a reasonable number.
+
 
 ## Points, geometries, and coordinate systems
 
