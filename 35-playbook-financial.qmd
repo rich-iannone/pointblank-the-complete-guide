@@ -8,3 +8,11 @@ import numpy as np
 pb.config(report_incl_header=True, report_incl_footer=False)
 ```
 
+This chapter is the first of the playbooks, which are complete examples that combine the
+techniques from the rest of the book for a particular kind of data. Each playbook follows the same
+outline. It starts with the data and what is at stake, builds a validation plan and reads its
+results, then shows a second run where something goes wrong, and ends with automation and the
+pitfalls specific to that kind of data. This one is about financial data. Here an error in a
+transactions feed can mean money posted to the wrong place, a reconciliation that does not balance,
+or a finding in an audit, so there is very little room for mistakes.
+
