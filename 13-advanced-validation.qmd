@@ -149,7 +149,11 @@ without copying. An Ibis table uses the SQL of its database (DuckDB, PostgreSQL,
 and a PySpark DataFrame uses Spark SQL. Simple conditions with comparisons, `AND`, `OR`, `NOT`,
 `IS NULL`, `IN`, `BETWEEN`, `LIKE`, and arithmetic are written the same way in all of them. The
 differences are in the functions available (for regular expressions, for example) and in how column
-names are quoted, with double quotes in most dialects and backticks in Spark SQL.
+names are quoted, with double quotes in most dialects and backticks in Spark SQL. The functions
+include those of any extension the database has loaded, so on a DuckDB table with the spatial
+extension, or a PostgreSQL table with PostGIS, a condition can use spatial functions such as
+`ST_Contains()`. @sec-geospatial-data uses one to check each point against the polygon in its own
+row.
 
 Aggregates are a special case. On a Polars table, a condition such as `amount <= 2 * AVG(amount)`
 compares each row against the average of the whole column. On a database table, the aggregate has
