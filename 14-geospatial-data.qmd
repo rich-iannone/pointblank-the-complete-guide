@@ -442,6 +442,9 @@ where it does, such as a service that reads EPSG:4326 coordinates latitude first
 
 ### Geometry in a schema
 
+A schema check (@sec-table-validations) can include a geometry column too. Its type is written
+`geometry`, which matches a geometry column of any kind and CRS, or `geometry[EPSG:4326]`, which
+also requires the CRS.
 
 ```{python}
 plots_schema = pb.Schema(
