@@ -242,6 +242,12 @@ plot_check
 plot_check.get_step_report(i=1)
 ```
 
+P03 is `invalid: self-intersection at (175.279, -37.787)`, which gives both the problem and where
+it is. With its corners out of order, the outline is a bow tie that crosses itself at the plot's
+centre. P05 is `empty`. Validity follows the OGC Simple Features standard, the same rule that
+shapely's `is_valid()` and a database's `ST_IsValid()` apply, so a geometry that passes here will
+also be accepted by the spatial tools further down the line.
+
 
 ```{python}
 invalid_plots = plot_check.get_data_extracts(i=1, frame=True)
