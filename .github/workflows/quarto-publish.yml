@@ -32,7 +32,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install \
             jupyter \
-            "pointblank==1.4.0" \
+            "pointblank[geo]==1.5.0" \
             polars \
             pandas \
             numpy \
@@ -41,7 +41,8 @@ jobs:
             "scikit-learn>=1.4.2" \
             "hydra-core>=1.3" \
             "lerna>=2.0.4" \
-            langid
+            langid \
+            "geopandas>=1.0"
 
       - name: Render Quarto Project
         uses: quarto-dev/quarto-actions/render@v2
