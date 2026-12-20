@@ -405,3 +405,9 @@ Variant
 Verdict
 : In an ablation, the judgment that removing a variant's rows helps the model, hurts it, or is
   inconclusive, based on a paired test across repeated evaluations. See @sec-data-ablation.
+
+WKT and WKB
+: Well-known text and well-known binary, the standard text and binary formats for geometries. In
+  WKT, a point in Wellington is `POINT (174.78 -41.29)`, longitude first. A Polars column of WKB is
+  recognized from its `Binary` type, and a column of WKT needs `format="wkt"`. See
+  @sec-geospatial-data and @sec-data-sources.
