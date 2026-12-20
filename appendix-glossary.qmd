@@ -94,6 +94,11 @@ Controlled terminology
 : A standard list of allowed values for a coded field, such as the allowed codes for sex in a
   clinical dataset. See @sec-clinical-cdisc and @sec-cdisc-conformance.
 
+Coordinate reference system (CRS)
+: What the coordinates of a location measure, such as degrees of longitude and latitude in WGS 84
+  or metres on a plane in a projected CRS. Checked with `col_geo_crs_match()`. See
+  @sec-geospatial-data.
+
 Data card
 : A document that describes a dataset for the people who use it: what it contains, where it came
   from, how good it is, and whom to ask about it. Written from a validation with `to_data_card()`.
@@ -122,6 +127,10 @@ Edit rule
 : A rule that checks whether a respondent's answers are consistent with each other, such as "no one
   under 15 is married". Common in survey and official statistics data. See
   @sec-playbook-public-sector.
+
+EPSG code
+: A code from the EPSG registry, a catalogue of coordinate reference systems, that names a CRS,
+  such as EPSG:4326 for WGS 84. See @sec-geospatial-data.
 
 Evaluation error
 : What a report shows when a validation step could not run at all, for example because the column
