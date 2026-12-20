@@ -1,0 +1,190 @@
+# Playbook: Insurance & Actuarial {#sec-playbook-insurance}
+
+```{python}
+#| include: false
+import pointblank as pb
+import polars as pl
+from datetime import date
+pb.config(report_incl_header=True, report_incl_footer=False)
+```
+
+Insurance data is built from two related tables that must stay consistent with each other: the
+policies that describe coverage and the claims made against them. A policy written this year may
+lead to claims for years afterward, and the data is used for setting reserves, pricing, and
+regulatory reporting, where errors are expensive and slow to come to light. This playbook validates a
+small set of policies (a "book") and the claims against them. The main concerns are the links
+between the two tables and whether the claim amounts are plausible overall.
+
+## Building the book
+
+The data has 10 policies and 12 claims. The policies have two planted problems: a negative premium
+(policy `P0007`) and a policy whose expiry date is before its effective date (`P0005`). The claims
+have three problems that involve both tables: a claim against a policy that does not exist, a claim
+larger than its policy's coverage limit, and a claim dated outside its policy's period.
+
+```{python}
+policies = pl.DataFrame({
+    "policy_id": [f"P{k:04d}" for k in range(1, 11)],
+    "effective_date": [date(2025, 1, 1)] * 10,
+    "expiry_date": [date(2026, 1, 1) if k != 5 else date(2024, 1, 1) for k in range(1, 11)],
+    "premium": [1200.0, 900.0, 1500.0, 800.0, 1100.0, 2000.0, -1300.0, 750.0, 1600.0, 950.0],
+    "coverage_limit": [50000.0] * 10,
+})
+control_premium = round(policies["premium"].sum(), 2)
+
+claims = pl.DataFrame({
+    "claim_id": [f"C{k:03d}" for k in range(1, 13)],
+    "policy_id": ["P0001", "P0002", "P0003", "P0001", "P9999", "P0004",
+                  "P0006", "P0002", "P0008", "P0003", "P0009", "P0010"],
+    "claim_date": [date(2025, 3, 1), date(2025, 4, 1), date(2025, 5, 1), date(2025, 6, 1),
+                   date(2025, 7, 1), date(2025, 8, 1), date(2025, 9, 1), date(2027, 1, 1),
+                   date(2025, 10, 1), date(2025, 11, 1), date(2025, 12, 1), date(2025, 2, 1)],
+    "claim_amount": [5000.0, 12000.0, 8000.0, 3000.0, 9000.0, 75000.0,
+                     4000.0, 6000.0, 2000.0, 15000.0, 7000.0, 10000.0],
+})
+
+claims_priced = claims.join(
+    policies.select(["policy_id", "coverage_limit", "effective_date", "expiry_date"]),
+    on="policy_id", how="left")
+pb.preview(policies)
+```
+
+The `claims_priced` table joins each claim to its policy, so each claim row also has the policy's
+coverage limit and dates. That lets us check claims against their policies. The `control_premium`
+variable (9,500) stands in for the total premium reported by the billing system. The two tables are
+validated separately, since each has its own concerns.
+
+## The data and the stakes
+
+A policy book is used for reserves and regulatory filings, so an error in it can end up in
+financial statements and capital calculations. The policy table must have positive premiums and
+sensible dates, and its total premium must match the figure from the billing system. The claims must
+be consistent with their policies: every claim must refer to a real policy, no claim can exceed its
+coverage limit, and no claim can be dated outside the period its policy was in force. And the claims
+as a whole must be plausible, since a sudden change in the average claim amount means either a data
+problem or a real event that reserves need to reflect.
+
+## Validating the policies
+
+The policy plan checks that every premium is positive, that every policy's expiry date is after its
+effective date, and that the total premium is within 1 of the control total, using the
+reconciliation approach from @sec-aggregate-validations.
+
+```{python}
+(
+    pb.Validate(policies, tbl_name="policies", label="Policy checks",
+                thresholds=pb.Thresholds(warning=0.05, error=0.10, critical=0.20))
+    .col_vals_gt(columns="premium", value=0, dimension="validity")
+    .col_vals_expr(pl.col("expiry_date") > pl.col("effective_date"), dimension="consistency")
+    .col_sum_eq(columns="premium", value=control_premium, tol=1, dimension="consistency")
+    .interrogate()
+)
+```
+
+The plan flags the negative premium and the policy with reversed dates. Each is 1 of 10 policies, a
+rate of 0.1, so both steps reach the error level. The reconciliation passes, but only because
+`control_premium` was computed from this same table, including the negative premium. In practice,
+if the billing system recorded that premium as a positive 1,300, its total would be 12,100 and the
+reconciliation would fail as well. A negative premium is a sign error that can distort a reserve
+calculation, and a reversed policy period would break any claim check that
+depends on it, so both are worth catching early.
+
+## Validating the claims against their policies
+
+The claims plan runs on the joined `claims_priced` table. It checks that every claim refers to a real
+policy, that no claim is larger than its coverage limit, and that every claim is dated within its
+policy's period. The two expression checks let rows with a missing limit or date pass (the
+`is_null()` parts), so a claim against an unknown policy is reported only by the first check rather
+than by all three.
+
+```{python}
+(
+    pb.Validate(claims_priced, tbl_name="claims", label="Claim checks",
+                thresholds=pb.Thresholds(warning=0.05, error=0.10, critical=0.20))
+    .col_vals_in_set(columns="policy_id", set=policies["policy_id"].to_list(), dimension="consistency")
+    .col_vals_expr(
+        pl.col("coverage_limit").is_null() | (pl.col("claim_amount") <= pl.col("coverage_limit")),
+        dimension="validity")
+    .col_vals_expr(
+        pl.col("effective_date").is_null()
+        | ((pl.col("claim_date") >= pl.col("effective_date")) & (pl.col("claim_date") <= pl.col("expiry_date"))),
+        dimension="consistency")
+    .interrogate()
+)
+```
+
+Each check finds one problem, which is 1 of 12 claims (about 0.08), so each step reaches the warning
+level. Claim `C005` refers to policy `P9999`, which is not in the book, so it would be left out of any
+analysis of losses by policy. Claim `C006`, for 75,000, is larger than its policy's coverage limit
+of 50,000, which is either a data error or a payment that should not have been made. And claim
+`C008` is dated January 2027, after its policy expired, which would count the loss in the wrong year.
+These checks across the two tables are the most important part of an insurance validation, because
+the most serious problems are in how policies and claims relate, not in either table alone.
+
+## Day two: a severity spike
+
+Actuaries watch not only individual claims but the claims as a whole, and one of the most important
+figures is the average claim amount, called severity. If a stable average suddenly jumps, it is
+either a large event that reserves need to reflect or a data error inflating the numbers, and either
+way someone should look at it. Here the check requires the average claim to be at most 20,000, and a
+new batch adds three large claims from a single event.
+
+```{python}
+catastrophe = pl.concat([claims, pl.DataFrame({
+    "claim_id": ["C013", "C014", "C015"],
+    "policy_id": ["P0001", "P0002", "P0003"],
+    "claim_date": [date(2025, 12, 15)] * 3,
+    "claim_amount": [300000.0, 250000.0, 280000.0],
+})])
+
+result = pb.Validate(catastrophe, tbl_name="claims", label="Severity monitor") \
+    .col_avg_le(columns="claim_amount", value=20000, dimension="consistency") \
+    .interrogate()
+
+print("average severity within band:", result.all_passed())
+```
+
+The check fails. The three large claims raise the average from 13,000 to about 65,700, well above
+20,000. Large losses do happen, so a large claim is not necessarily wrong, and this is why the check
+looks at the average rather than at individual rows. Whether the jump comes from a real catastrophe
+or a data error, the check catches it on the run where it appears, which gives actuaries early
+warning that their reserve assumptions may need to change. In this small example, the three claims
+are also above their policies' 50,000 coverage limit, so the claims plan above would flag them too.
+In a real book, policies exposed to losses this large would have much higher limits, and the average
+check would be the only one to notice the change.
+
+::: {.callout-note}
+## Loss development and IBNR
+
+The full cost of an insurance loss is not known right away. Claims are reported and paid over months
+or years after the policy period, so at any moment the recorded losses are lower than the eventual
+total. Actuaries call this loss development, and the gap is covered by reserves, including an
+amount set aside for claims that have happened but have not yet been reported (known as incurred but
+not reported, or IBNR). For validation, this means a claim amount is provisional, so checks on
+losses should take reserves and IBNR into account rather than treating today's figure as final.
+:::
+
+## What to watch for
+
+Insurance data has a few pitfalls. As the note above explains, claim amounts change over time, so
+checks on them should allow for reserves and IBNR. Reinsurance can split a single loss between
+several companies, so a claim amount may be gross (before reinsurance) or net (after) depending on
+the table, and checking the wrong one gives a misleading picture of the company's exposure. For
+books in several countries, a claim in one currency should never be compared with a limit in
+another. And regulatory reporting needs checks on coded fields such as state, line of business, and
+cause of loss, like the controlled terminology checks in the clinical and real-world evidence
+playbooks.
+
+## Summary
+
+Validating insurance data focuses on the links between policies and claims and on whether the claim
+amounts are plausible. The policy plan checks for positive premiums and sensible dates and reconciles
+the total premium against the billing figure. The claims plan checks that every claim refers to a
+real policy, is within its coverage limit, and is dated within its policy's period. These checks
+catch problems that no single-table check could find.
+
+The day-two example shows why the average claim amount matters: a large event raises the average
+well above its expected range, which an aggregate check catches even though every individual claim
+is legitimate. Also watch for changing claim amounts, gross versus net figures, mixed currencies,
+and coded fields. The next playbook, @sec-playbook-public-sector, covers public sector and official
+statistics data, where coded categories and consistency rules between answers are central.
