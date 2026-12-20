@@ -162,8 +162,8 @@ a note that says so. A Pandas DataFrame is not supported at all, since it would 
 to another library first, which can change its types. On Pandas, the step is marked with an
 evaluation error whose note suggests `col_vals_expr()` instead. The same happens to a condition that
 does not parse, that refers to a column that is not in the table, or that tries to add a second
-statement after the first. Such a step has the evaluation error icon in the report, and the rest of the plan is
-still interrogated.
+statement after the first. Such a step has the evaluation error icon in the report, and the rest of
+the plan is still interrogated.
 
 The choice between `col_vals_sql()` and `col_vals_expr()` mostly depends on who will read and
 maintain the rule. A SQL condition is easier to share with analysts and to keep in configuration
