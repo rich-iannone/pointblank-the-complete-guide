@@ -800,6 +800,9 @@ error code when any step has a failing test unit.
 pb run stations.yaml --fail-on any
 ```
 
+A station with a swapped coordinate or a plots layer exported in the wrong CRS then stops the job
+before the data reaches the maps and the analysis that depend on it. In `pb run` output, the
+regions and other geo values are shown as text, as they are in the HTML report.
 
 ## What the checks do not cover
 
