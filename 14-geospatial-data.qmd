@@ -353,6 +353,23 @@ blocks = gpd.GeoDataFrame(
 ### Geometries as text in Polars
 
 
+```{python}
+plots_csv = pl.DataFrame(
+    {"plot_id": plots["plot_id"].tolist(), "outline": plots.geometry.to_wkt().tolist()}
+)
+
+(
+    pb.Validate(data=plots_csv, tbl_name="plots_csv")
+    .col_vals_geo_valid(columns="outline", format="wkt")
+    .col_vals_between(
+        columns=pb.geo.area("outline", format="wkt", geodesic=True), left=350, right=450
+    )
+    .col_geo_crs_match(columns="outline", crs="EPSG:4326")
+    .interrogate()
+)
+```
+
+
 ### Geometries in DuckDB
 
 
