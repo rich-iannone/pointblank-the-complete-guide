@@ -505,6 +505,12 @@ blocks = gpd.GeoDataFrame(
 )
 ```
 
+The label of the region, `table [5 polygons]` (cut short in the VALUES cell), counts 5 polygons,
+though the table has 6 rows. A geometry in the region table that is empty, invalid, or not a
+polygon cannot bound anything, so it is left out, and the note on each step says that 1 geometry
+was not a polygon. The first step fails 6 stations: the 5 with bad coordinates and S04, whose block
+was left out. Once the Chatham Islands outline is closed into a polygon, S04 passes.
+
 
 ## Other backends
 
