@@ -142,6 +142,8 @@ pb.preview(plots)
 
 ## Checking coordinates
 
+The first question about a coordinate is whether it can be a location at all. The
+`col_vals_geo_valid()` method answers it, with one test unit per row.
 
 ```{.python filename="Method signature"}
 Validate.col_vals_geo_valid(
