@@ -444,6 +444,36 @@ stations_gp = stations.with_columns(location=gp.point("lon", "lat", crs="EPSG:43
 ## Geo steps in YAML and CI
 
 
+```{python}
+stations.write_csv("stations.csv")
+
+stations_yaml = """
+tbl: stations.csv
+tbl_name: stations
+label: Bird count stations
+steps:
+  - col_vals_geo_valid:
+      columns: pb.geo.point(lon="lon", lat="lat")
+  - col_vals_geo_in_region:
+      columns: pb.geo.point(lon="lon", lat="lat")
+      region: NZ
+  - col_vals_geo_in_region:
+      columns: pb.geo.point(lon="lon", lat="lat")
+      region: [166, -48, -176, -34]
+"""
+
+with open("stations.yaml", "w") as f:
+    f.write(stations_yaml)
+
+pb.yaml_interrogate("stations.yaml")
+```
+
+
+```bash
+pb run stations.yaml --fail-on any
+```
+
+
 ## What the checks do not cover
 
 
