@@ -24,9 +24,11 @@ workflow and learn to apply validation often (as a light touch in everyday inter
 then express expectations about individual column values, about whole rows, about a table's
 structure and freshness, and about column-level aggregates, and you will compare two versions of a
 table row by row. You will also handle the coded missing values and per-segment breakdowns that real
-data demands. From there you will grade failures by severity with thresholds, respond to them
-automatically with actions, roll results up into quality scores, present them as reports, extracts,
-and alerts, and follow them across many runs to see whether quality is getting better or worse.
+data demands, and validate location data, from points that must fall inside a country to polygons
+that must be valid and in the right coordinate reference system. From there you will grade
+failures by severity with thresholds, respond to them automatically with actions, roll results up
+into quality scores, present them as reports, extracts, and alerts, and follow them across many
+runs to see whether quality is getting better or worse.
 
 The later parts broaden the scope. You will see how a language model can judge data semantically and
 help write validation plans, and how to validate the data that machine-learning models learn from,
@@ -39,7 +41,7 @@ to validate clinical-trial data against the CDISC standards (useful to those in 
 book closes with a set of industry playbooks that assemble these techniques into end-to-end
 workflows, spanning financial services, e-commerce, data-engineering platforms, clinical trials,
 real-world evidence, machine-learning pipelines, manufacturing and IoT sensors, insurance, the
-public sector, and digital marketing analytics.
+public sector, digital marketing analytics, and logistics and delivery.
 
 Throughout, the emphasis is on not just how to call a method but when and why to use it. This is all
 so that you develop judgment about validation design rather than simply drawing from a catalog of
