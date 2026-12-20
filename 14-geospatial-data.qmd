@@ -30,7 +30,114 @@ coordinate still looks like a reasonable number.
 ## A field survey
 
 
+```{python}
+import polars as pl
+
+stations = pl.DataFrame(
+    [
+        ("S01", "Northland", -35.722, 174.320),
+        ("S02", "Auckland", -36.848, 174.763),
+        ("S03", "Waikato", -37.787, 175.279),
+        ("S04", "Chatham Islands", -43.954, -176.559),
+        ("S05", "Wellington", 41.286, 174.776),
+        ("S06", "Wellington", -32.556, 148.944),
+        ("S07", "Canterbury", 172.636, -43.532),
+        ("S08", "Otago", 0.0, 0.0),
+        ("S09", "Southland", -464.13, 168.35),
+        ("S10", "West Coast", -42.450, 171.210),
+    ],
+    schema=["station", "region", "lat", "lon"],
+    orient="row",
+)
+```
+
+
+```{python}
+import geopandas as gpd
+import shapely
+
+plot_ids = [f"P{i:02d}" for i in range(1, 11)]
+centre_lon = [174.320, 174.763, 175.279, 175.620, 174.776, 172.636, 170.500, 168.350, 171.250,
+              173.280]
+centre_lat = [-35.722, -36.848, -37.787, -39.200, -41.286, -43.532, -45.870, -46.413, -42.460,
+              -41.270]
+
+# The plot centres in NZTM2000, where the coordinates are metres
+centres = gpd.GeoSeries.from_xy(centre_lon, centre_lat, crs="EPSG:4326").to_crs("EPSG:2193")
+x, y = centres.x.to_numpy(), centres.y.to_numpy()
+
+
+def pegged(i, width=20, height=20):
+    # A rectangle around the centre of plot i, as its four corner pegs mark it
+    return shapely.box(x[i] - width / 2, y[i] - height / 2, x[i] + width / 2, y[i] + height / 2)
+
+
+outlines = [pegged(i) for i in range(10)]
+x0, y0, x1, y1 = outlines[2].bounds
+outlines[2] = shapely.Polygon([(x0, y0), (x1, y1), (x1, y0), (x0, y1)])    # P03: pegs out of order
+outlines[3] = pegged(3, width=200, height=200)                             # P04: 200 m, not 20 m
+outlines[4] = shapely.Polygon()                                            # P05: not yet drawn
+outlines[5] = shapely.LineString([(x[5], y[5]), (x[5] + 250, y[5] + 40)])  # P06: a transect
+outlines[6] = pegged(6, height=0.1)                                        # P07: a sliver
+outlines[8] = shapely.Point(x[8], y[8]).buffer(11.28, quad_segs=40)        # P09: a GPS trace
+outlines[9] = outlines[1]                                                  # P10: P02 pasted
+
+plots = gpd.GeoDataFrame(
+    {"plot_id": plot_ids, "centre_lon": centre_lon, "centre_lat": centre_lat},
+    geometry=outlines,
+    crs="EPSG:2193",
+).to_crs("EPSG:4326")
+```
+
+
+```{python}
+pb.preview(plots)
+```
+
+
 ## Checking coordinates
+
+
+```{.python filename="Method signature"}
+Validate.col_vals_geo_valid(
+    columns,
+    allow_empty=False,
+    allow_null_island=False,
+    format=None,
+    na_pass=False,
+    pre=None,
+    segments=None,
+    thresholds=None,
+    actions=None,
+    brief=None,
+    active=True,
+    dimension=None
+)
+```
+
+
+```{python}
+station_point = pb.geo.point(lon="lon", lat="lat")
+
+station_check = (
+    pb.Validate(data=stations, tbl_name="stations")
+    .col_vals_geo_valid(columns=station_point)
+    .col_vals_geo_in_region(columns=station_point, region="NZ")
+    .interrogate()
+)
+
+station_check
+```
+
+
+```{python}
+station_check.get_step_report(i=1)
+```
+
+
+```{python}
+pb.preview(station_check.get_data_extracts(i=2, frame=True))
+```
 
 
 ### The country boundaries and their margin
@@ -39,19 +146,205 @@ coordinate still looks like a reasonable number.
 ### Bounding boxes and the antimeridian
 
 
+```{python}
+(
+    pb.Validate(data=stations, tbl_name="stations")
+    .col_vals_geo_in_region(columns=station_point, region=(166, -48, 179, -34))
+    .col_vals_geo_in_region(columns=station_point, region=(166, -48, -176, -34))
+    .interrogate()
+)
+```
+
+
 ## Checking geometries
+
+
+```{.python filename="Method signature"}
+Validate.col_vals_geo_type(
+    columns,
+    types,
+    format=None,
+    na_pass=False,
+    pre=None,
+    segments=None,
+    thresholds=None,
+    actions=None,
+    brief=None,
+    active=True,
+    dimension=None
+)
+```
+
+
+```{python}
+plot_check = (
+    pb.Validate(data=plots, tbl_name="plots")
+    .col_vals_geo_valid(columns="geometry")
+    .col_vals_geo_type(columns="geometry", types="Polygon")
+    .col_vals_eq(columns=pb.geo.n_points("geometry"), value=5)
+    .interrogate()
+)
+
+plot_check
+```
+
+
+```{python}
+plot_check.get_step_report(i=1)
+```
+
+
+```{python}
+invalid_plots = plot_check.get_data_extracts(i=1, frame=True)
+type(invalid_plots).__name__, invalid_plots.crs.to_string()
+```
+
+
+```{python}
+area_check = (
+    pb.Validate(data=plots, tbl_name="plots")
+    .col_vals_between(columns=pb.geo.area("geometry"), left=350, right=450)
+    .col_vals_between(
+        columns=pb.geo.area("geometry"),
+        left=350,
+        right=450,
+        pre=lambda df: df.to_crs("EPSG:2193"),
+    )
+    .col_vals_between(columns=pb.geo.area("geometry", geodesic=True), left=350, right=450)
+    .interrogate()
+)
+
+area_check
+```
+
+
+```{python}
+(
+    pb.Validate(data=plots, tbl_name="plots")
+    .col_sum_le(columns=pb.geo.area("geometry", geodesic=True), value=5000)
+    .interrogate()
+)
+```
 
 
 ## Checking the CRS
 
 
+```{python}
+plots.to_parquet("plots.parquet")
+plots.to_crs("EPSG:2193").to_parquet("plots_nztm.parquet")
+```
+
+
+```{.python filename="Method signature"}
+Validate.col_geo_crs_match(
+    columns,
+    crs,
+    exact=False,
+    pre=None,
+    thresholds=None,
+    actions=None,
+    brief=None,
+    active=True,
+    dimension=None
+)
+```
+
+
+```{python}
+nztm_check = (
+    pb.Validate(data="plots_nztm.parquet", tbl_name="plots_nztm")
+    .col_geo_crs_match(columns="geometry", crs="EPSG:4326")
+    .col_vals_geo_in_region(columns="geometry", region="NZ")
+    .interrogate()
+)
+
+nztm_check
+```
+
+
 ### Where the CRS comes from
+
+
+```{python}
+(
+    pb.Validate(data=plots, tbl_name="plots")
+    .col_geo_crs_match(columns="geometry", crs="OGC:CRS84")
+    .col_geo_crs_match(columns="geometry", crs="OGC:CRS84", exact=True)
+    .col_geo_crs_match(columns="geometry", crs=4326)
+    .interrogate()
+)
+```
 
 
 ### Geometry in a schema
 
 
+```{python}
+plots_schema = pb.Schema(
+    columns=[
+        ("plot_id", "String"),
+        ("centre_lon", "Float64"),
+        ("centre_lat", "Float64"),
+        ("geometry", "geometry[EPSG:4326]"),
+    ]
+)
+
+for path in ["plots.parquet", "plots_nztm.parquet"]:
+    schema_check = pb.Validate(data=path).col_schema_match(schema=plots_schema).interrogate()
+    print(path, schema_check.all_passed())
+```
+
+
 ## Points in areas
+
+
+```{.python filename="Method signature"}
+Validate.col_vals_geo_in_region(
+    columns,
+    region,
+    boundary=True,
+    format=None,
+    na_pass=False,
+    pre=None,
+    segments=None,
+    thresholds=None,
+    actions=None,
+    brief=None,
+    active=True,
+    dimension=None
+)
+```
+
+
+```{python}
+blocks = gpd.GeoDataFrame(
+    {
+        "block": [
+            "Northland", "Auckland-Waikato", "Wellington", "Canterbury", "West Coast",
+            "Chatham Islands",
+        ],
+        "geometry": [
+            shapely.box(173.9, -36.0, 174.6, -35.4),
+            shapely.box(174.5, -38.0, 175.5, -36.6),
+            shapely.box(174.6, -41.4, 175.0, -41.1),
+            shapely.box(172.3, -43.8, 172.9, -43.3),
+            shapely.box(171.0, -42.6, 171.21, -42.3),
+            shapely.LineString(
+                [(-176.9, -44.4), (-176.1, -44.4), (-176.1, -43.6), (-176.9, -43.6)]
+            ),
+        ],
+    },
+    crs="EPSG:4326",
+)
+
+(
+    pb.Validate(data=stations, tbl_name="stations")
+    .col_vals_geo_in_region(columns=station_point, region=blocks)
+    .col_vals_geo_in_region(columns=station_point, region=blocks, boundary=False)
+    .interrogate()
+)
+```
 
 
 ## Other backends
