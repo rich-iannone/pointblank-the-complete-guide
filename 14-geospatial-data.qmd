@@ -612,6 +612,10 @@ an INTERIOR mark. Which one is right depends on the rule. A station on a boundar
 fine for an access agreement, but a rule that two areas must not share a site would want the
 strict form.
 
+A region can also be WKT, GeoJSON (as text, a dictionary, or the path of a `.geojson` file), or a
+shapely polygon. Whatever its form, it is read when the step is created, not when the plan is
+interrogated, so an unknown country code or malformed WKT raises an error on the line that defines
+the step. That keeps a typo in a region from turning into a plan that fails every row.
 
 ## Other backends
 
