@@ -16,3 +16,29 @@ pitfalls specific to that kind of data. This one is about financial data. Here a
 transactions feed can mean money posted to the wrong place, a reconciliation that does not balance,
 or a finding in an audit, so there is very little room for mistakes.
 
+## Building a realistic feed
+
+
+## The data and the stakes
+
+
+## The validation plan
+
+
+## Reading the findings
+
+
+## Stopping the run on low scores
+
+
+## Day two: a reconciliation breaks
+
+
+## Reporting, alerting, and automation
+
+
+## What to watch for
+
+
+## Summary
+
