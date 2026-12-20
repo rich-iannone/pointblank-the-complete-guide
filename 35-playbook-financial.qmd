@@ -120,6 +120,9 @@ except AssertionError as e:
     print(str(e).splitlines()[0])
 ```
 
+The assertion raises an error, and the message shows that all three dimensions are below the
+required 99 (validity and uniqueness at 98.41 percent and consistency at 98.81 percent). In a
+scheduled job, this is what stops a feed with too many problems from being posted.
 
 ## Day two: a reconciliation breaks
 
