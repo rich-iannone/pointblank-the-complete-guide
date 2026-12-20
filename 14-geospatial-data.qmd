@@ -528,6 +528,13 @@ polygon cannot bound anything, so it is left out, and the note on each step says
 was not a polygon. The first step fails 6 stations: the 5 with bad coordinates and S04, whose block
 was left out. Once the Chatham Islands outline is closed into a polygon, S04 passes.
 
+The two steps differ only in `boundary=`. With the default of `True`, a point on the edge of the
+region counts as inside (it is covered by the region), so S10 passes the first step. With `False`,
+a point must be strictly inside, and S10 fails the second step, which is why its VALUES cell has
+an INTERIOR mark. Which one is right depends on the rule. A station on a boundary road is usually
+fine for an access agreement, but a rule that two areas must not share a site would want the
+strict form.
+
 
 ## Other backends
 
