@@ -237,6 +237,13 @@ box that stops at 179 leaves it out. The note on that step makes the case look w
 it counts S04 among the points that would pass with a sign changed, since 176.559 is inside the
 box. That hint is a guess about a likely fault, and here the fault is in the region, not the data.
 
+The second box writes the same area correctly. When `xmin` is greater than `xmax`, Pointblank reads
+the box as one that crosses the antimeridian, running east from 166 across 180 to -176. It passes
+the Chatham station and fails the same 5 stations as the country check. Any study area in the
+Pacific, from Fiji to the Aleutian Islands, needs its box written this way. The two boxes look
+alike in the report, since the VALUES cell has room only for the start of each label
+(`bbox [166, -48, -176, -34]` in full), so a `brief=` that says the box crosses the antimeridian
+helps whoever reads the report later.
 
 ## Checking geometries
 
