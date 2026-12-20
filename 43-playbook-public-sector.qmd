@@ -1,0 +1,175 @@
+# Playbook: Public Sector & Official Statistics {#sec-playbook-public-sector}
+
+```{python}
+#| include: false
+import pointblank as pb
+import polars as pl
+pb.config(report_incl_header=True, report_incl_footer=False)
+```
+
+Census counts, labor force surveys, and administrative records inform policy and public debate, so
+an error in official statistics can damage trust in the numbers. The underlying data is microdata,
+meaning one record per person or household, and much of it is coded categories from official
+classifications. Two practices are particular to this field. Edit rules check that a respondent's
+answers are consistent with each other, and disclosure control prevents publishing counts so small
+that they could identify a person. This playbook validates a small set of survey microdata against
+both.
+
+## Building the microdata
+
+The data has 15 respondents, each with an age, sex, marital status, employment status, and region.
+It has the kinds of problems that processing official statistics is meant to catch: a region code
+that is not in the official classification, a child recorded as married, an under-age respondent
+recorded as employed, and regions with too few respondents to publish safely.
+
+```{python}
+survey = pl.DataFrame({
+    "respondent_id": [f"R{k:02d}" for k in range(1, 16)],
+    "age": [34, 45, 8, 29, 52, 14, 41, 67, 23, 38, 19, 15, 71, 6, 30],
+    "sex": ["M", "F", "F", "M", "F", "M", "F", "M", "F", "M", "F", "F", "M", "F", "M"],
+    "marital_status": ["married", "married", "married", "single", "married", "single", "divorced",
+                       "widowed", "single", "married", "single", "single", "widowed", "single", "married"],
+    "employment_status": ["employed", "employed", "not_in_labor_force", "employed", "not_in_labor_force",
+                          "employed", "employed", "not_in_labor_force", "unemployed", "employed",
+                          "employed", "not_in_labor_force", "not_in_labor_force", "not_in_labor_force", "employed"],
+    "region": ["N", "N", "N", "S", "S", "S", "S", "E", "E", "E", "W", "W", "N", "S", "Z"],
+})
+
+pb.preview(survey)
+```
+
+Each row is one respondent. Region `Z` (respondent `R15`) is not an official region, respondent
+`R03` is an eight-year-old recorded as married, and `R06` is a fourteen-year-old recorded as
+employed. Each of these values is valid on its own terms. "Married" is an allowed marital status and
+8 is an allowed age. The problem is the combination, which is why we need edit rules that compare
+fields with each other.
+
+## The data and the stakes
+
+Survey and administrative data are used for published statistics, so an error that is not caught
+ends up in figures that inform policy. There are three concerns. Coded fields must use the official
+classification, since a region or occupation code outside it cannot be counted in any category.
+Answers must be consistent with each other, which is what edit rules check, since combinations like
+a married child are impossible even when each value is valid on its own. And published tables must
+follow disclosure control rules, hiding counts small enough to identify a person. A validation plan
+checks the codes and edit rules directly, and helps with disclosure control by checking count
+sizes.
+
+## Coded categories and edit rules
+
+The plan checks that sex is always recorded, that region comes from the official classification,
+and that two edit rules hold for every respondent: no one under 15 is married, and no one under 16
+is employed. Each edit rule is written with the expression checks of @sec-advanced-validation, as
+the negation (`~`) of the forbidden combination.
+
+```{python}
+plan = (
+    pb.Validate(survey, tbl_name="survey_microdata", label="Survey edit checks",
+                thresholds=pb.Thresholds(warning=0.05, error=0.10, critical=0.20))
+    .col_vals_not_null(columns="sex", dimension="completeness")
+    .col_vals_in_set(columns="region", set=["N", "S", "E", "W"], dimension="validity")
+    .col_vals_expr(~((pl.col("age") < 15) & (pl.col("marital_status") == "married")),
+                   dimension="consistency")
+    .col_vals_expr(~((pl.col("age") < 16) & (pl.col("employment_status") == "employed")),
+                   dimension="consistency")
+    .interrogate()
+)
+
+plan
+```
+
+The plan finds all three problems. The region check flags `Z`, the first edit rule flags the married
+eight-year-old, and the second flags the employed fourteen-year-old. Each is 1 of 15 respondents
+(about 0.07), so each of these steps reaches the warning level. The completeness check passes, since
+every record has a sex. Edit rules are central to validating official statistics because they
+encode the logic of a questionnaire, including which questions should be skipped and which
+combinations of answers are impossible. No check on a single field could express a rule linking age
+and marital status.
+
+## Disclosure control through cell sizes
+
+Disclosure control asks a different question: not whether a value is valid, but whether publishing
+a count could reveal information about a specific person. In a table of counts, any cell below a
+minimum size, usually a small number of respondents, must be hidden before the table is published.
+To check this, we build the table of counts first and then validate it as its own table.
+
+::: {.callout-note}
+## Small-cell suppression
+
+Statistical agencies must publish tables without letting anyone identify an individual from them,
+and a cell that counts only one or two people can do exactly that. So cells below a minimum count are
+hidden or combined with other cells. Checking a minimum cell size is the first step, but real
+disclosure control goes further, because subtracting one published table from another can reveal
+information about individuals even when every cell is large.
+:::
+
+```{python}
+region_cells = survey.group_by("region").len().rename({"len": "n"}).sort("region")
+
+(
+    pb.Validate(region_cells, tbl_name="region_cells", label="Disclosure control")
+    .col_vals_ge(columns="n", value=3)
+    .interrogate()
+    .get_data_extracts(i=1, frame=True)
+)
+```
+
+The extract shows the two cells below the minimum of 3: region `W` with 2 respondents and region `Z`
+with 1. Both would need to be hidden before publishing the table. (Regions `N`, `S`, and `E` have 4,
+5, and 3.) The same approach works for any table you plan to publish: build the counts, then check
+them against the minimum, rather than looking for small cells by eye.
+
+## Day two: a routing change breaks an edit rule
+
+Surveys are run in repeated rounds, called waves, and a common threat to consistency is a change to
+the questionnaire or its routing (which questions each respondent is asked) that breaks a skip
+pattern. Suppose a new wave changes the employment question so that everyone under 18 is now asked
+it and recorded as employed. Each value is normal on its own, but the edit rule linking employment
+to age now fails for several respondents.
+
+```{python}
+new_wave = survey.with_columns(
+    pl.when(pl.col("age") < 18).then(pl.lit("employed"))
+      .otherwise(pl.col("employment_status")).alias("employment_status")
+)
+
+result = (
+    pb.Validate(new_wave, tbl_name="survey_microdata", label="Survey edit checks")
+    .col_vals_expr(~((pl.col("age") < 16) & (pl.col("employment_status") == "employed")),
+                   dimension="consistency")
+    .interrogate()
+)
+
+print("under-16 employed edit violations:", result.n_failed()[1])
+```
+
+The number of violations goes from 1 to 4: respondents `R03`, `R06`, `R12`, and `R14`, aged 8, 14,
+15, and 6, are all now recorded as employed. Because every individual value is valid, only the edit
+rule reveals the problem, which is why these checks should run on every wave, not just once. A
+statistics office that validates each wave this way catches a broken skip pattern before it affects
+a published series, rather than finding out months later when the numbers look wrong.
+
+## What to watch for
+
+Official statistics has a few pitfalls. Edit rules depend on each other, so correcting one field to
+satisfy one rule can break another, and fixing records often takes several passes. Survey weights
+mean that a single wrong record can move a published estimate by more than its raw count suggests,
+so it is worth validating weighted totals as well as individual records. Disclosure control involves
+more than minimum cell sizes, as the note above explains. And classifications change between waves,
+just as vocabularies do in the clinical and real-world evidence playbooks, so a code that is valid in
+one wave may be retired in the next.
+
+## Summary
+
+Validating official statistics relies on two practices. Coded fields are checked against the
+official classification, and edit rules, written as expressions stating that impossible
+combinations do not occur, check that a respondent's answers are consistent with each other.
+Disclosure control is supported by building a table of counts and checking each cell against a
+minimum size.
+
+The day-two example shows why edit rules matter: a questionnaire change that produces valid
+individual values still breaks the relationship between age and employment, and the edit rule
+catches it in the wave where it appears. Also watch for edit rules that depend on each other, survey
+weights, disclosure through combining tables, and changing classifications. The next and final
+playbook, @sec-playbook-marketing, turns to digital analytics, where the data comes from tracking
+code on websites and apps.
