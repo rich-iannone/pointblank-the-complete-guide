@@ -407,6 +407,13 @@ and region both have a known CRS always gets this protection.
 
 ### Where the CRS comes from
 
+The CRS is read from the data itself, which needs nothing installed: the `crs` of a GeoPandas
+`GeoSeries`, the `geo` metadata of a GeoParquet file read by path, the CRS of a GeoArrow extension
+type, or the SRID of a PostGIS column. A column of plain WKB or WKT has none, and neither does a
+DuckDB `GEOMETRY` column read through Ibis, so a CRS step on such a column fails with a note that
+says the column has no CRS. That failure is worth keeping in a plan, because data with no recorded
+CRS is a guess about what the coordinates mean.
+
 
 ```{python}
 (
