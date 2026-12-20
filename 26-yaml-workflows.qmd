@@ -154,6 +154,11 @@ and the warning names the step that lost its function. Reading this YAML back wo
 as YAML should use the helpers wherever it can. Later in this chapter we will see how the helpers
 are written in YAML, and how a YAML plan can hold Python code for the checks that no helper covers.
 
+A table given as a connection string, such as the reference table of a `col_vals_in_table()` step,
+is written out as it is, except when the string holds a password. Such a string becomes a
+placeholder (`your_reference_table`), with a warning that says why, so a plan saved as YAML or as
+code never carries a database credential into version control.
+
 ## Running a plan against data
 
 A YAML plan always names a default table in its `tbl` field, but the `set_tbl=` argument of
@@ -283,8 +288,10 @@ written just as it is in Python, as a plain string that Pointblank recognizes. A
 `pb.col(...)` compares each row with another column, as in @sec-column-validations. A `pre` of
 `pb.where(...)` limits a step to some of the rows, an `active` of `pb.has_columns(...)` runs a step
 only when its columns exist, and a `columns` of `pb.list_len(...)` or `pb.elements(...)` checks a
-list column as in @sec-advanced-validation. Here are the first three helpers in a plan for
-`small_table`.
+list column as in @sec-advanced-validation. The geospatial helpers of @sec-geospatial-data, such as
+`pb.geo.point(...)` and `pb.geo.area(...)`, are written in the same way, and the `region` of a
+region check can be a country code or a list for a bounding box. Here are the first three helpers
+in a plan for `small_table`.
 
 ```{python}
 helpers = """
@@ -706,6 +713,34 @@ The 2 steps of the `revenue` collection come first, with `max_session` filled in
 the null check written in Python follows them. The session duration step fails on the same 74 rows,
 so a rule kept in a collection checks the same thing whether a YAML plan or a Python plan uses it.
 
+### Building without running
+
+The `hydra_interrogate()` function does 2 things that can also be done one at a time. The
+`hydra_validate()` function composes a plan and builds the validation without interrogating it, and
+`hydra_interrogate()` is the same call followed by `interrogate()`. Building without running helps
+when a plan is put together in one place and run in another, as in a workflow runner that composes
+the plan from its configuration and already holds the table to check. The `set_tbl=` argument
+replaces the plan's table, as it does for `yaml_interrogate()`, and steps can be added before the
+validation runs. Here the nightly plan checks the in-app purchases alone, with one more rule that
+applies only to them.
+
+```{python}
+purchases = pb.load_dataset("game_revenue").filter(pl.col("item_type") == "iap")
+
+purchase_run = (
+    pb.hydra_validate("conf/nightly.yaml", set_tbl=purchases)
+    .col_vals_ge(columns="item_revenue", value=1)
+    .interrogate()
+)
+
+purchase_run
+```
+
+All 6 steps check the 447 purchases. The session duration step fails 13 of them and the added step
+fails the 15 purchases of less than 1, and both shares are under the warning level of 0.05, so
+neither step warns. The composed part of the plan is the same one the nightly run used, so a rule
+changed in a collection reaches this run too.
+
 ### More on composition
 
 A few more features round out composition. Options are looked up in the plan's own directory, in a
@@ -809,5 +844,6 @@ but that code only runs with `allow_python=True`, while the helpers and value co
 work. For sharing between files, Hydra composes a plan from config groups, such as the built-in
 tables and threshold presets, and from check collections of your own, with overrides that change a
 plan for one run. The `hydra_compose()`, `hydra_interrogate()`, and `hydra_steps()` functions
-compose, run, and reuse these parts. The next chapter, @sec-command-line, covers running these plans
-and other validation tasks from the terminal.
+compose, run, and reuse these parts, and `hydra_validate()` builds a composed plan without running
+it, for a table given with `set_tbl=` and with steps added in Python. The next chapter,
+@sec-command-line, covers running these plans and other validation tasks from the terminal.
