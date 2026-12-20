@@ -86,6 +86,10 @@ latitude. Two of the correct stations are there to test the checks themselves. S
 Chatham Islands, which lie east of the 180° meridian, so its longitude of -176.559 is right even
 though it has the opposite sign from every other station. S10 is in Greymouth, on the coast.
 
+The `plots` table has the vegetation plots, which are 20 m by 20 m squares marked by a peg at each
+corner. The plots are laid out in metres, so we draw them in NZTM2000 and then convert the table
+to WGS 84, which is how the trust's GIS keeps the layer. Each plot also has the centre that the
+field team recorded with a handheld GPS.
 
 ```{python}
 import geopandas as gpd
