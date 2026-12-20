@@ -206,6 +206,12 @@ That passes because both columns are present. When choosing among these options,
 parts of the structure your code actually depends on. A good rule is to use the loosest setting that
 still catches the changes you are worried about.
 
+Geometry columns have a type of their own in a schema. Writing `geometry` matches a geometry column
+of any kind, whether it is in a GeoDataFrame, a GeoParquet file, or a database, and writing
+`geometry[EPSG:4326]` also requires its coordinate reference system. The second form makes a schema
+check a quick way to catch a layer that was exported in the wrong projection, and
+@sec-geospatial-data shows both forms at work.
+
 ## Dimensional validation
 
 A table can have exactly the right schema and still hold the wrong amount of data. A load that only
