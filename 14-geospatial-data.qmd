@@ -284,6 +284,8 @@ plot_check = (
 plot_check
 ```
 
+Each step finds a different part of the problem. The validity step fails 2 plots, and its step
+report says why.
 
 ```{python}
 plot_check.get_step_report(i=1)
