@@ -469,11 +469,12 @@ gives the same result, and a few of the later playbooks use that simpler form.
 
 Python functions and expressions cannot be written out as text, so exporting a plan with
 `to_code()` or `to_yaml()` gives a placeholder for a `col_vals_expr()`, `conjointly()`, or
-`specially()` expression and for the reference table of a `col_vals_in_table()` step. A `pre=`
-function and step-level `actions=` are dropped, a callable `active=` is replaced with `True`, and
-Pointblank warns about each change. The `col_vals_sql()` condition and the `pb.where()`,
-`pb.list_len()`, and `pb.elements()` helpers are written out exactly, so prefer them in plans that
-will be kept as YAML (@sec-yaml-workflows) or drafted with the AI tools of @sec-ai-authoring.
+`specially()` expression and for an in-memory reference table of a `col_vals_in_table()` step (a
+connection string is kept, unless it holds a password). A `pre=` function and step-level `actions=`
+are dropped, a callable `active=` is replaced with `True`, and Pointblank warns about each change.
+The `col_vals_sql()` condition and the `pb.where()`, `pb.list_len()`, and `pb.elements()` helpers
+are written out exactly, so prefer them in plans that will be kept as YAML (@sec-yaml-workflows) or
+drafted with the AI tools of @sec-ai-authoring.
 :::
 
 ## Summary
