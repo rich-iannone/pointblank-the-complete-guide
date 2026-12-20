@@ -848,3 +848,13 @@ os.chdir(book_dir)
 
 ## Summary
 
+Location data fails in ways a numeric range check cannot see, and Pointblank's geospatial methods
+are built around those failures. The `col_vals_geo_valid()` method checks that each point or
+geometry is usable, with a reason for each failing row: undecodable, invalid (with the problem and
+where it is), empty, out of range, at Null Island, or missing. The `col_vals_geo_in_region()`
+method checks that each one lies inside a region, which can be a bounding box (one with `xmin`
+greater than `xmax` crosses the antimeridian), a country from the bundled boundaries with their
+5 km margin, a polygon, or a table of polygons, and its note points out failing points that would
+pass with their coordinates swapped or a sign changed. The `col_vals_geo_type()` method checks the
+kind of geometry, and `col_geo_crs_match()` checks a column's CRS with a single test unit.
+
