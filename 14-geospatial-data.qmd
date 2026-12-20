@@ -625,6 +625,9 @@ are stored and where the work is done.
 
 ### Geometries as text in Polars
 
+A geometry column often arrives as text, for example when a layer is exported to CSV for someone
+without a GIS. A Polars column of WKT is read as geometries when the step says `format="wkt"`
+(a text column is never assumed to hold geometries). Here are the plots as such an export.
 
 ```{python}
 plots_csv = pl.DataFrame(
