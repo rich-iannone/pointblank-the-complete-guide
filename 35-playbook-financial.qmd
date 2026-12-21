@@ -67,6 +67,11 @@ here for convenience, but in practice it would come from the ledger.
 
 ## The data and the stakes
 
+In a transactions feed every row represents money, so the checks need to be strict, and an auditor
+may later look at any run. There are two main concerns. The first is that each record is correct:
+IDs are unique, amounts are positive, card numbers are valid, currencies are recognized, and every
+transaction refers to a real account. The second is reconciliation, meaning the feed's total
+matches the official figure from the accounting system. A plan for this feed covers both.
 
 ## The validation plan
 
