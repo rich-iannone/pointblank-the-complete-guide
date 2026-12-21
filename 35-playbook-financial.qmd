@@ -110,6 +110,9 @@ total was computed from this same feed.
 
 ## Reading the findings
 
+A count tells you a problem exists, but an investigation needs the records themselves, and the
+extracts of @sec-reports-extracts provide them. Pulling the extract for the card step names exactly
+which transactions carry invalid numbers.
 
 ```{python}
 plan.get_data_extracts(i=3, frame=True).select(["txn_id", "card", "amount"])
