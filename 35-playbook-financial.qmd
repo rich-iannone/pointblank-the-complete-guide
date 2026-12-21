@@ -139,6 +139,8 @@ something to review.
 
 ## Stopping the run on low scores
 
+A scorecard only helps if someone looks at it. The `assert_dimension_scores()` method uses the same
+numbers to stop the run automatically when a dimension falls below a minimum the team has set.
 
 ```{python}
 try:
