@@ -132,6 +132,10 @@ and consistency.
 plan.get_scorecard()
 ```
 
+The overall health score is 98.49. Validity and uniqueness are tied as the lowest dimensions at
+98.41, and consistency, which includes the account check and the reconciliation, is 98.81. Produced
+on every run, a scorecard like this gives the team a daily figure to watch and gives an auditor
+something to review.
 
 ## Stopping the run on low scores
 
