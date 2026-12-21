@@ -75,6 +75,15 @@ matches the official figure from the accounting system. A plan for this feed cov
 
 ## The validation plan
 
+The plan puts these checks into one interrogation, using the format specifications of
+@sec-column-validations, a check of values against another table from @sec-advanced-validation, and
+the sum reconciliation of @sec-aggregate-validations. Card numbers are checked with the
+`credit_card` specification. Amounts must be positive, currencies must be one of three accepted
+codes, and every account must be in the list of known accounts. Transaction IDs must be unique, and
+the total amount must be within 1 of the control total (with `tol=1`, an absolute tolerance). Each
+step is tagged with a quality dimension for the scoring shown later. To keep the example short, the
+reconciliation sums all currencies together. The pitfalls section at the end explains why a real
+plan should not do this.
 
 ```{python}
 plan = (
