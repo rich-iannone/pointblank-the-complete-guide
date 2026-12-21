@@ -118,6 +118,15 @@ which transactions carry invalid numbers.
 plan.get_data_extracts(i=3, frame=True).select(["txn_id", "card", "amount"])
 ```
 
+The extract shows the four transactions with invalid card numbers (`T00011`, `T00061`, `T00141`,
+and `T00201`), along with their amounts. These are the records a fraud or operations analyst would
+look at first. The same works for any step, so the currency extract would return the five `XYZ` rows
+and the account extract would return the three that refer to `AC999`.
+
+Beyond individual findings, a financial team usually wants a single measure of the feed's health
+that it can track over time, which the quality scoring of @sec-quality-scoring provides. Because the
+plan tagged each step with a dimension, a scorecard can summarize the run by validity, uniqueness,
+and consistency.
 
 ```{python}
 plan.get_scorecard()
