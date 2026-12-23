@@ -25,6 +25,25 @@ pb.preview(global_sales, columns_subset=["region", "customer_id", "email", "pric
 ## The validation plan
 
 
+```{python}
+plan = (
+    pb.Validate(global_sales, tbl_name="global_sales", label="Daily sales feed",
+                thresholds=pb.Thresholds(warning=0.01, error=0.05, critical=0.10))
+    .col_vals_not_null(columns="customer_id", dimension="completeness")
+    .col_vals_not_null(columns="product_id", dimension="completeness")
+    .col_vals_within_spec(columns="email", spec="email", dimension="validity")
+    .col_vals_expr((pl.col("revenue") - pl.col("price") * pl.col("quantity")).abs() < 0.01,
+                   dimension="consistency")
+    .col_vals_in_set(columns="status",
+                     set=["delivered", "shipped", "processing", "pending", "cancelled", "returned"],
+                     dimension="validity")
+    .interrogate()
+)
+
+plan
+```
+
+
 ## Reading the findings
 
 
