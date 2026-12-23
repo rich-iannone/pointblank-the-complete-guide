@@ -1,66 +1,465 @@
+---
+jupyter: pointblank-book
+body-classes: pbb-home
+css: assets/home.css
+extensions:
+  code-window:
+    enabled: false
+---
+
+```{python}
+#| echo: false
+import pointblank
+
+version = pointblank.__version__
+```
+
 ## Welcome {.unnumbered}
 
-Welcome to "**Pointblank**: The Complete Guide to Data Validation in Python", a thorough tour of
-assessing, monitoring, and assuring data quality in your Python workflows. This book takes you from
-the fundamental ideas of data validation through to production-scale quality assurance, using
-**Pointblank**, an expressive framework for defining validation rules, running them across many
-kinds of data source, and communicating the results through clear, interactive reports.
+```{=html}
+<script src="assets/home.js" defer></script>
+<script src="assets/backdrop.js" defer></script>
+```
 
-Data quality is the foundation that reliable analysis, reporting, and decision-making rest upon, and
-yet it has long received less attention than the techniques that depend on it. **Pointblank**
-addresses that gap by making validation a first-class activity: you state what good data looks like
-in code, check whether your actual data meets those expectations, and surface the results in a form
-that both technical and non-technical people can act on. Problems get caught where they originate,
-before they propagate through a pipeline and corrupt everything downstream.
+:::: {.pbb-hero}
 
-This book is both a linear tutorial you can read start to finish and a reference you can return to
-when facing a specific validation challenge. Every example runs against datasets built into the
-library, so you can follow along, experiment, and adapt the techniques to your own data.
+::: {.pbb-hero-text}
+[![](assets/pb_mark.svg){.pbb-light-only fig-alt=""}![](assets/pb_mark_dark.svg){.pbb-dark-only fig-alt=""} For **Pointblank** `{python} version`]{.pbb-hero-kicker}
 
-## What you will learn
+```{=html}
+<h1 class="pbb-hero-title">
+  <img class="pbb-wordmark pbb-light-only" src="assets/pb_wordmark.svg" alt="Pointblank">
+  <img class="pbb-wordmark pbb-dark-only" src="assets/pb_wordmark_dark.svg" alt="Pointblank">
+  <span class="visually-hidden">:</span>
+  <span class="pbb-hero-subtitle">The Complete Guide to <span class="pbb-accent">Data Validation</span> in Python</span>
+</h1>
+```
 
-The early chapters help build a working vocabulary of validation. You will start with the core
-workflow and learn to apply validation often (as a light touch in everyday interactive work). You'll
-then express expectations about individual column values, about whole rows, about a table's
-structure and freshness, and about column-level aggregates, and you will compare two versions of a
-table row by row. You will also handle the coded missing values and per-segment breakdowns that real
-data demands, and validate location data, from points that must fall inside a country to polygons
-that must be valid and in the right coordinate reference system. From there you will grade
-failures by severity with thresholds, respond to them automatically with actions, roll results up
-into quality scores, present them as reports, extracts, and alerts, and follow them across many
-runs to see whether quality is getting better or worse.
+[Richard Iannone]{.pbb-hero-author}
+:::
 
-The later parts broaden the scope. You will see how a language model can judge data semantically and
-help write validation plans, and how to validate the data that machine-learning models learn from,
-including measuring whether a cleaning rule actually improves a model. You will see how the same
-plans run from YAML, the command line, and an MCP server as well as from Python, and how validation
-can run on data wherever it lives, from in-memory DataFrames to cloud warehouses. You will learn to
-write checks once and apply them across many tables, to turn a plan into a shareable data contract
-and enforce it at the boundaries of a pipeline, to generate realistic synthetic data for tests, and
-to validate clinical-trial data against the CDISC standards (useful to those in the Pharma space). The
-book closes with a set of industry playbooks that assemble these techniques into end-to-end
-workflows, spanning financial services, e-commerce, data-engineering platforms, clinical trials,
-real-world evidence, machine-learning pipelines, manufacturing and IoT sensors, insurance, the
-public sector, digital marketing analytics, and logistics and delivery.
+```{=html}
+<div class="pbb-minireport" aria-hidden="true"></div>
+```
 
-Throughout, the emphasis is on not just how to call a method but when and why to use it. This is all
-so that you develop judgment about validation design rather than simply drawing from a catalog of
-methods.
+::::
+
+::: {.pbb-lead}
+Data goes wrong in lots of ways. A column fills up with nulls, a join duplicates rows, a feed
+arrives half loaded, or a firmware update swaps latitude and longitude. This book shows how to
+catch problems like these in Python with **Pointblank**. It starts from a first validation step and
+builds toward plans that grade failures by severity, report them to the people who own the data,
+follow quality from one run to the next, and run on their own in pipelines.
+:::
+
+::: {.pbb-cta}
+[Start reading <i class="bi bi-arrow-right"></i>](01-intro.qmd){.pbb-btn .pbb-btn-primary}
+[See what's inside](#whats-in-the-book){.pbb-btn}
+[Which method do I need?](appendix-reference.qmd){.pbb-btn}
+
+```{=html}
+<button type="button" class="pbb-install" data-copy="pip install pointblank polars" aria-label="Copy the install command">
+  <code><span class="pbb-prompt">$</span> pip install pointblank polars</code>
+  <i class="bi bi-clipboard" aria-hidden="true"></i>
+</button>
+```
+:::
+
+## Build a plan, one step at a time
+
+A validation plan says what good data looks like, checks the data against it, and reports what it
+finds. **Pointblank** builds a plan in the order you'd describe one. You start with the data, add a
+validation step for each thing you expect of it, say how many failures are too many, and then run
+the checks. The report that comes back shows which steps passed, which failed and how badly, and
+leads to the rows behind each failure.
+
+Step through the plan below to see what each part adds. The new lines of code in each step are
+highlighted.
+
+```{python}
+#| code-fold: true
+#| code-summary: "How `orders` is made"
+#| classes: pbb-prep
+import polars as pl
+import pointblank as pb
+
+# A day of 10 orders from an online shop, with 5 defects
+# planted in it. One order has no customer, one email has no
+# `@`, and a refund was entered as an order with a negative
+# amount. The last orders came from a new checkout, which
+# writes currency codes in lower case, and one of them was
+# loaded twice.
+orders = pl.DataFrame(
+    {
+        "order_id": [
+            1001, 1002, 1003, 1004, 1005,
+            1006, 1007, 1008, 1009, 1009,
+        ],
+        "customer": [
+            "Ana Sousa", "Kofi Mensah", "Li Wei", None,
+            "Jonas Berg", "Mara Ortiz", "Sam Okafor",
+            "Yuki Tanaka", "Omar Haddad", "Omar Haddad",
+        ],
+        "email": [
+            "ana.sousa@example.com",
+            "kofi.mensah@example.com",
+            "li.wei@example.com",
+            "priya.nair@example.com",
+            "jonas.berg@example.com",
+            "mara.ortiz.example.com",
+            "sam.okafor@example.com",
+            "yuki.tanaka@example.com",
+            "omar.haddad@example.com",
+            "omar.haddad@example.com",
+        ],
+        "amount": [
+            48.20, 112.00, 19.99, 64.50, 230.75,
+            15.00, -24.50, 89.90, 41.30, 41.30,
+        ],
+        "currency": [
+            "EUR", "GBP", "USD", "USD", "EUR",
+            "USD", "GBP", "usd", "usd", "usd",
+        ],
+    }
+)
+```
+
+::::: {.pbb-stepper}
+
+:::: {.pbb-step}
+[Data]{.pbb-step-name}
+
+It starts with a table: here, a day of 10 orders from an online shop, as a Polars DataFrame, with 5
+defects planted in it. `preview()` shows its rows and the type of each column. [Chapter
+3](03-inspecting-data.qmd) covers looking at data before you validate it, and [Chapter
+25](25-data-sources.qmd) the other kinds of table that **Pointblank** can check, from Pandas
+DataFrames to database tables.
+
+```{python}
+pb.preview(orders)
+```
+::::
+
+:::: {.pbb-step}
+[Steps]{.pbb-step-name}
+
+Say what good data looks like, with a validation step for each expectation. Every order has a
+customer, every email has an `@` in it, amounts are positive, the currencies are ones the shop
+takes, and no order appears twice. Before it runs, the plan's report lists the steps alone.
+[Chapters 6 to 14](06-column-validations.qmd) cover the kinds of validation step.
+
+```{python}
+(
+    pb.Validate(
+        data=orders,
+        tbl_name="orders",
+        label="A day of orders",
+    )
+    .col_vals_not_null(columns="customer")
+    .col_vals_regex(columns="email", pattern=r"^[^@\s]+@[^@\s]+$")
+    .col_vals_gt(columns="amount", value=0)
+    .col_vals_in_set(
+        columns="currency", set=["USD", "EUR", "GBP"]
+    )
+    .rows_distinct(columns_subset="order_id")
+)
+```
+::::
+
+:::: {.pbb-step}
+[Thresholds]{.pbb-step-name}
+
+Say how many failures are too many. A step that fails 1 row reaches the warning level, one that
+fails 15 percent of the rows the error level, and one that fails a quarter of them the critical
+level. The levels go in the report's header. [Chapter 15](15-thresholds-actions.qmd) covers
+thresholds and the actions they can set off.
+
+```{python}
+(
+    pb.Validate(
+        data=orders,
+        tbl_name="orders",
+        label="A day of orders",
+        thresholds=pb.Thresholds(
+            warning=1, error=0.15, critical=0.25
+        ),
+    )
+    .col_vals_not_null(columns="customer")
+    .col_vals_regex(columns="email", pattern=r"^[^@\s]+@[^@\s]+$")
+    .col_vals_gt(columns="amount", value=0)
+    .col_vals_in_set(
+        columns="currency", set=["USD", "EUR", "GBP"]
+    )
+    .rows_distinct(columns_subset="order_id")
+)
+```
+::::
+
+:::: {.pbb-step}
+[Interrogate]{.pbb-step-name}
+
+Run the checks with `interrogate()`. Each step now shows how many rows passed and failed, and the
+levels it reached. The first three steps each fail 1 row and reach the warning level, the order
+loaded twice reaches the error level, and the currency codes reach the critical level. [Chapter
+4](04-validation-workflow.qmd) walks through a plan from start to finish, and [Chapter
+16](16-reports-extracts.qmd) covers reading its report.
+
+```{python}
+(
+    pb.Validate(
+        data=orders,
+        tbl_name="orders",
+        label="A day of orders",
+        thresholds=pb.Thresholds(
+            warning=1, error=0.15, critical=0.25
+        ),
+    )
+    .col_vals_not_null(columns="customer")
+    .col_vals_regex(columns="email", pattern=r"^[^@\s]+@[^@\s]+$")
+    .col_vals_gt(columns="amount", value=0)
+    .col_vals_in_set(
+        columns="currency", set=["USD", "EUR", "GBP"]
+    )
+    .rows_distinct(columns_subset="order_id")
+    .interrogate()
+)
+```
+::::
+
+:::: {.pbb-step}
+[Respond]{.pbb-step-name}
+
+Look at the rows behind a failure. The step report of the critical step shows the 3 rows it
+failed, with the failing values in red, and the cause is plain to see: the last orders came from a
+checkout that writes currency codes in lower case. A plan can also hand you its failing rows as a
+DataFrame, send a notification, or stop a pipeline. [Chapters 16 to 19](16-reports-extracts.qmd)
+cover what to do with the results.
+
+```{python}
+validation = (
+    pb.Validate(
+        data=orders,
+        tbl_name="orders",
+        label="A day of orders",
+        thresholds=pb.Thresholds(
+            warning=1, error=0.15, critical=0.25
+        ),
+    )
+    .col_vals_not_null(columns="customer")
+    .col_vals_regex(columns="email", pattern=r"^[^@\s]+@[^@\s]+$")
+    .col_vals_gt(columns="amount", value=0)
+    .col_vals_in_set(
+        columns="currency", set=["USD", "EUR", "GBP"]
+    )
+    .rows_distinct(columns_subset="order_id")
+    .interrogate()
+)
+
+validation.get_step_report(i=4)
+```
+::::
+
+:::::
+
+## What's in the book
+
+This book covers how to write plans like that one, and when each kind of check is worth having.
+The early parts build a vocabulary of validation, from checks on the values of one column to
+comparisons of two versions of a table, and then turn to what to do with the results. The later
+parts take the same plans to language models, machine learning, YAML and the command line, data
+contracts and pipelines, and clinical trial data. The book ends with 11 playbooks, each of which
+puts the techniques together for one kind of data. Throughout, the emphasis is on judgment: not
+only how to call a method, but when and why to use it.
+
+The book has 45 chapters in ten parts, and two appendices follow for reference. The end of
+[Chapter 1](01-intro.qmd) describes what each part covers.
+
+::: {.pbb-cards}
+
+::: {.pbb-card}
+[<i class="bi bi-flag"></i>]{.pbb-card-icon}
+
+### Foundations {.unlisted}
+
+What data quality is, how a validation plan works, inspecting and profiling data, and quick checks
+during an analysis.
+
+- [[1]{.pbb-ch-num} Introduction](01-intro.qmd)
+- [[2]{.pbb-ch-num} Getting Started](02-getting-started.qmd)
+- [[3]{.pbb-ch-num} Inspecting & Profiling Your Data](03-inspecting-data.qmd)
+- [[4]{.pbb-ch-num} The Validation Workflow](04-validation-workflow.qmd)
+- [[5]{.pbb-ch-num} Validation in the Analysis Loop](05-analysis-loop.qmd)
+:::
+
+::: {.pbb-card}
+[<i class="bi bi-ui-checks"></i>]{.pbb-card-icon}
+
+### Building Validation Plans {.unlisted}
+
+Checks on column values, aggregates, rows, and table structure, comparisons between tables, coded
+missing values, segments, custom rules, and geospatial data.
+
+- [[6]{.pbb-ch-num} Column Value Validations](06-column-validations.qmd)
+- [[7]{.pbb-ch-num} Aggregate Validations](07-aggregate-validations.qmd)
+- [[8]{.pbb-ch-num} Row and Completeness Validations](08-row-validations.qmd)
+- [[9]{.pbb-ch-num} Table Structure and Freshness](09-table-validations.qmd)
+- [[10]{.pbb-ch-num} Comparing and Reconciling Tables](10-comparing-tables.qmd)
+- [[11]{.pbb-ch-num} Missing Data and Coded Missingness](11-missing-data.qmd)
+- [[12]{.pbb-ch-num} Segmented Validation](12-segmented-validation.qmd)
+- [[13]{.pbb-ch-num} Advanced and Custom Validation](13-advanced-validation.qmd)
+- [[14]{.pbb-ch-num} Validating Geospatial Data](14-geospatial-data.qmd)
+:::
+
+::: {.pbb-card}
+[<i class="bi bi-bell"></i>]{.pbb-card-icon}
+
+### Responding to Results {.unlisted}
+
+Thresholds and actions, reports and extracts, quality scores, results followed across runs, and
+notifications.
+
+- [[15]{.pbb-ch-num} Thresholds and Actions](15-thresholds-actions.qmd)
+- [[16]{.pbb-ch-num} Reports and Extracts](16-reports-extracts.qmd)
+- [[17]{.pbb-ch-num} Data Quality Scoring](17-quality-scoring.qmd)
+- [[18]{.pbb-ch-num} Tracking Quality Across Runs](18-quality-over-time.qmd)
+- [[19]{.pbb-ch-num} Notifications and Observability](19-notifications-observability.qmd)
+:::
+
+::: {.pbb-card}
+[<i class="bi bi-stars"></i>]{.pbb-card-icon}
+
+### AI-Assisted Validation {.unlisted}
+
+Checks that a language model judges, and validation plans drafted with one.
+
+- [[20]{.pbb-ch-num} Semantic Validation with LLMs](20-semantic-validation.qmd)
+- [[21]{.pbb-ch-num} AI-Assisted Authoring](21-ai-authoring.qmd)
+:::
+
+::: {.pbb-card}
+[<i class="bi bi-cpu"></i>]{.pbb-card-icon}
+
+### Validating Data for Machine Learning {.unlisted}
+
+Dataset splits and synthetic data, what each check is worth to a model, and checks on text, model
+scores, and retrieval corpora.
+
+- [[22]{.pbb-ch-num} Validating Training Data](22-training-data.qmd)
+- [[23]{.pbb-ch-num} Data Ablation](23-data-ablation.qmd)
+- [[24]{.pbb-ch-num} Text, Model-Scored, and RAG Checks](24-text-and-rag.qmd)
+:::
+
+::: {.pbb-card}
+[<i class="bi bi-database"></i>]{.pbb-card-icon}
+
+### Data Sources, Interfaces & Automation {.unlisted}
+
+Data in DataFrames, files, and databases, and plans run from YAML, the command line, and an MCP
+server.
+
+- [[25]{.pbb-ch-num} Working with Data Sources](25-data-sources.qmd)
+- [[26]{.pbb-ch-num} YAML-Based Workflows](26-yaml-workflows.qmd)
+- [[27]{.pbb-ch-num} The Command-Line Interface](27-command-line.qmd)
+- [[28]{.pbb-ch-num} The MCP Server](28-mcp-server.qmd)
+:::
+
+::: {.pbb-card}
+[<i class="bi bi-diagram-3"></i>]{.pbb-card-icon}
+
+### Contracts, Standards & Pipelines {.unlisted}
+
+Checks written once and reused, standards applied across a database, data contracts, and
+validation at the boundaries of a pipeline.
+
+- [[29]{.pbb-ch-num} Reusable Steps and Data Standards](29-steps-and-standards.qmd)
+- [[30]{.pbb-ch-num} Data Contracts](30-data-contracts.qmd)
+- [[31]{.pbb-ch-num} Validation Pipelines](31-pipelines.qmd)
+:::
+
+::: {.pbb-card}
+[<i class="bi bi-shuffle"></i>]{.pbb-card-icon}
+
+### Test Data Generation {.unlisted}
+
+Realistic synthetic data for tests and fixtures.
+
+- [[32]{.pbb-ch-num} Generating Synthetic and Test Data](32-test-data-generation.qmd)
+:::
+
+::: {.pbb-card}
+[<i class="bi bi-heart-pulse"></i>]{.pbb-card-icon}
+
+### Clinical & Regulated Data {.unlisted}
+
+Clinical trial data under the CDISC SDTM and ADaM standards, and the conformance checks for a
+submission.
+
+- [[33]{.pbb-ch-num} Validating Clinical Trial Data (CDISC SDTM & ADaM)](33-clinical-cdisc.qmd)
+- [[34]{.pbb-ch-num} CDISC Submission Conformance](34-cdisc-conformance.qmd)
+:::
+
+::: {.pbb-card .pbb-card-wide}
+[<i class="bi bi-briefcase"></i>]{.pbb-card-icon}
+
+### Industry Playbooks {.unlisted}
+
+Complete workflows for 11 kinds of data, each ending with a second run in which something breaks.
+
+- [[35]{.pbb-ch-num} Financial Services & Fintech](35-playbook-financial.qmd)
+- [[36]{.pbb-ch-num} E-commerce & Retail](36-playbook-ecommerce.qmd)
+- [[37]{.pbb-ch-num} Data Engineering & Analytics Platforms](37-playbook-data-engineering.qmd)
+- [[38]{.pbb-ch-num} Healthcare & Life Sciences](38-playbook-healthcare.qmd)
+- [[39]{.pbb-ch-num} Real-World Evidence](39-playbook-rwe.qmd)
+- [[40]{.pbb-ch-num} Machine Learning & Feature Monitoring](40-playbook-ml-monitoring.qmd)
+- [[41]{.pbb-ch-num} Manufacturing & IoT Sensors](41-playbook-iot-sensors.qmd)
+- [[42]{.pbb-ch-num} Insurance & Actuarial](42-playbook-insurance.qmd)
+- [[43]{.pbb-ch-num} Public Sector & Official Statistics](43-playbook-public-sector.qmd)
+- [[44]{.pbb-ch-num} Marketing & Digital Analytics](44-playbook-marketing.qmd)
+- [[45]{.pbb-ch-num} Logistics & Delivery](45-playbook-logistics.qmd)
+:::
+
+::: {.pbb-card .pbb-card-wide}
+[<i class="bi bi-journal-bookmark"></i>]{.pbb-card-icon}
+
+### Appendices {.unlisted}
+
+Which method to use for a task, and a glossary of the terms of data validation.
+
+- [[A]{.pbb-ch-num} Which Method Do I Need?](appendix-reference.qmd)
+- [[B]{.pbb-ch-num} Glossary](appendix-glossary.qmd)
+:::
+
+:::
 
 ## Who this book is for
 
-This book is written for people who work with data in Python and care about its quality, whether you
-are an analyst building pipelines, a data engineer running production systems, a scientist ensuring
-reproducible research, or a data steward monitoring data feeds. Some familiarity with Python and
-basic data manipulation in Polars or Pandas helps, but the book includes enough background to get
-started, and it focuses on the thinking behind good validation, which can serve you well regardless
-of your particular set of tools.
+This book is for people who work with data in Python and care about its quality. That includes
+analysts building pipelines, data engineers running production systems, scientists who need their
+research to be reproducible, and data stewards who look after data feeds.
 
-## About this resource
+Some familiarity with Python and with **Polars** or **Pandas** helps, but the book gives enough
+background to get started. Much of it is about the thinking behind good validation, which applies
+whatever tools you use.
 
-This website is free to use and will remain freely available. All code is provided in full, and the
-datasets are either built into **Pointblank** or clearly constructed in the text, so nothing stands
-between you and reproducing what you read. Whether you are writing your first validation step or
-designing quality monitoring for an entire organization, this book aims to help you build validation
-that not only catches problems but communicates their significance and enables an effective
-response.
+## Running the examples
+
+The examples need **Pointblank** and **Polars**. This book was built with **Pointblank**
+`{python} version`, and many of the features it covers are new in recent releases, so an older one
+won't run every example. You can install both with pip:
+
+```bash
+pip install pointblank polars
+```
+
+Where a chapter needs an optional package, such as one of the extras of **Pointblank** or
+GeoPandas, it says what to install.
+
+## About this book
+
+This website is free to use and will stay free. You can read it from start to finish as a
+tutorial, or go to the chapter or playbook that is closest to your own data. Each chapter builds on
+the earlier ones, but most can also be read on their own.
+
+Every example runs on data that is built into **Pointblank** or constructed in the text, and the
+code for each one is shown in full. You can run each example, change it, and use it with your own
+data.
