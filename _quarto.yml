@@ -1,6 +1,15 @@
 project:
   type: book
   output-dir: docs
+  resources:
+    - assets/*.js
+    - assets/*.svg
+  # Each report on a page gets ids of its own (Pointblank gives every report of a kind the same
+  # ones), so that screen readers read its cells with its own labels
+  post-render: scripts/scope_report_ids.py
+
+# The chapters run in this kernel, which `make setup` registers for the project's .venv
+jupyter: pointblank-book
 
 book:
   twitter-card: true
@@ -8,6 +17,7 @@ book:
   author: "Richard Iannone"
   search: true
   repo-url: https://github.com/rich-iannone/pointblank-the-complete-guide
+  favicon: assets/book_favicon.svg
   chapters:
     - index.qmd
     - part: "Foundations"
@@ -81,12 +91,14 @@ book:
 
 format:
   html:
+    theme:
+      light: [default, assets/theme.scss]
+      dark: [darkly, assets/theme.scss, assets/theme-dark.scss]
     toc: true
     toc-depth: 2
     code-link: true
     code-line-numbers: false
     code-annotations: below
-    css: custom.css
     include-after-body: fit-reports.html
     # Pointblank validation reports are 904px wide, wider than Quarto's default 800px
     # body column, so widen the body so reports fit without horizontal scrolling.
@@ -94,6 +106,20 @@ format:
       sidebar-width: 200px
       body-width: 980px
       margin-width: 200px
+
+filters:
+  - code-window
+  - preview-colour
+  - remember
+  - mobile-toc
+  - assets/table-scroll.lua
+
+extensions:
+  code-window:
+    style: macos
+  preview-colour:
+    code: true
+    text: false
 
 execute:
   collapse: true
