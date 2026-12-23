@@ -117,6 +117,12 @@ four invalid numbers, the currency check finds the five `XYZ` codes, and the acc
 three references to `AC999`. The reconciliation passes, which is expected here, since the control
 total was computed from this same feed.
 
+Notice that none of the steps reaches a threshold. The highest failure rate is 5 out of 252 (about
+0.0198) for the currency check, just below the 0.02 warning level. With proportional thresholds, a
+handful of bad records in a large feed can go unflagged. In financial data, though, every one of
+these records is one that should not be posted. For checks like these, a count threshold such as
+`pb.Thresholds(warning=1)` (see @sec-thresholds-actions) is often a better fit, since it flags even a
+single bad record. Either way, the next step is to look at the failing rows.
 
 ## Reading the findings
 
