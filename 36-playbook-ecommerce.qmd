@@ -74,6 +74,32 @@ print("dimensions:", plan.get_dimension_scores())
 
 ## Day two: a region breaks
 
+Suppose a deployment overnight changes how one region's data is loaded, and the customer ID goes
+missing on a quarter of that region's orders. Here is the segmented check on the new data, with
+thresholds suited to monitoring completeness.
+
+```{python}
+day_two = global_sales.with_columns(
+    pl.when((pl.col("region") == "Asia Pacific") & (pl.arange(0, global_sales.height) % 4 == 0))
+      .then(None)
+      .otherwise(pl.col("customer_id"))
+      .alias("customer_id")
+)
+
+(
+    pb.Validate(day_two, tbl_name="global_sales", label="Completeness by region",
+                thresholds=pb.Thresholds(warning=0.05, error=0.10, critical=0.20))
+    .col_vals_not_null(columns="customer_id", segments="region")
+    .interrogate()
+)
+```
+
+The Asia Pacific segment now fails on 4,607 of its 18,087 rows (about 0.25) and reaches the critical
+level, while Europe and North America stay at their usual rate of about 0.007. The problem is clearly
+in one region. A table-wide check would also have noticed something, since the overall null rate
+rises from about 0.007 to about 0.097, which reaches the 0.05 warning level. But it would show only a
+warning, and it would not say where the missing IDs are. The segmented check shows a critical
+failure in exactly one region, which points straight to the change that caused it.
 
 ## Scoring, freshness, and referential integrity
 
