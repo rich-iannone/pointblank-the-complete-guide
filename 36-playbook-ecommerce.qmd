@@ -32,6 +32,10 @@ looking at it, so a validation plan is the practical way to find out what state 
 
 ## The validation plan
 
+The plan puts these checks into one interrogation, using the column checks of
+@sec-column-validations and the expression check of @sec-advanced-validation. It requires the
+customer and product IDs to be present, checks the email format, checks that revenue is within a cent
+of price times quantity, and checks that the order status is one of the known values.
 
 ```{python}
 plan = (
