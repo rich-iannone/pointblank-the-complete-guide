@@ -201,6 +201,13 @@ downstream reconciliation.
 
 ## Reporting, alerting, and automation
 
+In production the plan runs without anyone watching, using features from earlier chapters. The
+report and extracts identify the problem records, and the notifiers of
+@sec-notifications-observability send alerts, such as a Slack message when a step reaches the
+critical level or metrics sent to a monitoring system. The command-line interface of
+@sec-command-line runs the plan on each new feed with `pb run`, and `--fail-on error` stops the
+pipeline before bad data is posted. If the account list lives in its own table, the account check
+can use `col_vals_in_table()` from @sec-advanced-validation instead of a list of values.
 
 ## What to watch for
 
