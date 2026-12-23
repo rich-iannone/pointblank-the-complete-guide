@@ -55,6 +55,17 @@ plan.get_data_extracts(i=4, frame=True).select(
 ).head(5)
 ```
 
+In these rows the recorded revenue is sometimes a little below price times quantity and sometimes
+well above it. The first row, for example, has a revenue of 1,335.30 against 190.82 times 7, which is
+1,335.74. Looking across all the extracted rows, revenue is between about 80 and 120 percent of price
+times quantity, with about as many rows above as below. Discounts would only push revenue down, so
+this pattern points to something else, such as a data entry or processing error, and it is the kind
+of lead an analyst would follow up. Note that the extract holds 500 rows, not all 1,262. By default,
+Pointblank keeps at most 500 failing rows per step (set with the `extract_limit=` argument of
+`interrogate()`).
+
+Because each step has a dimension tag, we can also get a health score and a score for each
+dimension from the interrogated plan.
 
 ```{python}
 print("health:", plan.get_health_score())
