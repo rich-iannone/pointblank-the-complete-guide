@@ -11,6 +11,11 @@ import polars as pl
 pb.config(report_incl_header=True, report_incl_footer=False)
 ```
 
+E-commerce data comes in large volumes from many sources, covering different regions, sales
+channels, and product lines, and its quality affects revenue reporting and inventory decisions. This
+playbook uses the `global_sales` dataset, 50,000 orders from three regions with the kinds of problems
+a real feed tends to have. It follows the same outline as the previous playbook: what is at stake,
+the plan and its findings, then segmentation, a second run where one region breaks, and automation.
 
 ```{python}
 global_sales = pb.load_dataset(dataset="global_sales", tbl_type="polars")
