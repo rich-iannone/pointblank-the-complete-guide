@@ -72,6 +72,10 @@ print("health:", plan.get_health_score())
 print("dimensions:", plan.get_dimension_scores())
 ```
 
+The overall health score is 98.83. Consistency is the lowest dimension at 97.48, because of the
+revenue mismatches. Completeness (99.33) and validity (99.02) are only slightly lower than 100, due
+to the missing IDs and bad emails. So the scores show at a glance that the feed's biggest problem is
+the revenue arithmetic.
 
 ## Segmenting to locate the problem
 
