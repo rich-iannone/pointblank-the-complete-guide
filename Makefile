@@ -33,7 +33,7 @@ done)
 endif
 
 .DEFAULT_GOAL := help
-.PHONY: help render preview chapter audit clean setup check-quarto
+.PHONY: help render preview chapter clean setup check-quarto
 
 help: ## List available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
@@ -59,9 +59,6 @@ check-quarto: ## Show which Quarto the render targets use
 	  echo "$(QUARTO) is Quarto $$v, but the book needs $(QUARTO_MIN) or later."; exit 1; \
 	fi; \
 	echo "Using $(QUARTO) (Quarto $$v)"
-
-audit: ## Check prose style rules and callout fences across all chapters
-	@$(VENV)/bin/python scripts/style_check.py
 
 clean: ## Remove Quarto build artifacts (docs/, .quarto/, _freeze/)
 	rm -rf docs .quarto _freeze
