@@ -1,0 +1,815 @@
+/* The book's home page (with assets/home.js and assets/backdrop.js) */
+
+.pbb-home {
+  --pbb-accent: #e20000;
+  --pbb-accent-text: #b30000;
+  --pbb-accent-button: #c80000;
+  --pbb-accent-button-hover: #a30000;
+  --pbb-accent-soft: rgba(226, 0, 0, 0.07);
+  --pbb-accent-line: rgba(226, 0, 0, 0.35);
+  --pbb-title: #2a0a0a;
+  --pbb-surface: #f7f7f9;
+  --pbb-raised: #fff;
+  --pbb-glass: rgba(255, 255, 255, 0.85);
+  --pbb-border: #e3e3e8;
+  --pbb-muted: #6c6c78;
+  --pbb-strong: #222;
+  --pbb-radius: 12px;
+
+  /* (the colors of the levels and of passing, as in Pointblank's reports) */
+  --pbb-pass: #4ca64c;
+  --pbb-pass-some: rgba(76, 166, 76, 0.4);
+  --pbb-warning: #aaaaaa;
+  --pbb-error: #ebbc14;
+  --pbb-critical: #ff3300;
+}
+
+/* (in dark mode) */
+
+.pbb-home.quarto-dark {
+  --pbb-accent: #ff5c5c;
+  --pbb-accent-text: #ff8a8a;
+  --pbb-accent-soft: rgba(226, 0, 0, 0.14);
+  --pbb-accent-line: rgba(255, 92, 92, 0.55);
+  --pbb-title: #f0f0f4;
+  --pbb-surface: #2a2b31;
+  --pbb-raised: #3a3b43;
+  --pbb-glass: rgba(30, 31, 36, 0.85);
+  --pbb-border: #3a3b43;
+  --pbb-muted: #a9a9b4;
+  --pbb-strong: #f0f0f4;
+}
+
+/* The logo in its light or dark version, for the mode the page is in */
+
+.pbb-home .pbb-dark-only,
+.pbb-home.quarto-dark .pbb-light-only {
+  display: none !important;
+}
+
+.pbb-home.quarto-dark .pbb-dark-only {
+  display: inline-block !important;
+}
+
+/* The hero takes the place of the page's title block, and of the heading that names the page
+   (in the sidebar and the table of contents) */
+
+.pbb-home #title-block-header {
+  display: none;
+}
+
+.pbb-home #welcome > h2 {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+}
+
+.pbb-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem 2rem;
+  margin: 1.5rem 0 1.6rem;
+}
+
+.pbb-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 1.1rem;
+  padding: 0.2rem 0.75rem 0.2rem 0.5rem;
+  border: 1px solid var(--pbb-border);
+  border-radius: 999px;
+  background: var(--pbb-glass);
+  color: var(--pbb-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.pbb-hero-kicker strong {
+  color: var(--pbb-strong);
+}
+
+.pbb-hero-kicker img {
+  width: auto;
+  height: 0.95rem;
+}
+
+.pbb-home h1.pbb-hero-title {
+  margin: 0 0 0.8rem;
+  border: none;
+}
+
+.pbb-home h1.pbb-hero-title .pbb-wordmark {
+  width: min(100%, 25rem);
+  height: auto;
+  margin: 0 0 0.9rem -0.35rem;
+}
+
+.pbb-hero-subtitle {
+  display: block;
+  color: var(--pbb-title);
+  font-size: clamp(1.75rem, 3.6vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.pbb-hero-subtitle .pbb-accent {
+  color: var(--pbb-accent);
+}
+
+.pbb-hero-author {
+  margin-bottom: 0;
+  color: var(--pbb-muted);
+  font-size: 1rem;
+}
+
+/* (in dark mode, the author in the white of the title, not gray) */
+
+.pbb-home.quarto-dark .pbb-hero-author {
+  color: var(--pbb-strong);
+}
+
+/* A small validation report beside the title (made by assets/home.js), which interrogates a day
+   of orders when it's first seen, and then another day's, and another's */
+
+.pbb-minireport {
+  width: 19.5rem;
+  padding: 0.75rem 0 0.4rem;
+  border: 1px solid var(--pbb-border);
+  border-radius: 10px;
+  background: var(--pbb-glass);
+  box-shadow: 0 8px 24px rgba(60, 0, 0, 0.08), 0 1px 3px rgba(60, 0, 0, 0.06);
+  color: var(--pbb-strong);
+  font-size: 0.7rem;
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+
+.pbb-minireport:empty {
+  display: none;
+}
+
+.pbb-mr-title {
+  padding: 0 0.85rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.pbb-mr-label {
+  padding: 0.05rem 0.85rem 0;
+  color: var(--pbb-muted);
+  font-size: 0.68rem;
+  transition: opacity 0.3s;
+}
+
+.pbb-mr-levels {
+  display: flex;
+  gap: 0.3rem;
+  padding: 0.5rem 0.85rem 0.55rem;
+}
+
+.pbb-mr-level {
+  display: inline-flex;
+  border: 1px solid var(--pbb-level);
+  border-radius: 1px;
+  font-size: 0.5rem;
+  line-height: 1.5;
+}
+
+.pbb-mr-level > span {
+  padding: 0 0.25rem;
+}
+
+.pbb-mr-level > span:first-child {
+  background: var(--pbb-level);
+  color: #fff;
+}
+
+.pbb-mr-head,
+.pbb-mr-row {
+  display: grid;
+  grid-template-columns: 4px 1.1rem 1.15rem minmax(0, 1fr) 1.9rem 1.9rem 3.1rem;
+  align-items: center;
+}
+
+.pbb-mr-head {
+  padding: 0.2rem 0;
+  border-top: 1px solid var(--pbb-border);
+  border-bottom: 1px solid var(--pbb-border);
+  color: var(--pbb-muted);
+  font-size: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.pbb-mr-row {
+  position: relative;
+  height: 1.7rem;
+  border-bottom: 1px solid var(--pbb-border);
+}
+
+.pbb-mr-row:last-child {
+  border-bottom: none;
+}
+
+/* (the row being checked, with a light band across it) */
+
+.pbb-mr-row::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--pbb-accent-soft);
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+.pbb-mr-row.pbb-checking::after {
+  opacity: 1;
+}
+
+.pbb-mr-strip {
+  align-self: stretch;
+  background: transparent;
+  transition: background-color 0.3s;
+}
+
+.pbb-mr-n {
+  color: var(--pbb-muted);
+  text-align: center;
+}
+
+.pbb-mr-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 0.95rem;
+  height: 0.95rem;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-size: 0.6rem;
+  line-height: 1;
+}
+
+.pbb-mr-step,
+.pbb-mr-num {
+  font-family: var(--bs-font-monospace);
+  font-size: 0.6rem;
+}
+
+.pbb-mr-step {
+  padding-left: 0.3rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pbb-mr-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.pbb-mr-head .pbb-mr-num {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.pbb-mr-wec {
+  display: flex;
+  justify-content: center;
+  gap: 0.22rem;
+}
+
+.pbb-mr-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1.2px solid var(--pbb-level);
+  border-radius: 50%;
+  transition: background-color 0.25s, transform 0.25s;
+}
+
+.pbb-mr-dot.pbb-on {
+  background: var(--pbb-level);
+  transform: scale(1.12);
+}
+
+/* The hero's animated backdrop (assets/backdrop.js): across the page, from the top to below the
+   hero (fading out there), behind the page's content */
+
+.pbb-hero > #pbb-backdrop {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+
+.pbb-hero > #pbb-backdrop.pbb-on {
+  opacity: 1;
+}
+
+@media print {
+  .pbb-hero > #pbb-backdrop,
+  .pbb-minireport {
+    display: none;
+  }
+}
+
+/* The lead and the calls to action */
+
+.pbb-lead {
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.pbb-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1.4rem 0 2.6rem;
+}
+
+.pbb-cta > p {
+  display: contents;
+}
+
+.pbb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1.05rem;
+  border: 1px solid var(--pbb-border);
+  border-radius: 999px;
+  background: var(--pbb-glass);
+  color: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: border-color 0.15s, background-color 0.15s, transform 0.15s;
+}
+
+.pbb-btn:hover {
+  border-color: var(--pbb-accent);
+  color: inherit;
+  transform: translateY(-1px);
+}
+
+.pbb-btn-primary {
+  background: var(--pbb-accent-button);
+  border-color: var(--pbb-accent-button);
+  color: #fff;
+}
+
+.pbb-btn-primary:hover {
+  background: var(--pbb-accent-button-hover);
+  border-color: var(--pbb-accent-button-hover);
+  color: #fff;
+}
+
+.pbb-install {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px dashed var(--pbb-border);
+  border-radius: 999px;
+  background: var(--pbb-glass);
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.pbb-install code {
+  background: none;
+  color: inherit;
+  padding: 0;
+  font-size: 0.9em;
+}
+
+.pbb-install:hover,
+.pbb-install.pbb-copied {
+  border-color: var(--pbb-accent);
+}
+
+.pbb-install .bi,
+.pbb-prompt {
+  color: var(--pbb-muted);
+}
+
+.pbb-copied .bi {
+  color: var(--pbb-accent-text);
+}
+
+/* The section headings */
+
+.pbb-home h2 {
+  margin-top: 3.2rem;
+  border-bottom: none;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.pbb-home h2::after {
+  content: "";
+  display: block;
+  width: 2.4rem;
+  height: 3px;
+  margin-top: 0.45rem;
+  border-radius: 3px;
+  background: var(--pbb-accent);
+}
+
+/* The fold with how `orders` is made */
+
+.pbb-prep {
+  margin-bottom: 0.9rem;
+}
+
+/* The stepper */
+
+.pbb-stepper {
+  margin: 1.2rem 0 1rem;
+}
+
+.pbb-tabs {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+  padding: 0.3rem;
+  border: 1px solid var(--pbb-border);
+  border-radius: 999px;
+  background: var(--pbb-surface);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.pbb-tab {
+  position: relative;
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: max-content;
+  padding: 0.45rem 0.8rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--pbb-muted);
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.pbb-tab:hover {
+  color: var(--pbb-strong);
+}
+
+.pbb-tab:focus-visible {
+  outline: 2px solid var(--pbb-accent);
+  outline-offset: 1px;
+}
+
+.pbb-tab-num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.pbb-tab.pbb-done .pbb-tab-num {
+  border-color: var(--pbb-accent-line);
+  color: var(--pbb-accent-text);
+}
+
+.pbb-tab[aria-selected="true"] {
+  background: var(--pbb-raised);
+  color: var(--pbb-strong);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.pbb-tab[aria-selected="true"] .pbb-tab-num {
+  border-color: var(--pbb-accent-button);
+  background: var(--pbb-accent-button);
+  color: #fff;
+}
+
+.pbb-tab-progress {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--pbb-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0;
+}
+
+.pbb-playing .pbb-tab[aria-selected="true"] .pbb-tab-progress {
+  opacity: 0.7;
+  animation: pbb-progress var(--pbb-dwell, 5s) linear forwards;
+}
+
+@keyframes pbb-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* The panels are stacked in one place, so that each (and the report in it) is laid out all along,
+   and the stepper is as tall as the one shown. The others are see-through (and inert) */
+
+.pbb-panels {
+  position: relative;
+  overflow: hidden;
+  transition: height 0.35s ease;
+}
+
+.pbb-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+.pbb-stepper.pbb-ready .pbb-panel {
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.pbb-stepper.pbb-ready .pbb-panel.pbb-active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  z-index: 1;
+}
+
+.pbb-panel > p {
+  margin-bottom: 0.8rem;
+  color: var(--pbb-muted);
+}
+
+.pbb-panel .cell {
+  border: 1px solid var(--pbb-border);
+  border-radius: var(--pbb-radius);
+  overflow: hidden;
+  background: var(--bs-body-bg);
+}
+
+.pbb-panel .cell-output-display {
+  padding: 1rem 1rem 0.6rem;
+  overflow-x: auto;
+}
+
+/* (the reports, which are white in dark mode too, on a white band) */
+
+.pbb-home.quarto-dark .pbb-panel .cell-output-display {
+  background: #fff;
+}
+
+.pbb-panel .cell-code {
+  position: relative;
+  margin: 0;
+  border-top: 1px solid var(--pbb-border);
+  border-radius: 0;
+}
+
+.pbb-panel .cell-code pre {
+  max-height: 15.5rem;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  overflow-y: auto;
+}
+
+.pbb-panel .cell-code pre code {
+  display: block;
+  min-width: max-content;
+}
+
+.pbb-panel .cell-code pre code > span {
+  display: block;
+  margin-left: -0.6rem;
+  padding-left: 0.6rem;
+  border-left: 3px solid transparent;
+}
+
+.pbb-panel .cell-code pre code > span.pbb-new {
+  border-left-color: var(--pbb-accent);
+  background: var(--pbb-accent-soft);
+}
+
+.pbb-panel .cell-code pre code > span.pbb-folded {
+  display: none;
+}
+
+.pbb-panel .cell-code pre code > span.pbb-fold-mark {
+  height: 1.5em;
+  overflow: hidden;
+  color: transparent;
+  cursor: pointer;
+  user-select: none;
+}
+
+.pbb-panel .cell-code pre code > span.pbb-fold-mark * {
+  color: transparent !important;
+}
+
+.pbb-panel .cell-code pre code > span.pbb-fold-mark::before {
+  content: "⋯ " attr(data-fold);
+  display: block;
+  color: var(--pbb-muted);
+  font-style: italic;
+}
+
+.pbb-panel .cell-code pre code > span.pbb-fold-mark:hover::before,
+.pbb-panel .cell-code pre code > span.pbb-fold-mark:focus-visible::before {
+  color: var(--pbb-accent-text);
+}
+
+.pbb-panel .cell-code pre code > span.pbb-fold-mark:focus-visible {
+  outline: 2px solid var(--pbb-accent);
+  outline-offset: -2px;
+}
+
+.pbb-new-count {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.9rem;
+  z-index: 2;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--pbb-accent-button);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* The parts of the book */
+
+.pbb-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 1.2rem 0 1rem;
+}
+
+.pbb-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 1.15rem 0.9rem;
+  border: 1px solid var(--pbb-border);
+  border-radius: var(--pbb-radius);
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.pbb-card:hover {
+  border-color: var(--pbb-accent-line);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+/* (a card's heading starts a section, which holds the rest of the card) */
+
+.pbb-card > section {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.pbb-card p {
+  margin-bottom: 0.6rem;
+  font-size: 0.93rem;
+}
+
+.pbb-card ul {
+  margin: 0.2rem 0 0;
+  padding-left: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.pbb-card ul li {
+  margin-bottom: 0.15rem;
+}
+
+/* (as a row, so that a long title wraps beside its number) */
+
+.pbb-card ul a {
+  display: inline-flex;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.pbb-card ul a:hover {
+  text-decoration: underline;
+}
+
+.pbb-card-wide {
+  grid-column: 1 / -1;
+}
+
+.pbb-card-wide ul {
+  columns: 2 15rem;
+  column-gap: 1rem;
+}
+
+.pbb-ch-num {
+  display: inline-block;
+  flex: none;
+  min-width: 1.6em;
+  color: var(--pbb-muted);
+  font-weight: 500;
+}
+
+.pbb-home .pbb-card h3 {
+  margin: 0.5rem 0 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.pbb-card-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 10px;
+  background: var(--pbb-accent-soft);
+  color: var(--pbb-accent-text);
+  font-size: 1.15rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pbb-panels,
+  .pbb-stepper.pbb-ready .pbb-panel,
+  .pbb-stepper.pbb-ready .pbb-panel.pbb-active,
+  .pbb-card,
+  .pbb-btn,
+  .pbb-mr-dot,
+  .pbb-mr-strip,
+  .pbb-hero > #pbb-backdrop {
+    transition: none;
+  }
+
+  .pbb-playing .pbb-tab[aria-selected="true"] .pbb-tab-progress {
+    animation: none;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .pbb-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pbb-minireport {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .pbb-minireport {
+    display: none;
+  }
+
+  .pbb-tab {
+    padding: 0.4rem 0.6rem;
+  }
+
+  .pbb-tab-name {
+    display: none;
+  }
+
+  .pbb-tab[aria-selected="true"] .pbb-tab-name {
+    display: inline;
+  }
+
+  .pbb-panel .cell-output-display {
+    padding: 0.6rem 0.5rem 0.4rem;
+  }
+
+  .pbb-new-count {
+    display: none;
+  }
+}

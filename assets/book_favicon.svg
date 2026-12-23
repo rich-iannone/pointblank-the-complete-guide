@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">
+  <title>Pointblank: The Complete Guide</title>
+  <rect width="220" height="220" rx="40" fill="#E20000"/>
+  <path d="M40 0H48V220H40A40 40 0 0 1 0 180V40A40 40 0 0 1 40 0Z" fill="#3C0000"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="13">
+    <rect x="72.5" y="88.5" width="49" height="43" rx="12"/>
+    <path d="M72.5 110V172"/>
+    <rect x="146.5" y="88.5" width="49" height="43" rx="12"/>
+    <path d="M146.5 48V110"/>
+  </g>
+  <circle cx="97" cy="110" r="7.5" fill="#FFFFFF"/>
+  <circle cx="171" cy="110" r="7.5" fill="#FFFFFF"/>
+</svg>

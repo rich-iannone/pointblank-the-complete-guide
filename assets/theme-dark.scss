@@ -1,0 +1,51 @@
+/*-- scss:defaults --*/
+
+// Dark mode (with Darkly and assets/theme.scss): lighter shades of the Pointblank red for text and
+// links, which have enough contrast with the dark page
+
+$body-bg: #1e1f24;
+
+// (The fonts of light mode, in place of Darkly's Lato, so that the text doesn't change or rewrap
+// when the mode is switched)
+$web-font-path: false;
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans",
+  "Liberation Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+  "Noto Color Emoji";
+$pb-accent-soft: rgba(226, 0, 0, 0.14);
+$pb-swatch-edge: rgba(255, 255, 255, 0.4);
+
+$primary: #ff7a7a;
+$link-color: #ff8a8a;
+$code-color: #ff9a9a;
+
+// (The search box, dark as well: Darkly's inputs are white)
+$input-bg: #2a2b31;
+$input-color: #f0f0f4;
+$input-border-color: #3a3b43;
+
+/*-- scss:rules --*/
+
+// Inline code in a fold's summary, a table's header cells and stub, a heading, and a definition
+// list, on the same background as inline code in the text (Bootstrap's light one leaves it at
+// 1.9:1)
+summary code:not(.sourceCode),
+th code:not(.sourceCode),
+h1 code:not(.sourceCode),
+h2 code:not(.sourceCode),
+h3 code:not(.sourceCode),
+h4 code:not(.sourceCode),
+dl code:not(.sourceCode) {
+  background-color: rgba(64, 65, 69, 0.65);
+}
+
+// The search result picked, on a darker red than $primary, so that its white text is easy to read
+// (8.2:1)
+
+body.quarto-dark #quarto-search-results li.aa-Item[aria-selected="true"] .search-item,
+body.quarto-dark #quarto-search-results li.aa-Item[aria-selected="true"] .search-item * {
+  background-color: #a30000;
+}
+
+body.quarto-dark #quarto-search-results li.aa-Item[aria-selected="true"] .search-item mark.search-match {
+  background-color: rgba(255, 255, 255, 0.22);
+}

@@ -1,0 +1,157 @@
+/*-- scss:defaults --*/
+
+// The Pointblank red, for accents. Text and links use darker shades of it, which have enough
+// contrast with the page (7.2:1 for links, 8.9:1 for inline code). They're defaults, so that
+// assets/theme-dark.scss can set lighter ones for dark mode
+$pb-accent: #e20000 !default;
+$pb-accent-soft: rgba(226, 0, 0, 0.06) !default;
+$pb-swatch-edge: rgba(0, 0, 0, 0.35) !default;
+
+$primary: #b30000 !default;
+$link-color: #b30000 !default;
+$code-color: #9a0000 !default;
+$headings-font-weight: 700 !default;
+
+/*-- scss:rules --*/
+
+::selection {
+  background: rgba(226, 0, 0, 0.16);
+}
+
+// The chapter titles, with a short bar of the accent color under them
+
+#title-block-header h1.title {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+#title-block-header h1.title::after {
+  content: "";
+  display: block;
+  width: 2.6rem;
+  height: 4px;
+  margin-top: 0.6rem;
+  margin-bottom: 0.5rem;
+  border-radius: 4px;
+  background: $pb-accent;
+}
+
+h1.title .chapter-number {
+  color: $pb-accent;
+}
+
+h2 {
+  letter-spacing: -0.01em;
+}
+
+// The sidebar: the parts in small capitals, and the chapter being read marked with the accent
+
+.sidebar-title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.sidebar-navigation .sidebar-item-section > .sidebar-item-container .menu-text {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.sidebar-navigation .sidebar-section .sidebar-link {
+  border-left: 2px solid transparent;
+  padding-left: 0.5rem;
+}
+
+.sidebar-navigation .sidebar-section .sidebar-link.active {
+  border-left-color: $pb-accent;
+  font-weight: 600;
+}
+
+.sidebar-navigation .chapter-number {
+  display: inline-block;
+  flex: none;
+  min-width: 1.4em;
+  opacity: 0.6;
+}
+
+// (as a row, so that a long title wraps beside its number)
+
+.sidebar-navigation .menu-text:has(> .chapter-number) {
+  display: flex;
+}
+
+// The colour marks in inline code (the preview-colour extension): kept on the line of the code,
+// and with an outline, so that a mark for white or a light gray shows on the code's background
+
+code:has(.preview-colour):not(.sourceCode) {
+  white-space: nowrap;
+}
+
+.preview-colour {
+  margin-left: 0.1em;
+}
+
+.preview-colour > span {
+  -webkit-text-stroke: 0.6px $pb-swatch-edge;
+}
+
+// The captions of the book's figures, in the muted color of the page's secondary text
+
+figcaption {
+  font-style: italic;
+  color: var(--bs-secondary-color);
+}
+
+// The links to the previous and next chapters, as cards
+
+.page-navigation .nav-page a {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--bs-border-color-translucent);
+  border-radius: 10px;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.page-navigation .nav-page a:hover {
+  border-color: rgba(226, 0, 0, 0.45);
+  background: $pb-accent-soft;
+}
+
+// (On two lines when they don't fit on one, with the next chapter's card on the right)
+
+.page-navigation {
+  flex-wrap: wrap;
+  row-gap: 0.6rem;
+}
+
+.page-navigation .nav-page-next {
+  margin-left: auto;
+}
+
+// On a phone, inline code in the text and in Markdown tables wraps, so that a long piece of it
+// doesn't make the page scroll sideways. In the text it breaks at its spaces, and inside a name
+// only when it has to. In a table it breaks only at its spaces, and a table that is still too wide
+// scrolls by itself (assets/table-scroll.lua). Markdown tables also get slightly smaller text and
+// less padding, so that fewer of them scroll. Code blocks, printed output, and the reports made by
+// Pointblank are left as they are (fit-reports.html scales the reports down to fit)
+
+@media (max-width: 767.98px) {
+  code:not(.sourceCode):not(pre code):not(.cell-output-display code) {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  table.table code:not(.sourceCode):not(pre code) {
+    overflow-wrap: normal;
+  }
+
+  table.table:not(.cell-output-display table) {
+    font-size: 0.875em;
+  }
+
+  table.table:not(.cell-output-display table) > :not(caption) > * > * {
+    padding-left: 0.3rem;
+    padding-right: 0.3rem;
+  }
+}
