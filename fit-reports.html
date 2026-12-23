@@ -4,11 +4,15 @@
 // zoomed down to fit, but never below MIN_ZOOM, so on very small screens it scrolls instead.
 // The selector also covers the reports of MultiValidate: the long report's per-run tables
 // (pb_tbl_1_..., pb_tbl_2_...), the wide report, and the summary report, and the reports of
-// check_splits() and check_synthetic().
+// check_splits() and check_synthetic(). The second report of a kind on a page and those after it
+// have numbered ids (pb_tbl_2, pb_scorecard_3), which scripts/scope_report_ids.py gives them after
+// the render, so each id is matched with and without a number.
 (function () {
   var MIN_ZOOM = 0.7;
-  var SELECTOR = "div#pb_tbl, div[id^='pb_tbl_'], div#pb_wide_tbl, div#pb_summary_tbl, " +
-    "div#pb_scorecard, div#pb_split_report, div#pb_synthetic_report";
+  var SELECTOR = ["pb_tbl", "pb_wide_tbl", "pb_summary_tbl", "pb_scorecard", "pb_split_report",
+    "pb_synthetic_report"].map(function (id) {
+    return "div#" + id + ", div[id^='" + id + "_']";
+  }).join(", ");
 
   function fitOne(box) {
     var table = box.querySelector("table");
