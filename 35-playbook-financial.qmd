@@ -18,6 +18,12 @@ or a finding in an audit, so there is very little room for mistakes.
 
 ## Building a realistic feed
 
+This playbook uses a synthetic transactions feed of about 250 records, with known problems planted
+in it so that every check has something to find. Each record has a transaction ID, an account, a
+card number, an amount, a currency, and a status. The planted problems are the kind a real feed
+picks up over time. There are four invalid card numbers, three negative amounts, five unrecognized
+currency codes, three references to an account that does not exist, and two duplicated transaction
+IDs.
 
 ```{python}
 def luhn_card(rng):
