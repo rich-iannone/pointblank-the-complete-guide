@@ -47,6 +47,13 @@ plan
 ## Reading the findings
 
 
+```{python}
+plan.get_data_extracts(i=4, frame=True).select(
+    ["product_id", "price", "quantity", "revenue"]
+).head(5)
+```
+
+
 ## Segmenting to locate the problem
 
 
