@@ -28,6 +28,9 @@ jobs:
           python-version: "3.12"
 
       - name: Install Python dependencies
+        # ibis-framework 12.0.0 breaks with sqlglot 30.18+ (bad SQL from create_table) and
+        # with duckdb 2.0 (fetch_arrow_table was removed), so both are capped until Ibis
+        # releases a fix.
         run: |
           python -m pip install --upgrade pip
           pip install \
@@ -37,7 +40,8 @@ jobs:
             pandas \
             numpy \
             "ibis-framework[duckdb]" \
-            duckdb \
+            "sqlglot<30.18" \
+            "duckdb<2" \
             "scikit-learn>=1.4.2" \
             "hydra-core>=1.3" \
             "lerna>=2.0.4" \

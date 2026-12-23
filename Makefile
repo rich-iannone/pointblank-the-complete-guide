@@ -42,7 +42,10 @@ clean: ## Remove Quarto build artifacts (docs/, .quarto/, _freeze/)
 setup: ## Create .venv and install the dependencies needed to render
 	python3 -m venv $(VENV)
 	$(ACTIVATE) && python -m pip install --upgrade pip
-	$(ACTIVATE) && pip install jupyter $(PB_SPEC) polars pandas numpy "ibis-framework[duckdb]" duckdb
+	# ibis-framework 12.0.0 breaks with sqlglot 30.18+ and with duckdb 2.0, so both are
+	# capped (as in the CI workflow) until Ibis releases a fix.
+	$(ACTIVATE) && pip install jupyter $(PB_SPEC) polars pandas numpy "ibis-framework[duckdb]" \
+	  "sqlglot<30.18" "duckdb<2"
 	# The machine learning chapters train models with scikit-learn (the `ml` extra), the
 	# YAML chapter composes configs with Hydra (the `hydra` extra), and the text chapter
 	# identifies languages with langid. The geospatial chapter and the logistics playbook
