@@ -74,6 +74,16 @@ the first two rows are appended again to create the duplicate IDs. The `control_
 251,785.25, stands in for the day's total from the accounting system. We compute it from the feed
 here for convenience, but in practice it would come from the ledger.
 
+::: {.callout-note}
+## The Luhn algorithm
+
+The Luhn checksum is how credit card numbers are checked for typos. The last digit of a card number
+is a check digit, chosen so that a particular sum of all the digits is a multiple of 10. (Starting
+from the right, every second digit is doubled, and 9 is subtracted from any doubled digit above 9.)
+Changing any single digit almost always breaks this, so the `credit_card` specification catches a
+number that has the right length but cannot be a real card, which a length or pattern check would
+miss.
+:::
 
 ## The data and the stakes
 
