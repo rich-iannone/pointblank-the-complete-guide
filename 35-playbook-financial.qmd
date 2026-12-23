@@ -223,3 +223,12 @@ card numbers, so control where they are saved and who can read them.
 
 ## Summary
 
+Validating a financial feed combines format specifications, checks against reference lists, sum
+reconciliation, thresholds, and quality scoring. On a synthetic feed with planted problems, the plan
+catches invalid card numbers with the `credit_card` specification, negative amounts and unknown
+currencies with value and set checks, unknown accounts with a set drawn from the list of accounts,
+duplicate IDs with `rows_distinct()`, and a total that no longer matches the ledger with
+`col_sum_eq()`. Extracts show the specific records behind each failure, and a scorecard gives a daily
+health figure that `assert_dimension_scores()` can enforce. For financial data, count thresholds are
+often a better fit than proportions, since even one bad record matters.
+
