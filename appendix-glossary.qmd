@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # Appendix: Glossary {#sec-appendix-glossary}
 
 This glossary defines terms that appear throughout the book. Some are specific to Pointblank, and

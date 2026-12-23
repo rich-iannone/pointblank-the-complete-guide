@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # Appendix: Which Method Do I Need? {#sec-appendix-reference}
 
 This appendix is an index organized by task. When you know what you want to check or do but not
