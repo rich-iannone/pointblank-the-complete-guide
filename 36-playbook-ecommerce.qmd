@@ -46,6 +46,8 @@ plan
 
 ## Reading the findings
 
+It is worth looking at some of those rows directly, since the extract shows what the problem looks
+like, not just how often it happens.
 
 ```{python}
 plan.get_data_extracts(i=4, frame=True).select(
