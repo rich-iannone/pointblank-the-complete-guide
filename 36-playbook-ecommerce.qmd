@@ -54,6 +54,12 @@ plan.get_data_extracts(i=4, frame=True).select(
 ```
 
 
+```{python}
+print("health:", plan.get_health_score())
+print("dimensions:", plan.get_dimension_scores())
+```
+
+
 ## Segmenting to locate the problem
 
 
