@@ -63,6 +63,15 @@ print("dimensions:", plan.get_dimension_scores())
 ## Segmenting to locate the problem
 
 
+```{python}
+(
+    pb.Validate(global_sales, tbl_name="global_sales", label="Completeness by region")
+    .col_vals_not_null(columns="customer_id", segments="region")
+    .interrogate()
+)
+```
+
+
 ## Day two: a region breaks
 
 
