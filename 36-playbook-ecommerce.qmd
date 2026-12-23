@@ -12,6 +12,13 @@ pb.config(report_incl_header=True, report_incl_footer=False)
 ```
 
 
+```{python}
+global_sales = pb.load_dataset(dataset="global_sales", tbl_type="polars")
+print("shape:", global_sales.shape)
+pb.preview(global_sales, columns_subset=["region", "customer_id", "email", "price", "quantity", "revenue", "status"])
+```
+
+
 ## The data and the stakes
 
 
