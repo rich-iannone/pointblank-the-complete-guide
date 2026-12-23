@@ -238,3 +238,8 @@ duplicate IDs with `rows_distinct()`, and a total that no longer matches the led
 health figure that `assert_dimension_scores()` can enforce. For financial data, count thresholds are
 often a better fit than proportions, since even one bad record matters.
 
+The day-two example shows why the sum check matters: a bug that makes no individual row look wrong
+still breaks the reconciliation, and the plan catches it on the first run after the bug appears.
+Watch the meaning of a small `tol`, reconcile each currency separately, keep time zones consistent,
+and protect the extracts. The next playbook, @sec-playbook-ecommerce, follows the same outline with
+e-commerce data at a larger scale.
