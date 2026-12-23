@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # Validating Training Data {#sec-training-data}
 
 ```{python}

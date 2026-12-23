@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # Semantic Validation with LLMs {#sec-semantic-validation}
 
 ```{python}

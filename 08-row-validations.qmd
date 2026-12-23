@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # Row and Completeness Validations {#sec-row-validations}
 
 ```{python}

@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # Playbook: Logistics & Delivery {#sec-playbook-logistics}
 
 ```{python}

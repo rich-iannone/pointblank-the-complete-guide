@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # Data Quality Scoring {#sec-quality-scoring}
 
 ```{python}

@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # Table Structure and Freshness {#sec-table-validations}
 
 ```{python}

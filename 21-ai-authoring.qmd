@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # AI-Assisted Authoring {#sec-ai-authoring}
 
 ```{python}

@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # Playbook: Marketing & Digital Analytics {#sec-playbook-marketing}
 
 ```{python}

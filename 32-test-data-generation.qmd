@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # Generating Synthetic and Test Data {#sec-test-data-generation}
 
 ```{python}

@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # Playbook: Machine Learning & Feature Monitoring {#sec-playbook-ml-monitoring}
 
 ```{python}

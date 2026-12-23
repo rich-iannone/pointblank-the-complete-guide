@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # Inspecting & Profiling Your Data {#sec-inspecting-data}
 
 ```{python}

@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # Introduction {#sec-introduction}
 
 ```{python}

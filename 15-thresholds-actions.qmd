@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # Thresholds and Actions {#sec-thresholds-actions}
 
 ```{python}

@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # Playbook: Public Sector & Official Statistics {#sec-playbook-public-sector}
 
 ```{python}

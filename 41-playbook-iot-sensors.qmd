@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # Playbook: Manufacturing & IoT Sensors {#sec-playbook-iot-sensors}
 
 ```{python}

@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # Validating Clinical Trial Data (CDISC SDTM & ADaM) {#sec-clinical-cdisc}
 
 ```{python}

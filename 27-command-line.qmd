@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # The Command-Line Interface {#sec-command-line}
 
 ```{python}

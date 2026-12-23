@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # Advanced and Custom Validation {#sec-advanced-validation}
 
 ```{python}

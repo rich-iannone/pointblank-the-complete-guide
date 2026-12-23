@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # The Validation Workflow {#sec-validation-workflow}
 
 ```{python}

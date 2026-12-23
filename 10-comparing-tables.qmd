@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # Comparing and Reconciling Tables {#sec-comparing-tables}
 
 ```{python}

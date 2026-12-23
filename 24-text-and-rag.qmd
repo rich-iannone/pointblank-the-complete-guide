@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # Text, Model-Scored, and RAG Checks {#sec-text-and-rag}
 
 ```{python}

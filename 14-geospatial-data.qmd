@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # Validating Geospatial Data {#sec-geospatial-data}
 
 ```{python}

@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # Playbook: E-commerce & Retail {#sec-playbook-ecommerce}
 
 ```{python}

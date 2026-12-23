@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # CDISC Submission Conformance {#sec-cdisc-conformance}
 
 ```{python}

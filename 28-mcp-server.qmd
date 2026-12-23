@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # The MCP Server {#sec-mcp-server}
 
 The chapters so far have assumed a person is using Pointblank, whether in a notebook, a YAML file, or

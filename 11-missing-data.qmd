@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # Missing Data and Coded Missingness {#sec-missing-data}
 
 ```{python}

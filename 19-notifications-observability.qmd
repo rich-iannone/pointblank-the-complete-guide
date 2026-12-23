@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # Notifications and Observability {#sec-notifications-observability}
 
 ```{python}

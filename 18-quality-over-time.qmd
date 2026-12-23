@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # Tracking Quality Across Runs {#sec-quality-over-time}
 
 ```{python}

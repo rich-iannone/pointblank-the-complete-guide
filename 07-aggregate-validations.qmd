@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # Aggregate Validations {#sec-aggregate-validations}
 
 ```{python}

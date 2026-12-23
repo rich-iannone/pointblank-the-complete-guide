@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # Validation in the Analysis Loop {#sec-analysis-loop}
 
 ```{python}

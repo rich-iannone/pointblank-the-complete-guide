@@ -1,3 +1,7 @@
+---
+jupyter: pointblank-book
+---
+
 # Playbook: Insurance & Actuarial {#sec-playbook-insurance}
 
 ```{python}
