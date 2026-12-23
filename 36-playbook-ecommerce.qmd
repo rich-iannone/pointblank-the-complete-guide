@@ -109,3 +109,9 @@ failure in exactly one region, which points straight to the change that caused i
 
 ## Summary
 
+Validating a large, multi-region sales feed combines completeness, validity, and consistency
+checks, and looks at the results both for the whole table and by region. The plan here requires the
+ID columns to be filled in, checks email formats and order statuses, and checks that revenue is
+within a cent of price times quantity. Extracts show what the revenue mismatches look like, and the
+dimension scores point to consistency as the weakest area.
+
