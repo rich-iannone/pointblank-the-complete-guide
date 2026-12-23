@@ -23,6 +23,9 @@ print("shape:", global_sales.shape)
 pb.preview(global_sales, columns_subset=["region", "customer_id", "email", "price", "quantity", "revenue", "status"])
 ```
 
+The table has 20 columns, including the region, customer and product IDs, an email address, the
+price, quantity, and revenue, and the order status. At 50,000 rows it is far too large to check by
+looking at it, so a validation plan is the practical way to find out what state it is in.
 
 ## The data and the stakes
 
