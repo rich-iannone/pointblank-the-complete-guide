@@ -156,7 +156,11 @@ closest to your own data.
 
 The book is a [Quarto](https://quarto.org) project, and every chapter runs its code when it is
 rendered. The `Makefile` creates a virtual environment with the release of **Pointblank** that the
-book documents, and renders the book from it.
+book documents, and registers a Jupyter kernel for it named `pointblank-book`, which every chapter
+names in its front matter. The book's Quarto extensions need Quarto 1.11.9 or later. The `Makefile`
+uses the `quarto` on your `PATH` if it's new enough, and otherwise the one that comes with
+[Positron](https://positron.posit.co). To use another, set `QUARTO`, as in
+`make render QUARTO=/path/to/quarto`.
 
 ```bash
 make setup                               # create .venv and install the dependencies
