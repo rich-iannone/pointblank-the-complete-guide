@@ -121,6 +121,48 @@ depot_check
 ## Checking routes against the odometer
 
 
+```{python}
+routes = gpd.GeoDataFrame(
+    {
+        "van": ["V1", "V2", "V3", "V4", "V5"],
+        "depot": ["AMS", "AMS", "UTR", "RTM", "RTM"],
+        "odometer_km": [19.4, 14.2, 12.6, 21.3, 18.0],
+    },
+    geometry=[
+        shapely.LineString(
+            [(4.90, 52.37), (4.87, 52.36), (4.95, 52.34), (4.91, 52.39), (4.90, 52.37)]
+        ),
+        shapely.LineString(
+            [(4.89, 52.35), (4.93, 52.37), (4.89, 52.39), (4.86, 52.37), (4.89, 52.35)]
+        ),
+        shapely.LineString([(5.12, 52.09), (5.10, 52.07), (5.16, 52.10), (5.12, 52.09)]),
+        shapely.LineString(
+            [(4.48, 51.92), (4.47, 51.905), (4.51, 51.93), (0.0, 0.0),
+             (4.40, 51.917), (4.48, 51.92)]
+        ),
+        shapely.Point(4.48, 51.92),
+    ],
+    crs="EPSG:4326",
+)
+```
+
+
+```{python}
+route_check = (
+    pb.Validate(routes, tbl_name="routes", label="Van routes")
+    .col_vals_geo_type(columns="geometry", types="LineString")
+    .col_vals_le(
+        columns=pb.geo.length("geometry", geodesic=True),
+        value=pb.col("odometer_m"),
+        pre=lambda df: df.assign(odometer_m=df["odometer_km"] * 1000),
+    )
+    .interrogate()
+)
+
+route_check
+```
+
+
 ## Day two: a firmware update swaps the coordinates
 
 
