@@ -189,9 +189,25 @@ route_check = (
 route_check
 ```
 
+Each step fails a different van. The type step fails `V5`, whose single position is a Point. Its
+length is 0, which is not longer than its odometer, so the length step alone would have passed it.
+The length step fails `V4`, and its extract shows by how much.
+
+```{python}
+pb.preview(route_check.get_data_extracts(i=2, frame=True))
+```
+
+The extract includes the measured length as a column, about 11,550 km, so the one bad reading
+added a trip to the Gulf of Guinea and back to a 21 km day. A fleet total built from these traces
+would be hundreds of times too large, which is why the check runs before the distances feed any
+report.
 
 ## Day two: a firmware update swaps the coordinates
 
+The scanner manufacturer releases a firmware update, and the Utrecht depot installs it first. The
+new firmware writes the latitude into the longitude field and the longitude into the latitude
+field. Each swapped position is still a pair of numbers within range, so nothing in the scanner
+app or the upload notices.
 
 ```{python}
 day_two = scans.with_columns(
