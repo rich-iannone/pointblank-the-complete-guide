@@ -184,6 +184,10 @@ routes = gpd.GeoDataFrame(
 )
 ```
 
+The route of `V4` has one reading at (0, 0), where its tracker briefly lost its position, and `V5`
+has a single position, since its tracker stopped after the first reading. The geodesic length is in
+metres and the odometer in kilometres, so the plan's `pre=` function adds the odometer in metres,
+and `pb.col()` makes it the comparison value for each row.
 
 ```{python}
 route_check = (
@@ -230,6 +234,11 @@ day_two_check = scan_plan(day_two)
 day_two_check
 ```
 
+The validity step is unchanged at 2 failures, because a longitude of 52 and a latitude of 5 make a
+valid point, in the Indian Ocean. The country step now fails 8 scans, and its note says why: of
+the 7 failures that have a position, 6 are inside the Netherlands with latitude and longitude
+swapped. That is 40 percent of the scans, so the step reaches the critical level, and the zone
+step does too. The extract of the country step confirms the pattern.
 
 ```{python}
 pb.preview(day_two_check.get_data_extracts(i=2, frame=True), n_head=8)
