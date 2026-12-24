@@ -12,3 +12,27 @@ from datetime import datetime, timedelta
 pb.config(report_incl_header=True, report_incl_footer_timings=False)
 ```
 
+
+## Building the delivery data
+
+
+## The data and the stakes
+
+
+## The validation plan
+
+
+## Checking each depot's zone
+
+
+## Checking routes against the odometer
+
+
+## Day two: a firmware update swaps the coordinates
+
+
+## What to watch for
+
+
+## Summary
+
