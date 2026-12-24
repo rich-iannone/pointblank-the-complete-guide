@@ -101,6 +101,23 @@ scan_plan(scans)
 ## Checking each depot's zone
 
 
+```{python}
+depot_check = pb.Validate(scans, tbl_name="scans", label="Scans by depot zone")
+
+for depot, zone in zip(zones["depot"], zones.geometry):
+    depot_check = depot_check.col_vals_geo_in_region(
+        columns=scan_point,
+        region=zone,
+        na_pass=True,
+        pre=lambda df, depot=depot: df.filter(pl.col("depot") == depot),
+        brief=f"{depot} scans are in the {depot} zone",
+    )
+
+depot_check = depot_check.interrogate()
+depot_check
+```
+
+
 ## Checking routes against the odometer
 
 
