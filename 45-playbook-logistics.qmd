@@ -154,6 +154,10 @@ own zone does the same job in one pass.
 
 ## Checking routes against the odometer
 
+Each van's tracker records a position every few minutes, and the positions of a day make a
+LineString. The van also reports the distance on its odometer. A trace cuts the corners between
+readings, so its length should come out a little shorter than the odometer distance, never longer.
+Here are the routes of 5 vans.
 
 ```{python}
 routes = gpd.GeoDataFrame(
