@@ -144,6 +144,13 @@ depot_check = depot_check.interrogate()
 depot_check
 ```
 
+The missing position passes with `na_pass=True`, since the first plan already counts it. The
+Amsterdam and Rotterdam steps pass. The Utrecht step fails 3 of its 7 scans: `D12` and `D13`, which
+the first plan found, and `D11`, which it could not, since its position is fine and only its depot
+is wrong. The `depot=depot` default in the lambda matters, because without it every function would
+see the last depot of the loop. With dozens of depots the same loop holds, and when the zones live
+in a database with spatial functions, a single `col_vals_sql()` step that joins each scan to its
+own zone does the same job in one pass.
 
 ## Checking routes against the odometer
 
