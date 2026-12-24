@@ -67,6 +67,37 @@ pb.preview(scans)
 ## The validation plan
 
 
+```{python}
+(
+    pb.Validate(zones, tbl_name="zones", label="Depot service zones")
+    .col_geo_crs_match(columns="geometry", crs="EPSG:4326")
+    .col_vals_geo_valid(columns="geometry")
+    .col_vals_geo_type(columns="geometry", types=["Polygon", "MultiPolygon"])
+    .col_vals_between(
+        columns=pb.geo.area("geometry", geodesic=True), left=100_000_000, right=1_000_000_000
+    )
+    .interrogate()
+)
+```
+
+
+```{python}
+scan_point = pb.geo.point(lon="lon", lat="lat")
+
+def scan_plan(data):
+    return (
+        pb.Validate(data, tbl_name="scans", label="Proof-of-delivery scans",
+                    thresholds=pb.Thresholds(warning=0.05, error=0.20, critical=0.30))
+        .col_vals_geo_valid(columns=scan_point)
+        .col_vals_geo_in_region(columns=scan_point, region="NL")
+        .col_vals_geo_in_region(columns=scan_point, region=zones)
+        .interrogate()
+    )
+
+scan_plan(scans)
+```
+
+
 ## Checking each depot's zone
 
 
