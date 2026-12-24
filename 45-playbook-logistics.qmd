@@ -15,6 +15,10 @@ pb.config(report_incl_header=True, report_incl_footer_timings=False)
 
 ## Building the delivery data
 
+The carrier runs 3 depots, in Amsterdam (`AMS`), Utrecht (`UTR`), and Rotterdam (`RTM`), and each
+depot serves the area inside its zone. The zones are polygons kept in a GeoDataFrame in WGS 84. The
+scans are a Polars table with one row per delivery, holding the depot the scanner is registered to
+and the position the scanner recorded.
 
 ```{python}
 import geopandas as gpd
@@ -60,6 +64,11 @@ scans = pl.DataFrame([
 pb.preview(scans)
 ```
 
+Four of the 20 scans have problems that are common in delivery data. Scan `D04` has no position,
+because the driver scanned the parcel before the GPS had a fix. Scan `D12` is at (0, 0), which is
+what this model of scanner writes when it has no position at all. Scan `D13` is a real delivery in
+Amersfoort, outside the area the Utrecht depot serves, and scan `D11` is a real delivery in
+Amsterdam made with a scanner registered to Utrecht, which a driver borrowed when their own failed.
 
 ## The data and the stakes
 
