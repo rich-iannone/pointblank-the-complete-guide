@@ -75,6 +75,9 @@ Amsterdam made with a scanner registered to Utrecht, which a driver borrowed whe
 
 ## The validation plan
 
+The zones come first. They are checked as a table of their own: the layer must be in WGS 84, each
+zone must be a valid polygon, and each must cover between 100 and 1,000 km², which rules out a
+zone digitized at the wrong scale. The geodesic area is in square metres, so the bounds are too.
 
 ```{python}
 (
@@ -89,6 +92,11 @@ Amsterdam made with a scanner registered to Utrecht, which a driver borrowed whe
 )
 ```
 
+All 4 steps pass, so the zones can be trusted as the region for the scan checks. The plan for the
+scans then checks each position 3 times, against a widening standard: that it is a valid point,
+that it is inside the Netherlands, and that it is inside one of the zones. The thresholds treat a
+few bad scans as routine (a warning at 5 percent) and a large share as a sign that something has
+broken (an error at 20 percent and a critical level at 30 percent).
 
 ```{python}
 scan_point = pb.geo.point(lon="lon", lat="lat")
@@ -106,9 +114,19 @@ def scan_plan(data):
 scan_plan(scans)
 ```
 
+The validity step fails 2 scans, `D04` for its missing position and `D12` at Null Island. The
+country step fails the same 2, and the zone step fails those and `D13`, the delivery in
+Amersfoort. That is 2 or 3 of 20 scans, 10 to 15 percent, so all 3 steps reach the warning level
+and none goes further, which is the normal state that day two is compared with. Scan `D11` passes
+all 3 steps, because Amsterdam is inside a zone. It is just not the zone of the depot on the scan.
 
 ## Checking each depot's zone
 
+The region of `col_vals_geo_in_region()` is fixed for the whole step, so a rule that each row's
+point must be in the region named by another column of that row has no single step. We can get
+the same result with one step per depot, where a `pre=` function keeps only that depot's scans and
+the region is that depot's polygon. The `brief=` names the depot, since the report's label for a
+single polygon (`polygon [6 points]`) does not.
 
 ```{python}
 depot_check = pb.Validate(scans, tbl_name="scans", label="Scans by depot zone")
