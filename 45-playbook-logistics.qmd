@@ -166,6 +166,22 @@ route_check
 ## Day two: a firmware update swaps the coordinates
 
 
+```{python}
+day_two = scans.with_columns(
+    lat=pl.when(pl.col("depot") == "UTR").then(pl.col("lon")).otherwise(pl.col("lat")),
+    lon=pl.when(pl.col("depot") == "UTR").then(pl.col("lat")).otherwise(pl.col("lon")),
+)
+
+day_two_check = scan_plan(day_two)
+day_two_check
+```
+
+
+```{python}
+pb.preview(day_two_check.get_data_extracts(i=2, frame=True), n_head=8)
+```
+
+
 ## What to watch for
 
 
