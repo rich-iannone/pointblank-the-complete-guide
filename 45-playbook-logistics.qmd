@@ -16,6 +16,51 @@ pb.config(report_incl_header=True, report_incl_footer_timings=False)
 ## Building the delivery data
 
 
+```{python}
+import geopandas as gpd
+import shapely
+
+zones = gpd.GeoDataFrame(
+    {
+        "depot": ["AMS", "UTR", "RTM"],
+        "geometry": [
+            shapely.Polygon(
+                [(4.72, 52.29), (5.08, 52.29), (5.10, 52.40), (4.95, 52.45), (4.75, 52.43)]
+            ),
+            shapely.Polygon(
+                [(4.95, 51.99), (5.25, 51.99), (5.27, 52.15), (5.05, 52.21), (4.96, 52.12)]
+            ),
+            shapely.Polygon(
+                [(4.30, 51.86), (4.62, 51.86), (4.65, 51.97), (4.45, 52.01), (4.32, 51.96)]
+            ),
+        ],
+    },
+    crs="EPSG:4326",
+)
+
+t0 = datetime(2026, 3, 2, 9, 0)
+
+def scan(sid, depot, lat, lon, minute):
+    return {"scan_id": sid, "depot": depot, "lat": lat, "lon": lon,
+            "scanned_at": t0 + timedelta(minutes=minute)}
+
+scans = pl.DataFrame([
+    scan("D01", "AMS", 52.372, 4.893, 5), scan("D02", "AMS", 52.358, 4.868, 12),
+    scan("D03", "AMS", 52.341, 4.951, 20), scan("D04", "AMS", None, None, 31),
+    scan("D05", "AMS", 52.390, 4.912, 40), scan("D06", "AMS", 52.366, 4.930, 48),
+    scan("D07", "AMS", 52.352, 4.889, 55), scan("D08", "UTR", 52.090, 5.121, 6),
+    scan("D09", "UTR", 52.071, 5.098, 14), scan("D10", "UTR", 52.103, 5.160, 22),
+    scan("D11", "UTR", 52.330, 4.870, 29), scan("D12", "UTR", 0.0, 0.0, 33),
+    scan("D13", "UTR", 52.156, 5.387, 47), scan("D14", "UTR", 52.084, 5.135, 58),
+    scan("D15", "RTM", 51.922, 4.479, 8), scan("D16", "RTM", 51.905, 4.466, 17),
+    scan("D17", "RTM", 51.930, 4.510, 26), scan("D18", "RTM", 51.917, 4.403, 38),
+    scan("D19", "RTM", 51.957, 4.555, 51), scan("D20", "RTM", 51.911, 4.492, 57),
+])
+
+pb.preview(scans)
+```
+
+
 ## The data and the stakes
 
 
