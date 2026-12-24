@@ -244,6 +244,11 @@ step does too. The extract of the country step confirms the pattern.
 pb.preview(day_two_check.get_data_extracts(i=2, frame=True), n_head=8)
 ```
 
+Every swapped scan is from the Utrecht depot, and `D12` at (0, 0) reads the same either way. With
+the depot and the cause in hand, the fix is to roll back the firmware or swap the 2 columns for
+the affected scanners before loading, rather than to investigate 6 deliveries one by one. Without
+the check, the swapped positions would have reached the dispute system as proof of delivery in the
+Indian Ocean, and each one would have surfaced only when a customer complained.
 
 ## What to watch for
 
