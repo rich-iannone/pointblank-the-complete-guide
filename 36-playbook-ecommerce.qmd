@@ -180,3 +180,9 @@ ID columns to be filled in, checks email formats and order statuses, and checks 
 within a cent of price times quantity. Extracts show what the revenue mismatches look like, and the
 dimension scores point to consistency as the weakest area.
 
+Segmenting the completeness check by region shows that, normally, the missing IDs are spread evenly.
+On the day one region's loading breaks, the segmented check shows a critical failure in that region
+alone, while a table-wide check would only have raised a warning without saying where. Freshness
+checks and checks against reference tables round out the plan, and the command line runs it in
+production. The next playbook, @sec-playbook-data-engineering, looks at the pipelines that move data
+at this scale.
