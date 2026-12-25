@@ -117,6 +117,10 @@ customer ID check separately for each region.
 )
 ```
 
+The missing IDs are spread across all three regions: 115 in Asia Pacific, 109 in Europe, and 110 in
+North America, a rate of about 0.007 in each. Since the rate is about the same everywhere, the cause
+is probably something that affects the whole feed, rather than a problem with one region's data.
+This even spread is the normal pattern, which makes it easy to notice when it changes.
 
 ## Day two: a region breaks
 
