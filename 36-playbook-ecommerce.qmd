@@ -29,6 +29,13 @@ looking at it, so a validation plan is the practical way to find out what state 
 
 ## The data and the stakes
 
+A sales feed is used for revenue dashboards, inventory forecasts, and financial reconciliations, so
+a gap or inconsistency in it affects decisions about money and stock. The concerns here are that the
+ID columns used in downstream joins are filled in, that categorical and formatted fields are valid,
+and that the money columns agree with each other, with revenue equal to price times quantity.
+Because the data covers several regions, it also matters whether a problem is spread evenly or
+concentrated in one place. Table-wide figures cannot tell you that, and it is the main theme of this
+playbook.
 
 ## The validation plan
 
