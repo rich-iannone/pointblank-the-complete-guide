@@ -261,6 +261,19 @@ Indian Ocean, and each one would have surfaced only when a customer complained.
 
 ## What to watch for
 
+Logistics data has a few other pitfalls. The zones are often edited in a GIS that works in the
+national projected CRS, RD New (EPSG:28992) in the Netherlands, and a layer exported in it makes
+every region check stop with an evaluation error, which is better than wrong counts, but the
+`col_geo_crs_match()` step on the zones is what names the problem. The 5 km margin of the bundled
+country boundaries suits a country check but not a service zone, which is why the zones are
+polygons of their own. A scan can also be compared with the geocoded delivery address, a check
+across 2 locations in the same row, which needs `specially()` or spatial SQL as shown in
+@sec-geospatial-data. A trace can be too short as well as too long, when the tracker loses its
+signal for part of the day, so a lower bound on its length (a share of the odometer distance) is
+worth adding once the normal ratio is known. And for testing a pipeline before real scans exist,
+the `latitude` and `longitude` presets of `generate_dataset()` in @sec-test-data-generation, with
+`country="NL"`, give positions in Dutch cities that make realistic synthetic scans, once a run of
+the country check has confirmed that none of them landed offshore.
 
 ## Summary
 
