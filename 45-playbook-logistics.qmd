@@ -277,3 +277,11 @@ the country check has confirmed that none of them landed offshore.
 
 ## Summary
 
+Validating delivery data means checking locations at 3 levels. The zones are checked first, for
+their CRS, their validity, and a plausible area, because every other check uses them as a region.
+The scans are checked as valid points, as points inside the country, and as points inside a zone,
+with thresholds that treat a few failures as routine. A loop of steps with `pre=` filters checks
+each scan against its own depot's zone, which catches a scanner registered to the wrong depot. The
+routes are checked for their type and for a geodesic length no longer than the odometer distance,
+which catches a GPS spike that would distort every distance-based report.
+
