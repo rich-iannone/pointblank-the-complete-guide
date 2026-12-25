@@ -62,6 +62,13 @@ plan = (
 plan
 ```
 
+The customer ID is missing on 334 rows and the product ID on 335, which is well under the 0.01
+warning level. The email check fails on 984 rows (about 0.020) and the revenue check on 1,262 (about
+0.025), so both reach the warning level. All the status values are valid. The revenue check compares
+the absolute difference against a tolerance of one cent rather than testing for exact equality. The
+revenue column is a computed decimal, and an exact comparison flags 8,339 rows, most of which differ
+only by tiny rounding amounts. With the tolerance, only the 1,262 rows where revenue really differs
+from price times quantity are flagged.
 
 ## Reading the findings
 
