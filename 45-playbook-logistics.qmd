@@ -12,6 +12,15 @@ from datetime import datetime, timedelta
 pb.config(report_incl_header=True, report_incl_footer_timings=False)
 ```
 
+A parcel carrier records a location at nearly every step of a delivery. The handheld scanner logs
+where each parcel was handed over, the van's tracker logs a GPS trace of its route, and the
+planning system divides the country into the service zones of its depots. These locations settle
+delivery disputes, feed the distance figures behind fuel costs and emissions reports, and decide
+which depot a new address belongs to. Their problems are the ones from @sec-geospatial-data in
+everyday form: a scan taken before the GPS had a fix, a scanner that writes (0, 0) when it has no
+position, a scanner registered to the wrong depot, and a trace with one wild reading in it. This
+playbook validates the zones, the scans, and the routes of a carrier in the Netherlands, and its
+day-two example is a scanner firmware update that swaps latitude and longitude.
 
 ## Building the delivery data
 
