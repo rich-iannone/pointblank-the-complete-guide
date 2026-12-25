@@ -294,3 +294,10 @@ each scan against its own depot's zone, which catches a scanner registered to th
 routes are checked for their type and for a geodesic length no longer than the odometer distance,
 which catches a GPS spike that would distort every distance-based report.
 
+The day-two example shows how a swap of latitude and longitude gets past every check of validity
+and is caught by a region check, whose note names the swap directly. Also watch for zones exported
+in a projected CRS, the coarse margin of country boundaries, comparisons with geocoded addresses,
+and traces with gaps. This is the last of the 11 playbooks, which have applied the same techniques
+to data from finance to parcel delivery. Two appendices follow: @sec-appendix-reference, an index
+from common tasks to the methods that handle them, and @sec-appendix-glossary, which defines the
+terms used throughout the book.
