@@ -153,6 +153,14 @@ failure in exactly one region, which points straight to the change that caused i
 
 ## Scoring, freshness, and referential integrity
 
+Two more checks are worth adding to a retail plan, even though this sample data cannot fully show
+them. The first is freshness, from @sec-table-validations. A `data_freshness()` check on the
+`timestamp` column confirms that new orders are still arriving, which catches a pipeline that has
+stopped delivering. (The orders in `global_sales` are from 2021 and 2022, so a
+freshness check against today's date would fail.) The second is checking IDs against reference
+tables with `col_vals_in_table()` from @sec-advanced-validation, confirming that every `customer_id`
+and `product_id` exists in the customer and product tables. Both fit into the same plan as the
+checks shown above.
 
 ## Automation and what to watch for
 
