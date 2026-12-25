@@ -72,6 +72,15 @@ Amsterdam made with a scanner registered to Utrecht, which a driver borrowed whe
 
 ## The data and the stakes
 
+A scan's position is the carrier's evidence that a parcel was delivered, so a scan with a missing
+or impossible position leaves a disputed delivery with no proof. Scans outside every zone point to
+deliveries the network was not planned for, which cost more than the tariff assumed, and scans
+credited to the wrong depot distort the workload figures that decide how many vans each depot
+gets. The zones need checks of their own, since every other check depends on them, and the routes
+need a check on their length, since the distances in fuel and emissions reports are computed from
+them. The concerns are therefore that the zones are sound, that every scan has a valid position
+inside the country and inside a zone, that each scan is inside the zone of its own depot, and that
+each route is a plausible length.
 
 ## The validation plan
 
