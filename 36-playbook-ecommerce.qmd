@@ -164,6 +164,13 @@ checks shown above.
 
 ## Automation and what to watch for
 
+In production the plan runs on each new batch through the command line of @sec-command-line, with
+`--fail-on error` so that a serious drop in quality stops the load, and the health score is recorded
+so a dashboard can track it over time. Retail data has a few pitfalls to watch for. Comparing
+computed money columns needs a tolerance, not exact equality, as the revenue check showed. Regions
+may follow different conventions, such as currencies or date formats, which is another reason to
+segment by region. And order volume rises and falls with the seasons, so a row count check needs a
+tolerance wide enough for a busy quarter but not so wide that it misses a real drop in volume.
 
 ## Summary
 
