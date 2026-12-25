@@ -105,6 +105,9 @@ the revenue arithmetic.
 
 ## Segmenting to locate the problem
 
+A table-wide failure count does not tell you whether a problem is limited to one region or spread
+across all of them. Segmentation, from @sec-segmented-validation, answers that. Here we run the
+customer ID check separately for each region.
 
 ```{python}
 (
